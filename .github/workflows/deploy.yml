@@ -17,7 +17,7 @@ jobs:
       - run: npm ci
       - run: npx vitest run
       - run: npm run build
-      - name: Deploy app and database rules to Firebase
+      - name: Deploy app to Firebase Hosting
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         run: |
@@ -27,4 +27,4 @@ jobs:
           fi
           echo "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/sa.json"
           export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
-          npx firebase deploy --only hosting:app,firestore:rules --project gym-tracker-2b118 --non-interactive
+          npx firebase deploy --only hosting:app --project gym-tracker-2b118 --non-interactive

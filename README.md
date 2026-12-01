@@ -28,4 +28,4 @@ Rebuild the exercise library from the dataset: `node scripts/build-library.mjs`
 
 ## Deploy
 
-Pushing to `main` runs tests, builds and deploys the app to the Firebase Hosting site `gorilla-gains-app` plus the Firestore security rules. It needs a repository secret named `FIREBASE_SERVICE_ACCOUNT` containing a Firebase service account key (JSON); without it the deploy step is skipped.
+Pushing to `main` runs tests, builds and deploys the app to the Firebase Hosting site `gorilla-gains-app`. Firestore security rules (`firestore.rules`) are published by hand in the Firebase console (Firestore Database → Rules). It needs a repository secret named `FIREBASE_SERVICE_ACCOUNT` containing a Firebase service account key (JSON); without it the deploy step is skipped.
