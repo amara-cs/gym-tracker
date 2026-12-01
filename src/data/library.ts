@@ -1,6 +1,6 @@
 import { CURATED } from './curated'
 import type { Lang } from '../i18n'
-import type { MuscleKey, MuscleMap } from '../lib/muscles'
+import { MUSCLE_GROUPS, type MuscleKey, type MuscleMap } from '../lib/muscles'
 
 interface RawExercise {
   id: string
@@ -123,23 +123,48 @@ export function searchExercises(list: Exercise[], query: string, opts: SearchOpt
   return filtered.sort((a, b) => rank(a) - rank(b) || a.name.en.localeCompare(b.name.en))
 }
 
-/** Exercises that train the same main muscles, for the "machine taken" swap. */
-export function alternatives(list: Exercise[], target: Exercise, limit = 12): Exercise[] {
-  const mainKeys = Object.entries(target.muscles).filter(([, v]) => v === 3).map(([k]) => k as MuscleKey)
-  if (!mainKeys.length) return []
-  const score = (e: Exercise) => {
-    let s = 0
-    for (const k of mainKeys) if ((e.muscles[k] ?? 0) === 3) s += 3
-    for (const [k, v] of Object.entries(e.muscles)) if (v === 3 && !mainKeys.includes(k as MuscleKey)) s -= 1
-    if (e.curated) s += 1
-    if (e.category !== 'strength') s -= 4
-    return s
+/** Fine muscle key → the muscle chip it belongs to (lats, mid back, quads, ...). */
+const AREA_OF = new Map<MuscleKey, string>(
+  MUSCLE_GROUPS.flatMap((g) => g.muscles.flatMap((m) => m.keys.map((k) => [k, m.key] as [MuscleKey, string]))),
+)
+
+/** Highest level per muscle area. Comparing areas instead of single muscles keeps two rows similar
+ *  even when one lists "rhomboids" and the other "middle traps" as the main muscle. */
+function areaLevels(m: MuscleMap): Map<string, number> {
+  const out = new Map<string, number>()
+  for (const [k, v] of Object.entries(m)) {
+    const area = AREA_OF.get(k as MuscleKey) ?? k
+    out.set(area, Math.max(out.get(area) ?? 0, v ?? 0))
   }
-  return list
-    .filter((e) => e.id !== target.id)
-    .map((e) => ({ e, s: score(e) }))
-    .filter((x) => x.s >= mainKeys.length * 3 - 1)
-    .sort((a, b) => b.s - a.s)
+  return out
+}
+
+const SWAP_CATEGORIES = new Set(['strength', 'powerlifting'])
+
+/** How alike two muscle profiles are, from 0 to 1 (cosine similarity over muscle areas). */
+function similarity(a: Map<string, number>, b: Map<string, number>): number {
+  let dot = 0, na = 0, nb = 0
+  for (const [k, v] of a) { na += v * v; dot += v * (b.get(k) ?? 0) }
+  for (const v of b.values()) nb += v * v
+  return na && nb ? dot / Math.sqrt(na * nb) : 0
+}
+
+/** Exercises that train the same main muscles, for the "machine taken" swap. Best matches first. */
+export function alternatives(list: Exercise[], target: Exercise, limit = 15): Exercise[] {
+  const t = areaLevels(target.muscles)
+  const mainAreas = [...t].filter(([, v]) => v === 3).map(([a]) => a)
+  if (!mainAreas.length) return []
+  const scored: { e: Exercise; s: number }[] = []
+  for (const e of list) {
+    if (e.id === target.id || !SWAP_CATEGORIES.has(e.category)) continue
+    const a = areaLevels(e.muscles)
+    // At least one of the target's main muscles must be a main muscle here too
+    if (!mainAreas.some((area) => a.get(area) === 3)) continue
+    const s = similarity(t, a) + (e.curated ? 0.05 : 0)
+    if (s >= 0.6) scored.push({ e, s })
+  }
+  return scored
+    .sort((x, y) => y.s - x.s || x.e.name.en.localeCompare(y.e.name.en))
     .slice(0, limit)
     .map((x) => x.e)
 }

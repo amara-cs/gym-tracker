@@ -95,6 +95,7 @@ function WorkoutView({ workout, last }: { workout: Workout; last: Record<string,
   const setRest = (end: number) => { setRestEnd(end); localStorage.setItem(REST_KEY, String(end)) }
 
   const [sheet, setSheet] = useState<'video' | 'swap' | 'photo' | 'warmup' | null>(null)
+  const swaps = sheet === 'swap' && ex ? alternatives(library, ex) : []
   const isBarbell = ex?.equipment === 'barbell'
   const bar = profile.barKg ?? 20
   const plateText = (w: number) => {
@@ -301,8 +302,11 @@ function WorkoutView({ workout, last }: { workout: Workout; last: Record<string,
       )}
       {sheet === 'swap' && ex && (
         <Sheet title={t('swapTitle')} onClose={() => setSheet(null)}>
+          {swaps.length === 0 && (
+            <p className="muted">{lang === 'fr' ? 'Aucun exercice assez proche dans la bibliothèque.' : 'No close match in the library.'}</p>
+          )}
           <ul className="list">
-            {alternatives(library, ex).map((alt) => (
+            {swaps.map((alt) => (
               <li key={alt.id}>
                 <button type="button" className="list-item" onClick={() => swapTo(alt)}>
                   <ExercisePhoto exercise={alt} size={56} />
