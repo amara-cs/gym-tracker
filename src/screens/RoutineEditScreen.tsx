@@ -1,12 +1,13 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useApp } from '../AppContext'
 import { useT } from '../i18n'
-import { equipmentName, getExercise, searchExercises } from '../data/library'
+import { getExercise } from '../data/library'
 import { DEFAULT_REST_SEC, type RoutineExercise } from '../data/programs'
 import { Sheet } from '../components/ui'
 import { ExercisePhoto } from '../components/ExercisePhoto'
-import { IconChevronDown, IconChevronLeft, IconPlus, IconTrash } from '../components/Icons'
+import { ExerciseFilters, exerciseSubtitle, ShowMoreButton, useExerciseFilter } from '../components/ExerciseFilters'
+import { IconCheck, IconChevronDown, IconChevronLeft, IconPlus, IconTrash } from '../components/Icons'
 import { deleteRoutine, saveRoutine } from '../store'
 
 function NumField({ label, value, onChange, min = 1, max = 600 }: { label: string; value: number; onChange: (n: number) => void; min?: number; max?: number }) {
@@ -28,8 +29,9 @@ export default function RoutineEditScreen() {
   const [name, setName] = useState(existing?.name ?? '')
   const [items, setItems] = useState<RoutineExercise[]>(existing?.exercises ?? [])
   const [picking, setPicking] = useState(false)
-  const [q, setQ] = useState('')
-  const results = useMemo(() => searchExercises(library, q).slice(0, 40), [library, q])
+  // Filters live here so the chosen muscle stays selected the next time she adds an exercise
+  const f = useExerciseFilter(library)
+  const inRoutine = new Set(items.map((it) => it.exerciseId))
 
   const update = (i: number, patch: Partial<RoutineExercise>) => setItems(items.map((it, j) => (j === i ? { ...it, ...patch } : it)))
   const move = (i: number, dir: -1 | 1) => {
@@ -84,25 +86,29 @@ export default function RoutineEditScreen() {
 
       {picking && (
         <Sheet title={t('addExercise')} onClose={() => setPicking(false)}>
-          <input className="input" type="search" aria-label={t('search')} placeholder={t('search')} value={q} onChange={(e) => setQ(e.target.value)} autoFocus />
+          <ExerciseFilters f={f} searchId="pick-q" />
+          <p className="small muted">{t('results', { n: f.results.length })}</p>
           <ul className="list">
-            {results.map((e) => (
+            {f.shown.map((e) => (
               <li key={e.id}>
                 <button type="button" className="list-item" onClick={() => {
                   setItems([...items, { exerciseId: e.id, sets: 3, repMin: 8, repMax: 12, restSec: DEFAULT_REST_SEC }])
                   setPicking(false)
-                  setQ('')
+                  f.setQ('')
                 }}>
                   <ExercisePhoto exercise={e} size={56} />
                   <span className="grow">
                     <span style={{ display: 'block', fontWeight: 600 }}>{e.name[lang]}</span>
-                    <span className="small muted">{equipmentName(e.equipment, lang)}</span>
+                    <span className="small muted">{exerciseSubtitle(e, lang)}</span>
                   </span>
-                  <IconPlus size={18} />
+                  {inRoutine.has(e.id)
+                    ? <IconCheck size={18} style={{ color: 'var(--accent)', flexShrink: 0 }} aria-label={lang === 'fr' ? 'Déjà dans la séance' : 'Already in this routine'} />
+                    : <IconPlus size={18} style={{ flexShrink: 0 }} />}
                 </button>
               </li>
             ))}
           </ul>
+          <ShowMoreButton f={f} />
         </Sheet>
       )}
     </main>
