@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
-import type { User } from 'firebase/auth'
+import { signInAnonymously, type User } from 'firebase/auth'
+import { auth } from './firebase'
 import { AppContext } from './AppContext'
 import { detectLang, LangContext } from './i18n'
 import { loadLibrary, type Exercise } from './data/library'
@@ -24,9 +25,24 @@ import TipsScreen from './screens/TipsScreen'
 import ExerciseStatsScreen from './screens/ExerciseStatsScreen'
 import BodyScreen from './screens/BodyScreen'
 
+/**
+ * Testing mode: no login screen. The app signs in anonymously, so data still saves and syncs.
+ * Set to true to bring back the email and password screen.
+ */
+export const REQUIRE_LOGIN = false
+
 export default function App() {
   const user = useAuthUser()
-  if (user === undefined) return <Loading />
+  const [anonFailed, setAnonFailed] = useState(false)
+  useEffect(() => {
+    if (!REQUIRE_LOGIN && user === null) {
+      signInAnonymously(auth).catch((err) => {
+        console.error('Anonymous sign-in failed', err)
+        setAnonFailed(true)
+      })
+    }
+  }, [user])
+  if (user === undefined || (user === null && !REQUIRE_LOGIN && !anonFailed)) return <Loading />
   if (user === null) {
     return (
       <LangContext.Provider value={detectLang()}>

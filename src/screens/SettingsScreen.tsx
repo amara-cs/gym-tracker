@@ -9,7 +9,7 @@ import { exportBackup, updateProfile } from '../store'
 
 export default function SettingsScreen() {
   const { uid, email, profile } = useApp()
-  const { t } = useT()
+  const { t, lang } = useT()
   const [busy, setBusy] = useState(false)
 
   return (
@@ -57,8 +57,19 @@ export default function SettingsScreen() {
 
       <section className="col">
         <h2 className="label">{t('account')}</h2>
-        <p className="small">{email}</p>
-        <button type="button" className="btn danger" onClick={() => signOut(auth)}>{t('signOut')}</button>
+        {email ? (
+          <>
+            <p className="small">{email}</p>
+            <button type="button" className="btn danger" onClick={() => signOut(auth)}>{t('signOut')}</button>
+          </>
+        ) : (
+          <>
+            <p className="small muted">{lang === 'fr' ? 'Mode test : pas de connexion. Les données restent liées à cet appareil.' : 'Testing mode: no login. Data is tied to this device.'}</p>
+            <button type="button" className="btn danger" onClick={() => {
+              if (window.confirm(lang === 'fr' ? 'Tout recommencer depuis le début ? Les données de test actuelles ne seront plus visibles.' : 'Start over from setup? The current test data will no longer be visible.')) signOut(auth)
+            }}>{lang === 'fr' ? 'Recommencer depuis le début' : 'Start over from setup'}</button>
+          </>
+        )}
       </section>
 
       <p className="small muted" style={{ marginTop: 'auto' }}>{t('about')}</p>
