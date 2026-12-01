@@ -183,7 +183,7 @@ export default function BodyScreen() {
           <span className="small muted">{fmtDate(Date.now())}</span>
         </div>
         <p className="small muted">{tr('allOptional')}</p>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
           {FIELDS.map(({ key, unit }) => {
             const id = `${idBase}-${key}`
             const bad = parsed.bad.has(key)

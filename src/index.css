@@ -80,11 +80,11 @@ h1, h2, h3, p { margin: 0; }
 .chip.solid { background: var(--surface-2); border-color: transparent; }
 .dot { width: 10px; height: 10px; border-radius: 5px; display: inline-block; }
 
-.field { display: flex; flex-direction: column; gap: 6px; }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .field label { font-size: 13px; font-weight: 600; color: var(--text-2); }
 .input {
   height: 48px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface);
-  padding: 0 14px; font-size: 16px; outline: none;
+  padding: 0 14px; font-size: 16px; outline: none; min-width: 0;
 }
 .input:focus { border-color: var(--accent); }
 .select { appearance: none; }
