@@ -1,0 +1,107 @@
+import { useMemo, useState } from 'react'
+import { useNavigate, useParams } from 'react-router-dom'
+import { useApp } from '../AppContext'
+import { useT } from '../i18n'
+import { equipmentName, getExercise, searchExercises } from '../data/library'
+import type { RoutineExercise } from '../data/programs'
+import { Sheet } from '../components/ui'
+import { IconChevronDown, IconChevronLeft, IconPlus, IconTrash } from '../components/Icons'
+import { deleteRoutine, saveRoutine } from '../store'
+
+function NumField({ label, value, onChange, min = 1, max = 600 }: { label: string; value: number; onChange: (n: number) => void; min?: number; max?: number }) {
+  return (
+    <label className="field" style={{ flex: 1, minWidth: 0 }}>
+      <span className="small muted">{label}</span>
+      <input className="input" style={{ height: 44, padding: '0 8px', textAlign: 'center' }} inputMode="numeric" type="number" min={min} max={max} value={value}
+        onChange={(e) => onChange(Math.max(min, Math.min(max, Number(e.target.value) || min)))} />
+    </label>
+  )
+}
+
+export default function RoutineEditScreen() {
+  const { id } = useParams()
+  const { uid, profile, routines, library } = useApp()
+  const { t, lang } = useT()
+  const navigate = useNavigate()
+  const existing = id && id !== 'new' ? routines.find((r) => r.id === id) : undefined
+  const [name, setName] = useState(existing?.name ?? '')
+  const [items, setItems] = useState<RoutineExercise[]>(existing?.exercises ?? [])
+  const [picking, setPicking] = useState(false)
+  const [q, setQ] = useState('')
+  const results = useMemo(() => searchExercises(library, q).slice(0, 40), [library, q])
+
+  const update = (i: number, patch: Partial<RoutineExercise>) => setItems(items.map((it, j) => (j === i ? { ...it, ...patch } : it)))
+  const move = (i: number, dir: -1 | 1) => {
+    const j = i + dir
+    if (j < 0 || j >= items.length) return
+    const next = [...items]
+    ;[next[i], next[j]] = [next[j], next[i]]
+    setItems(next)
+  }
+  const save = () => {
+    saveRoutine(uid, { id: existing?.id, name: name.trim() || t('newRoutine'), exercises: items, createdAt: existing?.createdAt ?? Date.now() }, profile)
+    navigate('/routines')
+  }
+  const remove = () => {
+    if (!existing || !window.confirm(`${t('deleteRoutine')}?`)) return
+    deleteRoutine(uid, existing.id, profile)
+    navigate('/routines')
+  }
+
+  return (
+    <main className="screen">
+      <div className="row between">
+        <button type="button" className="btn icon round" aria-label={t('cancel')} onClick={() => navigate(-1)}><IconChevronLeft /></button>
+        <button type="button" className="btn" style={{ background: 'var(--accent)', color: 'var(--on-accent)', border: 0 }} onClick={save}>{t('save')}</button>
+      </div>
+      <div className="field">
+        <label htmlFor="rname">{t('routineName')}</label>
+        <input id="rname" className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder={t('newRoutine')} />
+      </div>
+
+      <ul className="col" style={{ listStyle: 'none', margin: 0, padding: 0, gap: 10 }}>
+        {items.map((it, i) => (
+          <li key={`${it.exerciseId}-${i}`} className="card col" style={{ gap: 10 }}>
+            <div className="row between">
+              <span style={{ fontWeight: 700 }} className="grow">{getExercise(it.exerciseId)?.name[lang] ?? it.exerciseId}</span>
+              <button type="button" className="btn icon ghost" style={{ border: 0 }} aria-label={t('moveUp')} disabled={i === 0} onClick={() => move(i, -1)}><IconChevronDown size={18} style={{ transform: 'rotate(180deg)' }} /></button>
+              <button type="button" className="btn icon ghost" style={{ border: 0 }} aria-label={t('moveDown')} disabled={i === items.length - 1} onClick={() => move(i, 1)}><IconChevronDown size={18} /></button>
+              <button type="button" className="btn icon ghost" style={{ border: 0, color: 'var(--danger)' }} aria-label={t('remove')} onClick={() => setItems(items.filter((_, j) => j !== i))}><IconTrash size={18} /></button>
+            </div>
+            <div className="row" style={{ gap: 8 }}>
+              <NumField label={t('sets')} value={it.sets} max={10} onChange={(n) => update(i, { sets: n })} />
+              <NumField label={`${t('repRange')} min`} value={it.repMin} max={100} onChange={(n) => update(i, { repMin: n, repMax: Math.max(n, it.repMax) })} />
+              <NumField label="max" value={it.repMax} max={100} onChange={(n) => update(i, { repMax: Math.max(n, it.repMin) })} />
+              <NumField label={t('restSec')} value={it.restSec} min={15} max={600} onChange={(n) => update(i, { restSec: n })} />
+            </div>
+          </li>
+        ))}
+      </ul>
+      <button type="button" className="btn" onClick={() => setPicking(true)}><IconPlus size={18} />{t('addExercise')}</button>
+      {existing && <button type="button" className="link-btn" style={{ color: 'var(--danger)', alignSelf: 'center' }} onClick={remove}>{t('deleteRoutine')}</button>}
+
+      {picking && (
+        <Sheet title={t('addExercise')} onClose={() => setPicking(false)}>
+          <input className="input" type="search" aria-label={t('search')} placeholder={t('search')} value={q} onChange={(e) => setQ(e.target.value)} autoFocus />
+          <ul className="list">
+            {results.map((e) => (
+              <li key={e.id}>
+                <button type="button" className="list-item" onClick={() => {
+                  setItems([...items, { exerciseId: e.id, sets: 3, repMin: 8, repMax: 12, restSec: 90 }])
+                  setPicking(false)
+                  setQ('')
+                }}>
+                  <span className="grow">
+                    <span style={{ display: 'block', fontWeight: 600 }}>{e.name[lang]}</span>
+                    <span className="small muted">{equipmentName(e.equipment, lang)}</span>
+                  </span>
+                  <IconPlus size={18} />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </Sheet>
+      )}
+    </main>
+  )
+}

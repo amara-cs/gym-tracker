@@ -1,0 +1,72 @@
+import { useEffect, useState } from 'react'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import type { User } from 'firebase/auth'
+import { AppContext } from './AppContext'
+import { detectLang, LangContext } from './i18n'
+import { loadLibrary, type Exercise } from './data/library'
+import { useAuthUser, useProfile, useRoutines } from './store'
+import { Loading } from './components/ui'
+import InstallHint from './components/InstallHint'
+import AuthScreen from './screens/AuthScreen'
+import SetupScreen from './screens/SetupScreen'
+import TodayScreen from './screens/TodayScreen'
+import WorkoutScreen from './screens/WorkoutScreen'
+import DoneScreen from './screens/DoneScreen'
+import LibraryScreen from './screens/LibraryScreen'
+import ExerciseScreen from './screens/ExerciseScreen'
+import RoutinesScreen from './screens/RoutinesScreen'
+import RoutineEditScreen from './screens/RoutineEditScreen'
+import ProgressScreen from './screens/ProgressScreen'
+import SettingsScreen from './screens/SettingsScreen'
+
+export default function App() {
+  const user = useAuthUser()
+  if (user === undefined) return <Loading />
+  if (user === null) {
+    return (
+      <LangContext.Provider value={detectLang()}>
+        <div className="app">
+          <InstallHint />
+          <AuthScreen />
+        </div>
+      </LangContext.Provider>
+    )
+  }
+  return <SignedIn user={user} />
+}
+
+function SignedIn({ user }: { user: User }) {
+  const profile = useProfile(user.uid)
+  const routines = useRoutines(user.uid)
+  const [library, setLibrary] = useState<Exercise[] | null>(null)
+  useEffect(() => { loadLibrary().then(setLibrary) }, [])
+
+  if (profile === undefined || routines === undefined || !library) return <Loading />
+  if (profile === null) {
+    return <div className="app"><SetupScreen uid={user.uid} initialLang={detectLang()} /></div>
+  }
+
+  return (
+    <LangContext.Provider value={profile.lang ?? 'en'}>
+      <AppContext.Provider value={{ uid: user.uid, email: user.email ?? '', profile, routines, library }}>
+        <BrowserRouter>
+          <div className="app">
+            <InstallHint />
+            <Routes>
+              <Route path="/" element={<TodayScreen />} />
+              <Route path="/workout" element={<WorkoutScreen />} />
+              <Route path="/done/:id" element={<DoneScreen />} />
+              <Route path="/library" element={<LibraryScreen />} />
+              <Route path="/exercise/:id" element={<ExerciseScreen />} />
+              <Route path="/routines" element={<RoutinesScreen />} />
+              <Route path="/routines/:id" element={<RoutineEditScreen />} />
+              <Route path="/progress" element={<ProgressScreen />} />
+              <Route path="/settings" element={<SettingsScreen />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </div>
+        </BrowserRouter>
+      </AppContext.Provider>
+    </LangContext.Provider>
+  )
+}

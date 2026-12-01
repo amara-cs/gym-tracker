@@ -1,0 +1,12 @@
+{
+  "projects": {
+    "default": "gym-tracker-2b118"
+  },
+  "targets": {
+    "gym-tracker-2b118": {
+      "hosting": {
+        "app": ["gorilla-gains-app"]
+      }
+    }
+  }
+}
