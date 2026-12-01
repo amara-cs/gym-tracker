@@ -10,6 +10,7 @@ import { IconChevronRight } from '../components/Icons'
 import { UNITS } from '../lib/analysis'
 import { levelForSets, type MuscleKey, type MuscleMap } from '../lib/muscles'
 import { formatKg, LEVEL_NAMES, levelFor, startOfWeek } from '../lib/progression'
+import { streakFor, xpFor } from '../lib/recap'
 import { loggedLifts, setsPerMuscle } from '../lib/stats'
 import { useFinishedWorkouts, type Workout } from '../store'
 
@@ -38,6 +39,8 @@ export default function ProgressScreen() {
   if (!finished) return <Loading />
 
   const lvl = levelFor(finished.length)
+  const xp = xpFor(finished.length)
+  const streak = streakFor(finished.map((f) => f.finishedAt ?? 0))
   const unlocked = Object.entries(profile.messages ?? {})
     .filter(([level, text]) => Number(level) <= lvl.level && text.trim())
     .sort((a, b) => Number(a[0]) - Number(b[0]))
@@ -51,9 +54,17 @@ export default function ProgressScreen() {
         <section className="card col" style={{ gap: 8 }}>
           <div className="row between">
             <span style={{ fontWeight: 700 }}>{t('levelShort', { n: lvl.level })} · {LEVEL_NAMES[lvl.level - 1]?.[lang]}</span>
-            <span className="small muted">{finished.length}{lvl.toNext !== null ? ` · +${lvl.toNext}` : ''}</span>
+            <span className="small muted" style={{ fontVariantNumeric: 'tabular-nums' }}>{xp.span === null ? `${xp.total} XP` : `${xp.xp} / ${xp.span} XP`}</span>
           </div>
           <Bar value={lvl.progress} />
+          {streak.best > 0 && (
+            <p className="small muted">
+              <span aria-hidden="true">🔥 </span>
+              {lang === 'fr'
+                ? `Série : ${streak.current} jour${streak.current > 1 ? 's' : ''} · record ${streak.best}`
+                : `Streak: ${streak.current} day${streak.current === 1 ? '' : 's'} · best ${streak.best}`}
+            </p>
+          )}
           {unlocked.length > 0 && (
             <button type="button" className="link-btn small" style={{ color: 'var(--accent)' }} onClick={() => setMessagesOpen(true)}>
               {t('messagesUnlocked')} ({unlocked.length})
