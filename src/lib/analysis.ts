@@ -33,7 +33,11 @@ export const UNITS: Unit[] = [
   { key: 'hips', name: { en: 'Glute medius & adductors', fr: 'Moyen fessier et adducteurs' }, keys: ['glutesMed', 'adductors'], min: 0, max: 12, optional: true },
 ]
 
-export type Status = 'low' | 'good' | 'high'
+/** low: under half the range's start; ok: still works but below the range; good: in the range; high: well above it */
+export type Status = 'low' | 'ok' | 'good' | 'high'
+
+/** Below this many weekly sets a muscle is unlikely to grow much; between this and min it still grows, just less. */
+export const okFloor = (u: Unit) => Math.max(2, Math.ceil(u.min / 2))
 
 export interface UnitResult {
   unit: Unit
@@ -53,6 +57,8 @@ export interface Analysis {
   units: UnitResult[]
   issues: Issue[]
   inRange: number
+  /** Muscle groups below the range but above the low line */
+  okay: number
   counted: number
   fine: MuscleMap
 }
@@ -91,7 +97,7 @@ export function analyzeSplit(routines: RoutineLike[], sessionsPerWeek: number, l
       if (direct >= 2) sessions += perRoutine
     }
     sets = Math.round(sets * 10) / 10
-    const status: Status = sets < unit.min ? 'low' : sets > unit.max + 2 ? 'high' : 'good'
+    const status: Status = sets < okFloor(unit) ? 'low' : sets < unit.min ? 'ok' : sets > unit.max + 2 ? 'high' : 'good'
     return { unit, sets, status, sessions: Math.round(sessions * 10) / 10 }
   })
 
@@ -174,7 +180,7 @@ export function analyzeSplit(routines: RoutineLike[], sessionsPerWeek: number, l
   }
 
   const counted = units.filter((u) => !u.unit.optional)
-  return { units, issues, inRange: counted.filter((u) => u.status === 'good').length, counted: counted.length, fine }
+  return { units, issues, inRange: counted.filter((u) => u.status === 'good').length, okay: counted.filter((u) => u.status === 'ok').length, counted: counted.length, fine }
 }
 
 const LOW_SUGGEST: Record<string, string[]> = {

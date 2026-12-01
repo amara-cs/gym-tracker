@@ -13,20 +13,57 @@ import { updateProfile } from '../store'
 
 const ACCENT = '#C6F24E'
 const T = {
-  sessions: { en: 'Sessions per week', fr: 'Séances par semaine' },
-  summary: { en: '{a} of {b} muscle groups in the sweet spot', fr: '{a} groupes musculaires sur {b} dans la bonne zone' },
+  sessions: { en: 'How many days a week do you train?', fr: 'Combien de jours par semaine t’entraînes-tu ?' },
+  summary: { en: '{a} of {b} muscle groups in the sweet spot', fr: '{a} groupes musculaires sur {b} dans la zone idéale' },
+  summaryOk: { en: '{c} more are okay', fr: '{c} autres sont corrects' },
   improve: { en: 'What to improve', fr: 'À améliorer' },
   allGood: { en: 'Nothing important missing. Nice split.', fr: 'Rien d’important ne manque. Beau programme.' },
   perMuscle: { en: 'Weekly sets per muscle', fr: 'Séries par semaine et par muscle' },
   low: { en: 'Low', fr: 'Faible' },
-  good: { en: 'Good', fr: 'Bien' },
+  ok: { en: 'Okay', fr: 'Correct' },
+  good: { en: 'Sweet spot', fr: 'Zone idéale' },
   high: { en: 'A lot', fr: 'Beaucoup' },
+  bands: {
+    en: 'Sweet spot: the weekly sets where studies see the most growth. Okay: still grows, a few more sets would add a bit more. Low: probably too little to grow much.',
+    fr: 'Zone idéale : le nombre de séries par semaine où les études voient le plus de progrès. Correct : ça progresse, quelques séries de plus aideraient un peu. Faible : sans doute trop peu pour bien progresser.',
+  },
   method: {
-    en: 'Counts each set as 1 for main muscles and ½ for helping muscles, assuming your routines rotate over the sessions per week above. Ranges follow research on weekly sets (about 10-20 for big muscles); see Tips.',
-    fr: 'Compte chaque série 1 pour les muscles principaux et ½ pour les muscles en soutien, en supposant que tes séances tournent sur le nombre de séances par semaine choisi. Les fourchettes suivent la recherche sur les séries hebdomadaires (environ 10 à 20 pour les grands muscles) ; voir Conseils.',
+    en: 'How it counts: each set counts 1 for its main muscles and ½ for helping muscles. More weekly sets give more growth, with smaller gains the more you add, and fewer sets still work. Sources:',
+    fr: 'Calcul : chaque série compte 1 pour les muscles principaux et ½ pour les muscles en soutien. Plus de séries par semaine donnent plus de progrès, avec des gains de plus en plus petits, et moins de séries marchent quand même. Sources :',
   },
   legend: { en: 'Weekly sets', fr: 'Séries / semaine' },
   noRoutines: { en: 'Add a routine first, then come back here.', fr: 'Ajoute d’abord une séance, puis reviens ici.' },
+}
+
+const SOURCES = [
+  { label: 'Schoenfeld et al. 2017 (volume)', url: 'https://pubmed.ncbi.nlm.nih.gov/27433992/' },
+  { label: 'Schoenfeld et al. 2016 (frequency)', url: 'https://pubmed.ncbi.nlm.nih.gov/27102172/' },
+  { label: 'Pelland et al. 2024 (volume and frequency)', url: 'https://sportrxiv.org/index.php/server/preprint/view/460' },
+]
+
+const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a)
+
+/** "Your 4 routines take turns: Upper A → Lower A → ... At 3 days a week, each one comes around 3 times every 4 weeks." */
+function rotationText(names: string[], days: number, lang: 'en' | 'fr'): string {
+  const n = names.length
+  const g = gcd(days, n)
+  const times = days / g
+  const weeks = n / g
+  const order = names.join(' → ')
+  if (lang === 'fr') {
+    const freq = weeks === 1
+      ? (times === 1 ? 'une fois par semaine' : times === 2 ? 'deux fois par semaine' : `${times} fois par semaine`)
+      : `${times} fois toutes les ${weeks} semaines`
+    return n === 1
+      ? `Tu as une séance. À ${days} jours par semaine, tu la fais ${freq}.`
+      : `Tes ${n} séances s’enchaînent dans cet ordre : ${order}. À ${days} jours par semaine, chacune revient ${freq}.`
+  }
+  const freq = weeks === 1
+    ? (times === 1 ? 'once a week' : times === 2 ? 'twice a week' : `${times} times a week`)
+    : `${times} times every ${weeks} weeks`
+  return n === 1
+    ? `You have one routine. At ${days} days a week, you do it ${freq}.`
+    : `Your ${n} routines take turns in this order: ${order}. At ${days} days a week, each one comes around ${freq}.`
 }
 
 export default function AnalyzeScreen() {
@@ -41,7 +78,7 @@ export default function AnalyzeScreen() {
   const sessions = profile.daysPerWeek ?? program?.days ?? Math.max(ordered.length, 1)
   const a = useMemo(() => analyzeSplit(ordered, sessions, getExercise), [ordered, sessions])
   const inRoutines = new Set(ordered.flatMap((r) => r.exercises.map((e) => e.exerciseId)))
-  const statusColor: Record<Status, string> = { low: '#FFB547', good: ACCENT, high: '#7CC4FF' }
+  const statusColor: Record<Status, string> = { low: '#FFB547', ok: '#93A85A', good: ACCENT, high: '#7CC4FF' }
 
   return (
     <main className="screen">
@@ -55,6 +92,7 @@ export default function AnalyzeScreen() {
             <button key={n} type="button" aria-pressed={sessions === n} onClick={() => updateProfile(uid, { daysPerWeek: n })}>{n}</button>
           ))}
         </div>
+        {ordered.length > 0 && <p className="small muted" style={{ lineHeight: 1.45 }}>{rotationText(ordered.map((r) => r.name), sessions, lang)}</p>}
       </section>
 
       {ordered.length === 0 ? (
@@ -62,7 +100,7 @@ export default function AnalyzeScreen() {
       ) : (
         <>
           <div className="card stage" style={{ paddingTop: 40, flexDirection: 'column', alignItems: 'center', gap: 6 }}>
-            <p style={{ position: 'absolute', left: 16, top: 12, fontWeight: 700 }}>{tx('summary', { a: a.inRange, b: a.counted })}</p>
+            <p style={{ position: 'absolute', left: 16, right: 16, top: 12, fontWeight: 700 }}>{tx('summary', { a: a.inRange, b: a.counted })}{a.okay > 0 && <span className="small muted" style={{ fontWeight: 500 }}> · {tx('summaryOk', { c: a.okay })}</span>}</p>
             <GorillaBody muscles={a.fine} size={250} lang={lang} accent={ACCENT} />
             <div className="row small muted" style={{ gap: 12 }} aria-label={tx('legend')}>
               <span>{tx('legend')}:</span>
@@ -116,7 +154,13 @@ export default function AnalyzeScreen() {
               })}
             </ul>
           </section>
-          <p className="small muted">{tx('method')}</p>
+          <p className="small muted">{tx('bands')}</p>
+          <p className="small muted">
+            {tx('method')}{' '}
+            {SOURCES.map((s, i) => (
+              <span key={s.url}>{i > 0 && ' · '}<a href={s.url} target="_blank" rel="noreferrer" style={{ color: 'inherit' }}>{s.label}</a></span>
+            ))}
+          </p>
         </>
       )}
     </main>
