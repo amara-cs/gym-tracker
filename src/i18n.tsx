@@ -121,6 +121,19 @@ const en = {
   loading: 'Loading…',
   kg: 'kg',
   weightStep: 'Step {w} kg',
+  takePhoto: 'Take a photo of your machine',
+  replacePhoto: 'Replace my photo',
+  removePhoto: 'Remove my photo',
+  photoHint: 'Snap the machine at your gym so you recognize it instantly.',
+  photo: 'Photo',
+  buildOwn: 'Build my own',
+  buildOwnHint: 'Start empty and add your own routines and exercises.',
+  nextStep: 'Next',
+  reviewTitle: 'Check your routines',
+  reviewHint: 'Open each routine to swap exercises, sets, reps or rest. Everything can be changed later too.',
+  reviewDone: 'Looks good, let’s go',
+  edit: 'Edit',
+  restShort: '{s}s rest',
 }
 
 export type StringKey = keyof typeof en
@@ -234,6 +247,19 @@ const fr: Record<StringKey, string> = {
   loading: 'Chargement…',
   kg: 'kg',
   weightStep: 'Pas de {w} kg',
+  takePhoto: 'Prends ta machine en photo',
+  replacePhoto: 'Remplacer ma photo',
+  removePhoto: 'Retirer ma photo',
+  photoHint: 'Photographie la machine de ta salle pour la reconnaître tout de suite.',
+  photo: 'Photo',
+  buildOwn: 'Créer le mien',
+  buildOwnHint: 'Commence vide et ajoute tes propres séances et exercices.',
+  nextStep: 'Suivant',
+  reviewTitle: 'Vérifie tes séances',
+  reviewHint: 'Ouvre chaque séance pour changer exercices, séries, répétitions ou repos. Tout reste modifiable ensuite.',
+  reviewDone: 'C’est bon, on y va',
+  edit: 'Modifier',
+  restShort: '{s} s de repos',
 }
 
 const DICTS: Record<Lang, Record<StringKey, string>> = { en, fr }

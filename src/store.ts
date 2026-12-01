@@ -17,6 +17,8 @@ export interface Profile {
   videos: Record<string, string>
   /** Per-exercise weight step for the +/- buttons (machine stacks differ) */
   steps?: Record<string, number>
+  /** False until she has looked through her routines after setup */
+  reviewed?: boolean
   createdAt: number
 }
 
@@ -51,6 +53,7 @@ const userDoc = (uid: string) => doc(db, 'users', uid)
 const routinesCol = (uid: string) => collection(db, 'users', uid, 'routines')
 const workoutsCol = (uid: string) => collection(db, 'users', uid, 'workouts')
 const lastCol = (uid: string) => collection(db, 'users', uid, 'lastSets')
+const photosCol = (uid: string) => collection(db, 'users', uid, 'photos')
 
 const newId = () => (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36))
 
@@ -139,16 +142,44 @@ export function useLastSets(uid: string): Record<string, LastSets> | undefined {
   return m
 }
 
+/** Her own photos of the gym's machines, keyed by exercise id. */
+export function usePhotos(uid: string): Record<string, string> | undefined {
+  const [m, setM] = useState<Record<string, string> | undefined>(undefined)
+  useEffect(
+    () => onSnapshot(photosCol(uid), (s) => {
+      const out: Record<string, string> = {}
+      s.docs.forEach((d) => { out[d.id] = (d.data() as { data: string }).data })
+      setM(out)
+    }),
+    [uid],
+  )
+  return m
+}
+
+export function setPhoto(uid: string, exerciseId: string, dataUrl: string | null) {
+  const ref = doc(photosCol(uid), exerciseId)
+  write(dataUrl ? setDoc(ref, { data: dataUrl, at: Date.now() }) : deleteDoc(ref))
+}
+
 // ---- Writes ----
 function routinesFromProgram(program: Program, lang: Lang): Routine[] {
   return program.routines.map((r, i) => ({ id: newId(), name: r.name[lang], exercises: r.exercises.map((e) => ({ ...e })), createdAt: Date.now() + i }))
 }
 
-export async function createProfile(uid: string, lang: Lang, program: Program) {
-  const routines = routinesFromProgram(program, lang)
+export async function createProfile(uid: string, lang: Lang, program: Program | null) {
+  const routines = program ? routinesFromProgram(program, lang) : []
   const batch = writeBatch(db)
   routines.forEach((r) => batch.set(doc(routinesCol(uid), r.id), { name: r.name, exercises: r.exercises, createdAt: r.createdAt }))
-  const profile: Profile = { lang, programId: program.id, rotation: routines.map((r) => r.id), nextIndex: 0, soundOn: true, videos: {}, createdAt: Date.now() }
+  const profile: Profile = {
+    lang,
+    programId: program?.id ?? null,
+    rotation: routines.map((r) => r.id),
+    nextIndex: 0,
+    soundOn: true,
+    videos: {},
+    reviewed: false,
+    createdAt: Date.now(),
+  }
   batch.set(userDoc(uid), profile)
   write(batch.commit())
 }

@@ -8,6 +8,7 @@ export interface AppState {
   profile: Profile
   routines: Routine[]
   library: Exercise[]
+  photos: Record<string, string>
 }
 
 export const AppContext = createContext<AppState | null>(null)

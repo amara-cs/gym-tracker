@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { NavLink } from 'react-router-dom'
 import { useT } from '../i18n'
 import { useSyncState } from '../store'
-import { IconChart, IconCloud, IconDumbbell, IconHome, IconList, IconMinus, IconPlus } from './Icons'
+import { IconChart, IconCloud, IconDumbbell, IconHome, IconList, IconMinus, IconPlus, IconSettings } from './Icons'
 
 export function TabBar() {
   const { t } = useT()
@@ -13,6 +13,7 @@ export function TabBar() {
       <NavLink to="/routines" className={cls}><IconList size={24} />{t('routines')}</NavLink>
       <NavLink to="/library" className={cls}><IconDumbbell size={24} />{t('library')}</NavLink>
       <NavLink to="/progress" className={cls}><IconChart size={24} />{t('progress')}</NavLink>
+      <NavLink to="/settings" className={cls}><IconSettings size={24} />{t('settings')}</NavLink>
     </nav>
   )
 }

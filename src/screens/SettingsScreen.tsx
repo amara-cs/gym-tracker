@@ -1,22 +1,19 @@
 import { signOut } from 'firebase/auth'
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { useApp } from '../AppContext'
 import { auth } from '../firebase'
 import { useT } from '../i18n'
-import { SyncBadge } from '../components/ui'
-import { IconChevronLeft } from '../components/Icons'
+import { SyncBadge, TabBar } from '../components/ui'
 import { exportBackup, updateProfile } from '../store'
 
 export default function SettingsScreen() {
   const { uid, email, profile } = useApp()
   const { t } = useT()
-  const navigate = useNavigate()
   const [busy, setBusy] = useState(false)
 
   return (
-    <main className="screen">
-      <button type="button" className="btn icon round" aria-label="Back" onClick={() => navigate(-1)}><IconChevronLeft /></button>
+    <>
+    <main className="screen with-tabs">
       <h1 className="display h-lg">{t('settings')}</h1>
 
       <section className="col">
@@ -54,5 +51,7 @@ export default function SettingsScreen() {
 
       <p className="small muted" style={{ marginTop: 'auto' }}>{t('about')}</p>
     </main>
+    <TabBar />
+    </>
   )
 }

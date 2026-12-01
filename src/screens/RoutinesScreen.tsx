@@ -4,7 +4,7 @@ import { useT } from '../i18n'
 import { getExercise } from '../data/library'
 import { PROGRAMS } from '../data/programs'
 import { TabBar } from '../components/ui'
-import { IconChevronDown, IconChevronRight, IconPlus, IconSettings } from '../components/Icons'
+import { IconChevronDown, IconChevronRight, IconPlus } from '../components/Icons'
 import { applyProgram, updateProfile } from '../store'
 
 export default function RoutinesScreen() {
@@ -25,10 +25,7 @@ export default function RoutinesScreen() {
   return (
     <>
       <main className="screen with-tabs">
-        <div className="row between">
-          <h1 className="display h-lg">{t('routines')}</h1>
-          <Link to="/settings" className="btn icon round" aria-label={t('settings')}><IconSettings /></Link>
-        </div>
+        <h1 className="display h-lg">{t('routines')}</h1>
         <section className="col">
           <h2 className="label">{t('myRotation')}</h2>
           <p className="small muted">{t('rotationHint')}</p>

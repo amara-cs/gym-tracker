@@ -103,7 +103,7 @@ h1, h2, h3, p { margin: 0; }
   display: flex; justify-content: space-around; padding: 8px 8px calc(12px + var(--safe-bottom));
   background: rgba(14, 17, 16, 0.96); border-top: 1px solid #232926; backdrop-filter: blur(12px);
 }
-.tabbar a { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 72px; min-height: 48px; padding: 6px 0; color: var(--text-2); text-decoration: none; font-size: 11px; font-weight: 600; }
+.tabbar a { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 60px; flex: 1; min-height: 48px; padding: 6px 0; color: var(--text-2); text-decoration: none; font-size: 11px; font-weight: 600; }
 .tabbar a.active { color: var(--accent); }
 
 .sheet-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); z-index: 40; display: flex; align-items: flex-end; justify-content: center; }

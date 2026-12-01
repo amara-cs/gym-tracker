@@ -3,8 +3,9 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { useApp } from '../AppContext'
 import { useT } from '../i18n'
 import { equipmentName, getExercise, searchExercises } from '../data/library'
-import type { RoutineExercise } from '../data/programs'
+import { DEFAULT_REST_SEC, type RoutineExercise } from '../data/programs'
 import { Sheet } from '../components/ui'
+import { ExercisePhoto } from '../components/ExercisePhoto'
 import { IconChevronDown, IconChevronLeft, IconPlus, IconTrash } from '../components/Icons'
 import { deleteRoutine, saveRoutine } from '../store'
 
@@ -40,12 +41,12 @@ export default function RoutineEditScreen() {
   }
   const save = () => {
     saveRoutine(uid, { id: existing?.id, name: name.trim() || t('newRoutine'), exercises: items, createdAt: existing?.createdAt ?? Date.now() }, profile)
-    navigate('/routines')
+    navigate(-1)
   }
   const remove = () => {
     if (!existing || !window.confirm(`${t('deleteRoutine')}?`)) return
     deleteRoutine(uid, existing.id, profile)
-    navigate('/routines')
+    navigate(-1)
   }
 
   return (
@@ -63,6 +64,7 @@ export default function RoutineEditScreen() {
         {items.map((it, i) => (
           <li key={`${it.exerciseId}-${i}`} className="card col" style={{ gap: 10 }}>
             <div className="row between">
+              <ExercisePhoto exercise={getExercise(it.exerciseId)} size={56} />
               <span style={{ fontWeight: 700 }} className="grow">{getExercise(it.exerciseId)?.name[lang] ?? it.exerciseId}</span>
               <button type="button" className="btn icon ghost" style={{ border: 0 }} aria-label={t('moveUp')} disabled={i === 0} onClick={() => move(i, -1)}><IconChevronDown size={18} style={{ transform: 'rotate(180deg)' }} /></button>
               <button type="button" className="btn icon ghost" style={{ border: 0 }} aria-label={t('moveDown')} disabled={i === items.length - 1} onClick={() => move(i, 1)}><IconChevronDown size={18} /></button>
@@ -87,10 +89,11 @@ export default function RoutineEditScreen() {
             {results.map((e) => (
               <li key={e.id}>
                 <button type="button" className="list-item" onClick={() => {
-                  setItems([...items, { exerciseId: e.id, sets: 3, repMin: 8, repMax: 12, restSec: 90 }])
+                  setItems([...items, { exerciseId: e.id, sets: 3, repMin: 8, repMax: 12, restSec: DEFAULT_REST_SEC }])
                   setPicking(false)
                   setQ('')
                 }}>
+                  <ExercisePhoto exercise={e} size={56} />
                   <span className="grow">
                     <span style={{ display: 'block', fontWeight: 600 }}>{e.name[lang]}</span>
                     <span className="small muted">{equipmentName(e.equipment, lang)}</span>

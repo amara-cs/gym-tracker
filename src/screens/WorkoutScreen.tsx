@@ -6,6 +6,7 @@ import { alternatives, equipmentName, exerciseName, getExercise, WEIGHT_STEPS, t
 import GorillaBody, { helpColor } from '../components/GorillaBody'
 import { Loading, Sheet, Stepper } from '../components/ui'
 import VideoBlock from '../components/VideoBlock'
+import { ExercisePhoto, MachinePhotoButton } from '../components/ExercisePhoto'
 import { IconArrowUp, IconCheck, IconChevronDown, IconChevronRight, IconPlay, IconSwap, IconUndo } from '../components/Icons'
 import { capitalize, MUSCLE_NAMES, splitByLevel } from '../lib/muscles'
 import { formatKg, formatSets, suggest } from '../lib/progression'
@@ -92,7 +93,7 @@ function WorkoutView({ workout, last }: { workout: Workout; last: Record<string,
   }, [remaining, restEnd, profile.soundOn])
   const setRest = (end: number) => { setRestEnd(end); localStorage.setItem(REST_KEY, String(end)) }
 
-  const [sheet, setSheet] = useState<'video' | 'swap' | null>(null)
+  const [sheet, setSheet] = useState<'video' | 'swap' | 'photo' | null>(null)
 
   const save = (patch: Partial<Workout>) => updateWorkout(uid, workout.id, patch)
   const replaceCurrent = (fn: (e: Workout['exercises'][number]) => Workout['exercises'][number]) =>
@@ -154,28 +155,31 @@ function WorkoutView({ workout, last }: { workout: Workout; last: Record<string,
         ))}
       </div>
 
-      <div className="card row" style={{ padding: '4px 14px 4px 2px', gap: 10, minHeight: 168 }}>
-        <GorillaBody muscles={ex?.muscles ?? {}} size={160} lang={lang} accent={ACCENT} />
-        <dl className="col grow" style={{ margin: 0, gap: 10 }}>
-          <div>
-            <dt className="label accent row" style={{ gap: 6 }}><span className="dot" style={{ background: ACCENT, width: 8, height: 8 }} />{t('mainLegend')}</dt>
-            <dd style={{ margin: '3px 0 0', fontWeight: 700 }}>{main.map((k) => capitalize(MUSCLE_NAMES[lang][k])).join(', ') || '-'}</dd>
-          </div>
-          {helping.length > 0 && (
-            <div>
-              <dt className="label row" style={{ gap: 6 }}><span className="dot" style={{ background: helpColor(ACCENT), width: 8, height: 8 }} />{t('helpingLegend')}</dt>
-              <dd className="small" style={{ margin: '3px 0 0', lineHeight: 1.4 }}>{capitalize(helping.map((k) => MUSCLE_NAMES[lang][k]).join(', '))}</dd>
-            </div>
-          )}
-        </dl>
+      <div className="card row" style={{ padding: 8, gap: 8, justifyContent: 'space-between' }}>
+        <button type="button" onClick={() => setSheet('photo')} aria-label={t('photo')} style={{ padding: 0, border: 0, background: 'none', flexShrink: 0 }}>
+          <ExercisePhoto exercise={ex} size={150} animate />
+        </button>
+        <GorillaBody muscles={ex?.muscles ?? {}} size={150} lang={lang} accent={ACCENT} />
       </div>
 
-      <div className="row between" style={{ alignItems: 'center' }}>
-        <h1 className="display grow" style={{ fontSize: 34 }}>{name}</h1>
-        <div className="row" style={{ gap: 8 }}>
-          <button type="button" className="btn icon round" aria-label={t('formVideo')} onClick={() => setSheet('video')} style={{ background: ACCENT, color: 'var(--on-accent)', border: 0 }}><IconPlay /></button>
-          <button type="button" className="btn icon round" aria-label={t('swap')} onClick={() => setSheet('swap')}><IconSwap /></button>
+      <div className="col" style={{ gap: 6 }}>
+        <div className="row between" style={{ alignItems: 'center' }}>
+          <h1 className="display grow" style={{ fontSize: 34 }}>{name}</h1>
+          <div className="row" style={{ gap: 8 }}>
+            <button type="button" className="btn icon round" aria-label={t('formVideo')} onClick={() => setSheet('video')} style={{ background: ACCENT, color: 'var(--on-accent)', border: 0 }}><IconPlay /></button>
+            <button type="button" className="btn icon round" aria-label={t('swap')} onClick={() => setSheet('swap')}><IconSwap /></button>
+          </div>
         </div>
+        <p className="small" style={{ lineHeight: 1.45 }}>
+          <span className="dot" style={{ background: ACCENT, width: 8, height: 8, marginRight: 6 }} />
+          <strong>{main.map((k) => capitalize(MUSCLE_NAMES[lang][k])).join(', ') || '-'}</strong>
+          {helping.length > 0 && (
+            <span className="muted">
+              <span className="dot" style={{ background: helpColor(ACCENT), width: 8, height: 8, margin: '0 6px 0 10px' }} />
+              {helping.map((k) => MUSCLE_NAMES[lang][k]).join(', ')}
+            </span>
+          )}
+        </p>
       </div>
 
       <div className="card row between" style={{ gap: 12 }}>
@@ -260,12 +264,19 @@ function WorkoutView({ workout, last }: { workout: Workout; last: Record<string,
           )}
         </Sheet>
       )}
+      {sheet === 'photo' && ex && (
+        <Sheet title={name} onClose={() => setSheet(null)}>
+          <ExercisePhoto exercise={ex} size="100%" animate style={{ height: 'auto', aspectRatio: '1 / 1' }} />
+          <MachinePhotoButton exercise={ex} />
+        </Sheet>
+      )}
       {sheet === 'swap' && ex && (
         <Sheet title={t('swapTitle')} onClose={() => setSheet(null)}>
           <ul className="list">
             {alternatives(library, ex).map((alt) => (
               <li key={alt.id}>
                 <button type="button" className="list-item" onClick={() => swapTo(alt)}>
+                  <ExercisePhoto exercise={alt} size={56} />
                   <span className="grow">
                     <span style={{ display: 'block', fontWeight: 600 }}>{alt.name[lang]}</span>
                     <span className="small muted">{equipmentName(alt.equipment, lang)}</span>

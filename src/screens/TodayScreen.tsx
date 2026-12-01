@@ -1,4 +1,4 @@
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { useApp } from '../AppContext'
 import { useT } from '../i18n'
 import { getExercise } from '../data/library'
@@ -29,6 +29,8 @@ export default function TodayScreen() {
   const program = PROGRAMS.find((p) => p.id === profile.programId)
   const weekTarget = program?.days ?? Math.max(ordered.length, 1)
   const lvl = levelFor(finished?.length ?? 0)
+
+  if (profile.reviewed === false) return <Navigate to="/review" replace />
 
   const dateStr = new Date().toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-US', { weekday: 'long', month: 'short', day: 'numeric' })
 

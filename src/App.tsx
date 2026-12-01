@@ -4,7 +4,7 @@ import type { User } from 'firebase/auth'
 import { AppContext } from './AppContext'
 import { detectLang, LangContext } from './i18n'
 import { loadLibrary, type Exercise } from './data/library'
-import { useAuthUser, useProfile, useRoutines } from './store'
+import { useAuthUser, usePhotos, useProfile, useRoutines } from './store'
 import { Loading } from './components/ui'
 import InstallHint from './components/InstallHint'
 import AuthScreen from './screens/AuthScreen'
@@ -18,6 +18,7 @@ import RoutinesScreen from './screens/RoutinesScreen'
 import RoutineEditScreen from './screens/RoutineEditScreen'
 import ProgressScreen from './screens/ProgressScreen'
 import SettingsScreen from './screens/SettingsScreen'
+import ReviewScreen from './screens/ReviewScreen'
 
 export default function App() {
   const user = useAuthUser()
@@ -38,17 +39,18 @@ export default function App() {
 function SignedIn({ user }: { user: User }) {
   const profile = useProfile(user.uid)
   const routines = useRoutines(user.uid)
+  const photos = usePhotos(user.uid)
   const [library, setLibrary] = useState<Exercise[] | null>(null)
   useEffect(() => { loadLibrary().then(setLibrary) }, [])
 
-  if (profile === undefined || routines === undefined || !library) return <Loading />
+  if (profile === undefined || routines === undefined || photos === undefined || !library) return <Loading />
   if (profile === null) {
     return <div className="app"><SetupScreen uid={user.uid} initialLang={detectLang()} /></div>
   }
 
   return (
     <LangContext.Provider value={profile.lang ?? 'en'}>
-      <AppContext.Provider value={{ uid: user.uid, email: user.email ?? '', profile, routines, library }}>
+      <AppContext.Provider value={{ uid: user.uid, email: user.email ?? '', profile, routines, library, photos }}>
         <BrowserRouter>
           <div className="app">
             <InstallHint />
@@ -62,6 +64,7 @@ function SignedIn({ user }: { user: User }) {
               <Route path="/routines/:id" element={<RoutineEditScreen />} />
               <Route path="/progress" element={<ProgressScreen />} />
               <Route path="/settings" element={<SettingsScreen />} />
+              <Route path="/review" element={<ReviewScreen />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </div>

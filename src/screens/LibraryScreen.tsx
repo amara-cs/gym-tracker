@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useApp } from '../AppContext'
 import { useT } from '../i18n'
-import { equipmentName, imageUrl, searchExercises } from '../data/library'
+import { equipmentName, searchExercises } from '../data/library'
+import { ExercisePhoto } from '../components/ExercisePhoto'
 import { TabBar } from '../components/ui'
 import { IconChevronRight } from '../components/Icons'
 import { capitalize, MUSCLE_KEYS, MUSCLE_NAMES, type MuscleKey } from '../lib/muscles'
@@ -35,7 +36,7 @@ export default function LibraryScreen() {
           {shown.map((e) => (
             <li key={e.id}>
               <Link to={`/exercise/${e.id}`} className="list-item">
-                {e.images[0] ? <img className="thumb" src={imageUrl(e.images[0])} alt="" loading="lazy" /> : <span className="thumb" />}
+                <ExercisePhoto exercise={e} size={56} />
                 <span className="grow">
                   <span style={{ display: 'block', fontWeight: 600 }}>{e.name[lang]}</span>
                   <span className="small muted">{equipmentName(e.equipment, lang)}</span>

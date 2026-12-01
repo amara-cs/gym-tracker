@@ -1,10 +1,10 @@
-import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useApp } from '../AppContext'
 import { useT } from '../i18n'
-import { equipmentName, getExercise, imageUrl } from '../data/library'
+import { equipmentName, getExercise } from '../data/library'
 import GorillaBody, { helpColor } from '../components/GorillaBody'
 import VideoBlock from '../components/VideoBlock'
+import { ExercisePhoto, MachinePhotoButton } from '../components/ExercisePhoto'
 import { IconChevronLeft } from '../components/Icons'
 import { capitalize, MUSCLE_NAMES, splitByLevel } from '../lib/muscles'
 
@@ -16,7 +16,6 @@ export default function ExerciseScreen() {
   const { t, lang } = useT()
   const navigate = useNavigate()
   const ex = getExercise(id)
-  const [frame, setFrame] = useState(0)
 
   if (!ex) {
     return (
@@ -33,6 +32,9 @@ export default function ExerciseScreen() {
       <button type="button" className="btn icon round" aria-label="Back" onClick={() => navigate(-1)}><IconChevronLeft /></button>
       <h1 className="display h-lg">{ex.name[lang]}</h1>
       {lang === 'fr' && ex.name.fr !== ex.name.en && <p className="small muted">{ex.name.en}</p>}
+
+      <ExercisePhoto exercise={ex} size="100%" animate style={{ height: 'auto', aspectRatio: '4 / 3' }} />
+      <MachinePhotoButton exercise={ex} />
 
       <div className="card stage" style={{ paddingTop: 34 }}>
         <GorillaBody muscles={ex.muscles} size={250} lang={lang} accent={ACCENT} />
@@ -57,12 +59,6 @@ export default function ExerciseScreen() {
             {ex.cues[lang].map((c) => <li key={c}>{c}</li>)}
           </ul>
         </section>
-      )}
-
-      {ex.images.length > 0 && (
-        <button type="button" className="card" style={{ padding: 0, border: 0, overflow: 'hidden' }} onClick={() => setFrame((frame + 1) % ex.images.length)} aria-label="Next photo">
-          <img src={imageUrl(ex.images[frame])} alt={ex.name.en} style={{ width: '100%', display: 'block' }} loading="lazy" />
-        </button>
       )}
 
       {ex.instructions.length > 0 && (
