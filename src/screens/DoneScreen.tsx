@@ -6,7 +6,7 @@ import { exerciseName, getExercise } from '../data/library'
 import GorillaBody from '../components/GorillaBody'
 import { Loading } from '../components/ui'
 import { mergeMuscles, type MuscleMap } from '../lib/muscles'
-import { formatKg, LEVEL_NAMES, levelFor } from '../lib/progression'
+import { formatKg, LEVEL_NAMES, levelFor, suggest } from '../lib/progression'
 import { recordsIn } from '../lib/stats'
 import { useFinishedWorkouts, useWorkout } from '../store'
 
@@ -27,6 +27,15 @@ export default function DoneScreen() {
   const minutes = w?.finishedAt ? Math.round((w.finishedAt - w.startedAt) / 60000) : null
 
   const records = w && w.finishedAt ? recordsIn(w, finished) : []
+  // Exercises where she earned a heavier weight for next time (double progression)
+  const nextTime = trained
+    .map((e) => {
+      const ex = getExercise(e.exerciseId)
+      const step = profile.steps?.[e.exerciseId] ?? ex?.step ?? 2.5
+      const s = suggest(e.done, e.sets, e.repMin, e.repMax, ex?.bodyweight ? 0 : step)
+      return s.kind === 'add-weight' ? { id: e.exerciseId, weight: s.weight } : null
+    })
+    .filter((x) => x !== null)
   // Level reached with this workout, counting it in its place in her history
   const countIncl = w?.finishedAt ? finished.filter((f) => (f.finishedAt ?? 0) <= (w.finishedAt ?? 0)).length : 0
   const before = levelFor(Math.max(0, countIncl - 1)).level
@@ -65,6 +74,21 @@ export default function DoneScreen() {
                   <strong>{r.set.w > 0 ? `${formatKg(r.set.w)} kg × ${r.set.r}` : `${r.set.r}`}</strong>
                   {r.set.w > 0 && <span className="muted"><br />{t('estMax')} {formatKg(r.value)} · {t('recordLine', { prev: formatKg(r.previous) })}</span>}
                 </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {nextTime.length > 0 && (
+        <section className="card col" style={{ gap: 6 }}>
+          <p className="label accent">{lang === 'fr' ? 'La prochaine fois' : 'Next time'}</p>
+          <p className="small muted">{lang === 'fr' ? 'Tu as atteint le haut de la fourchette sur toutes les séries. Monte d’un palier :' : 'You hit the top of the rep range on every set. Go up one step:'}</p>
+          <ul className="list">
+            {nextTime.map((n) => (
+              <li key={n.id} className="row between small" style={{ padding: '8px 0' }}>
+                <span style={{ fontWeight: 600 }}>{exerciseName(getExercise(n.id), lang, n.id)}</span>
+                <strong style={{ color: 'var(--accent)' }}>{formatKg(n.weight)} kg</strong>
               </li>
             ))}
           </ul>
