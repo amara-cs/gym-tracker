@@ -34,7 +34,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Dos droit, genoux légèrement fléchis', 'Tire la poignée vers le nombril en serrant les omoplates', 'Laisse les bras s’allonger sans arrondir le dos'],
     },
     step: 2.5,
-    video: 'GZbfZ033f74',
+    video: 'xQNrFHEMhI4',
   },
   'Wide-Grip_Lat_Pulldown': {
     fr: 'Tirage vertical prise large',
@@ -64,7 +64,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Coudes collés au corps', 'Monte et contracte en haut', 'Redescends complètement, lentement'],
     },
     step: 2.5,
-    video: '16aEi1a68E0',
+    video: 'gRjT1vvK6tc',
   },
   Triceps_Pushdown: {
     fr: 'Extension triceps à la poulie haute',
@@ -84,7 +84,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Gaine les abdos avant chaque répétition', 'Genoux dans l’axe des pieds', 'Descends aussi bas que possible dos neutre, pousse avec le milieu du pied'],
     },
     step: 2.5,
-    video: '7v_V6xiA_AA',
+    video: 'ultWZbUMPL8',
   },
   Romanian_Deadlift: {
     fr: 'Soulevé de terre roumain',
@@ -94,7 +94,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Genoux souples, pousse les hanches en arrière', 'Barre près des jambes, dos plat', 'Arrête à l’étirement des ischios, puis ramène les hanches'],
     },
     step: 2.5,
-    video: 'qWb5Zr98B-M',
+    video: '7j-2w4-P14I',
   },
   Barbell_Hip_Thrust: {
     fr: 'Hip thrust barre',
@@ -104,7 +104,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Haut du dos sur le bord du banc, pieds à plat', 'Menton et côtes rentrés, pousse avec les talons', 'Serre les fessiers une seconde en haut'],
     },
     step: 2.5,
-    video: 'LM8XHLYJoYs',
+    video: 'pBH7pKHn-dI',
   },
   Lying_Leg_Curls: {
     fr: 'Leg curl allongé',
@@ -164,7 +164,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Assise bien droite, abdos gainés', 'Pousse vers le haut jusqu’à bras presque tendus', 'Redescends à hauteur des oreilles'],
     },
     step: 2,
-    video: 'lfb3ffbrd4Q',
+    video: '0JfYxMRsUCQ',
   },
   Face_Pull: {
     fr: 'Face pull',
@@ -204,7 +204,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Bas du dos collé au dossier', 'Descends jusqu’à environ 90° aux genoux', 'Ne verrouille pas les genoux en haut'],
     },
     step: 5,
-    video: '8ZrJ8Q9SNbY',
+    video: 'T1-CsMHTLxE',
   },
   Split_Squat_with_Dumbbells: {
     fr: 'Fente statique haltères',
@@ -224,7 +224,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Coussin bien serré sur les cuisses', 'Fléchis complètement', 'Remonte lentement'],
     },
     step: 2.5,
-    video: '6aFuzQMYE00',
+    video: 'zqWdM7GAZK8',
   },
   Thigh_Abductor: {
     fr: 'Abducteurs à la machine',
@@ -244,7 +244,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Genou aligné avec l’axe de la machine', 'Tends les jambes et contracte', 'Redescends lentement'],
     },
     step: 2.5,
-    video: '2lvdnQg04PM',
+    video: 'Ejk_jG20p4w',
   },
   Hanging_Leg_Raise: {
     fr: 'Relevé de jambes suspendu',
@@ -254,7 +254,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Suspendue, sans balancer', 'Monte les jambes en enroulant le bassin', 'Redescends lentement'],
     },
     step: 0,
-    video: 'Pr1ieGZ5atk',
+    video: '_jLskVdzS4o',
     bodyweight: true,
   },
   Incline_Cable_Flye: {
@@ -287,7 +287,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Poignées à mi-hauteur de poitrine', 'Omoplates plaquées contre le dossier', 'Pousse sans verrouiller les coudes'],
     },
     step: 2.5,
-    video: 'n1Dyy3De1Rc',
+    video: 'PLW8tKgoIGU',
     aliases: ['chest press machine', 'presse pectoraux'],
   },
   Leverage_Incline_Chest_Press: {
@@ -309,7 +309,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Poignées au niveau des oreilles au départ', 'Dos plaqué contre le dossier', 'Pousse sans hausser les épaules'],
     },
     step: 2.5,
-    video: 'v_2ZrziwRE0',
+    video: 'nv0GjfCxTak',
     aliases: ['shoulder press machine', 'presse épaules'],
   },
   Butterfly: {
@@ -320,7 +320,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Poignées à hauteur de poitrine, coudes légèrement fléchis', 'Ramène les mains en arc de cercle', 'Ouvre lentement jusqu’à un étirement confortable'],
     },
     step: 2.5,
-    video: 're5b8m-FJio',
+    video: '6dbm3SFjG1U',
     aliases: ['pec deck', 'pectoral machine', 'butterfly', 'chest fly machine'],
   },
   Reverse_Machine_Flyes: {
@@ -331,7 +331,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Face au dossier, bras tendus devant toi', 'Ouvre les bras jusqu’à la ligne des épaules', 'Pense aux coudes, sans trop serrer les omoplates'],
     },
     step: 2.5,
-    video: '6yMdhi2DVao',
+    video: '3dJzVebHVos',
     aliases: ['rear delt machine', 'reverse pec deck', 'rear fly'],
   },
   Leverage_Iso_Row: {
@@ -342,7 +342,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Poitrine contre l’appui', 'Tire les coudes vers l’arrière, au-delà du corps', 'Contracte, puis laisse les bras s’allonger'],
     },
     step: 2.5,
-    video: 'rADR-qRgx2A',
+    video: 'IAojK6K0VLQ',
     aliases: ['low row', 'seated row machine', 'row machine'],
   },
   Leverage_High_Row: {
@@ -353,7 +353,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Cuisses bien calées', 'Tire les poignées vers le bas et l’arrière', 'Remonte en contrôlant'],
     },
     step: 2.5,
-    video: 'wWLSErG8qGk',
+    video: 'beKbbq6NhWY',
     aliases: ['high row', 'lat machine'],
   },
   Machine_Bicep_Curl: {
@@ -375,7 +375,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Coudes alignés avec l’axe', 'Tends les bras complètement', 'Reviens lentement'],
     },
     step: 2.5,
-    video: 'e52m4r4qtDM',
+    video: 'NXy2qhtev4s',
     aliases: ['arm extension machine', 'triceps machine'],
   },
   Ab_Crunch_Machine: {
