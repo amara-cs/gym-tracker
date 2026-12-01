@@ -1,7 +1,8 @@
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useApp } from '../AppContext'
 import { useT } from '../i18n'
-import { equipmentName, getExercise } from '../data/library'
+import { equipmentName, getExercise, loadFrInstructions } from '../data/library'
+import { useEffect, useState } from 'react'
 import GorillaBody, { helpColor } from '../components/GorillaBody'
 import VideoBlock from '../components/VideoBlock'
 import AddToRoutine from '../components/AddToRoutine'
@@ -17,6 +18,13 @@ export default function ExerciseScreen() {
   const { t, lang } = useT()
   const navigate = useNavigate()
   const ex = getExercise(id)
+  const [frSteps, setFrSteps] = useState<string[] | null>(null)
+  useEffect(() => {
+    if (lang !== 'fr') return
+    let alive = true
+    loadFrInstructions().then((m) => { if (alive) setFrSteps(m[id] ?? null) })
+    return () => { alive = false }
+  }, [lang, id])
 
   if (!ex) {
     return (
@@ -66,9 +74,9 @@ export default function ExerciseScreen() {
 
       {ex.instructions.length > 0 && (
         <section className="col">
-          <h2 className="label">{t('instructions')}{lang === 'fr' ? ' (EN)' : ''}</h2>
+          <h2 className="label">{t('instructions')}{lang === 'fr' && !frSteps ? ' (EN)' : ''}</h2>
           <ol className="col small" style={{ margin: 0, paddingLeft: 18, lineHeight: 1.5 }}>
-            {ex.instructions.map((s, i) => <li key={i}>{s}</li>)}
+            {(lang === 'fr' && frSteps ? frSteps : ex.instructions).map((s, i) => <li key={i}>{s}</li>)}
           </ol>
         </section>
       )}

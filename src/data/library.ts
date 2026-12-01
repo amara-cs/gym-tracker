@@ -39,11 +39,11 @@ function defaultStep(eq: string): number {
   return 2.5
 }
 
-function toExercise(r: RawExercise): Exercise {
+function toExercise(r: RawExercise, fr: Record<string, string>): Exercise {
   const c = CURATED[r.id]
   return {
     id: r.id,
-    name: { en: r.n, fr: c?.fr ?? r.n },
+    name: { en: r.n, fr: c?.fr ?? fr[r.id] ?? r.n },
     equipment: r.eq,
     category: r.cat,
     level: r.lvl,
@@ -67,9 +67,10 @@ let loading: Promise<Exercise[]> | null = null
 export function loadLibrary(): Promise<Exercise[]> {
   if (cache) return Promise.resolve(cache)
   if (!loading) {
-    loading = import('./library.json').then((mod) => {
+    loading = Promise.all([import('./library.json'), import('./fr-names.json')]).then(([mod, frMod]) => {
       const raw = (mod.default ?? mod) as unknown as RawExercise[]
-      cache = raw.map(toExercise)
+      const fr = (frMod.default ?? frMod) as unknown as Record<string, string>
+      cache = raw.map((r) => toExercise(r, fr))
       byId = new Map(cache.map((e) => [e.id, e]))
       return cache
     })
@@ -171,3 +172,14 @@ const EQUIPMENT_FR: Record<string, string> = {
 export const equipmentName = (eq: string, lang: Lang) => (lang === 'fr' ? EQUIPMENT_FR[eq] ?? eq : eq)
 
 export const WEIGHT_STEPS = [1, 1.25, 2, 2.5, 5]
+
+let frInstructions: Promise<Record<string, string[]>> | null = null
+/** French step-by-step instructions, loaded only when the app is in French. */
+export function loadFrInstructions(): Promise<Record<string, string[]>> {
+  if (!frInstructions) {
+    frInstructions = import('./fr-instructions.json')
+      .then((m) => (m.default ?? m) as unknown as Record<string, string[]>)
+      .catch(() => ({}))
+  }
+  return frInstructions
+}
