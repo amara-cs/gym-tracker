@@ -10,6 +10,7 @@ import { ExercisePhoto, MachinePhotoButton } from '../components/ExercisePhoto'
 import { IconArrowUp, IconCheck, IconChevronDown, IconChevronRight, IconPlay, IconSwap, IconUndo } from '../components/Icons'
 import { capitalize, MUSCLE_NAMES, splitByLevel } from '../lib/muscles'
 import { formatKg, formatSets, suggest } from '../lib/progression'
+import { platesPerSide, warmupSets } from '../lib/stats'
 import { discardWorkout, finishWorkout, updateProfile, updateWorkout, useActiveWorkout, useLastSets, type LastSets, type Workout } from '../store'
 
 const ACCENT = '#C6F24E'
@@ -93,7 +94,13 @@ function WorkoutView({ workout, last }: { workout: Workout; last: Record<string,
   }, [remaining, restEnd, profile.soundOn])
   const setRest = (end: number) => { setRestEnd(end); localStorage.setItem(REST_KEY, String(end)) }
 
-  const [sheet, setSheet] = useState<'video' | 'swap' | 'photo' | null>(null)
+  const [sheet, setSheet] = useState<'video' | 'swap' | 'photo' | 'warmup' | null>(null)
+  const isBarbell = ex?.equipment === 'barbell'
+  const bar = profile.barKg ?? 20
+  const plateText = (w: number) => {
+    const p = platesPerSide(w, bar)
+    return p.plates.length ? p.plates.map(formatKg).join(' + ') : '-'
+  }
 
   const save = (patch: Partial<Workout>) => updateWorkout(uid, workout.id, patch)
   const replaceCurrent = (fn: (e: Workout['exercises'][number]) => Workout['exercises'][number]) =>
@@ -197,6 +204,10 @@ function WorkoutView({ workout, last }: { workout: Workout; last: Record<string,
         )}
       </div>
 
+      {we.done.length === 0 && !bodyweight && !allDone && (
+        <button type="button" className="link-btn small" style={{ alignSelf: 'flex-start', color: 'var(--accent)' }} onClick={() => setSheet('warmup')}>{t('warmup')}</button>
+      )}
+
       {we.done.length > 0 && (
         <div className="row wrap" style={{ gap: 6 }} aria-label="Logged sets">
           {we.done.map((s, i) => (
@@ -228,6 +239,7 @@ function WorkoutView({ workout, last }: { workout: Workout; last: Record<string,
                 <div className="col" style={{ gap: 6, alignItems: 'center' }}>
                   <Stepper label={t('weightKg')} value={entry.w} display={formatKg(entry.w)} step={step} decimal onSet={(w) => setEntry({ ...entry, w })} />
                   <button type="button" className="link-btn small" style={{ minHeight: 32 }} onClick={cycleStep}>{t('weightStep', { w: formatKg(step) })}</button>
+                  {isBarbell && entry.w > bar && <span className="small muted">{t('perSide')}: {plateText(entry.w)}</span>}
                 </div>
               )}
               <Stepper label={t('reps')} value={entry.r} display={String(entry.r)} step={1} min={1} onSet={(r) => setEntry({ ...entry, r })} />
@@ -262,6 +274,23 @@ function WorkoutView({ workout, last }: { workout: Workout; last: Record<string,
               {ex.cues[lang].map((c) => <li key={c}>{c}</li>)}
             </ul>
           )}
+        </Sheet>
+      )}
+      {sheet === 'warmup' && ex && (
+        <Sheet title={t('warmup')} onClose={() => setSheet(null)}>
+          <p className="small muted">{t('warmupHint')}</p>
+          <ul className="list">
+            {warmupSets(entry.w || sug.weight, step, isBarbell ? bar : 0).map((s, i) => (
+              <li key={i} className="row between" style={{ padding: '12px 0' }}>
+                <span className="display" style={{ fontSize: 24 }}>{formatKg(s.w)} kg × {s.r}</span>
+                {isBarbell && <span className="small muted">{t('perSide')}: {plateText(s.w)}</span>}
+              </li>
+            ))}
+            <li className="row between" style={{ padding: '12px 0' }}>
+              <span className="display" style={{ fontSize: 24, color: 'var(--accent)' }}>{formatKg(entry.w || sug.weight)} kg</span>
+              <span className="small muted">{t('setOf', { i: 1, n: we.sets })}</span>
+            </li>
+          </ul>
         </Sheet>
       )}
       {sheet === 'photo' && ex && (

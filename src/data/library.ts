@@ -88,16 +88,36 @@ export function exerciseName(e: Exercise | undefined, lang: Lang, fallbackId = '
 
 const normalize = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
 
-export function searchExercises(list: Exercise[], query: string, muscle?: MuscleKey | 'all'): Exercise[] {
+export type EquipmentFilter = 'all' | 'machine' | 'cable' | 'dumbbell' | 'barbell' | 'bodyweight' | 'other'
+
+export function equipmentGroup(eq: string): Exclude<EquipmentFilter, 'all'> {
+  if (eq === 'machine') return 'machine'
+  if (eq === 'cable') return 'cable'
+  if (eq === 'dumbbell') return 'dumbbell'
+  if (eq === 'barbell' || eq === 'e-z curl bar') return 'barbell'
+  if (eq === 'body only') return 'bodyweight'
+  return 'other'
+}
+
+export interface SearchOptions {
+  /** Only exercises where one of these is a main muscle */
+  muscles?: MuscleKey[]
+  equipment?: EquipmentFilter
+  includeStretches?: boolean
+}
+
+export function searchExercises(list: Exercise[], query: string, opts: SearchOptions = {}): Exercise[] {
   const q = normalize(query.trim())
   const words = q.split(/\s+/).filter(Boolean)
   const filtered = list.filter((e) => {
-    if (muscle && muscle !== 'all' && (e.muscles[muscle] ?? 0) < 3) return false
+    if (opts.muscles?.length && !opts.muscles.some((k) => (e.muscles[k] ?? 0) >= 3)) return false
+    if (opts.equipment && opts.equipment !== 'all' && equipmentGroup(e.equipment) !== opts.equipment) return false
+    if (!opts.includeStretches && !words.length && e.category === 'stretching') return false
     if (!words.length) return true
     const hay = normalize(`${e.name.en} ${e.name.fr} ${e.equipment} ${e.aliases.join(' ')}`)
     return words.every((w) => hay.includes(w))
   })
-  // Curated (checked) exercises first, then strength before stretching
+  // Checked exercises first, then strength before stretching
   const rank = (e: Exercise) => (e.curated ? 0 : 1) * 10 + (e.category === 'strength' ? 0 : e.category === 'stretching' ? 2 : 1)
   return filtered.sort((a, b) => rank(a) - rank(b) || a.name.en.localeCompare(b.name.en))
 }

@@ -17,6 +17,12 @@ export interface Profile {
   videos: Record<string, string>
   /** Per-exercise weight step for the +/- buttons (machine stacks differ) */
   steps?: Record<string, number>
+  /** Notes unlocked at each gorilla level, keyed by level number */
+  messages?: Record<string, string>
+  /** Barbell weight for the plate calculator */
+  barKg?: number
+  /** Planned training sessions per week (used for the weekly goal and split analysis) */
+  daysPerWeek?: number
   /** False until she has looked through her routines after setup */
   reviewed?: boolean
   createdAt: number

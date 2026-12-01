@@ -130,3 +130,13 @@ h1, h2, h3, p { margin: 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .thumb { width: 56px; height: 56px; border-radius: 12px; object-fit: cover; background: var(--surface-2); flex-shrink: 0; }
 .video-frame { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 14px; background: #000; }
+
+.chip-row { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 4px; margin: 0 -20px; padding-left: 20px; padding-right: 20px; scrollbar-width: none; }
+.chip-row::-webkit-scrollbar { display: none; }
+.chip-btn { height: 40px; padding: 0 14px; border-radius: 20px; border: 1.5px solid var(--line-strong); background: transparent; color: var(--text-2); font-weight: 600; font-size: 14px; white-space: nowrap; flex-shrink: 0; }
+.chip-btn[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.chip-btn.sub { height: 36px; font-size: 13px; }
+.chip-btn.sub[aria-pressed='true'] { background: transparent; color: var(--accent); }
+.hscroll { display: flex; gap: 10px; overflow-x: auto; margin: 0 -20px; padding: 0 20px 4px; scrollbar-width: none; }
+.hscroll::-webkit-scrollbar { display: none; }
+.toast { position: fixed; left: 50%; bottom: calc(96px + var(--safe-bottom)); transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 12px; font-weight: 600; z-index: 60; }

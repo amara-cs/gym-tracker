@@ -63,3 +63,47 @@ export function levelForSets(sets: number): MuscleLevel {
   if (sets < 10) return 2
   return 3
 }
+
+export interface MuscleGroup {
+  key: string
+  name: { en: string; fr: string }
+  muscles: { key: string; name: { en: string; fr: string }; keys: MuscleKey[] }[]
+}
+
+/** How the library and analysis group the 28 muscles for people (not anatomists). */
+export const MUSCLE_GROUPS: MuscleGroup[] = [
+  { key: 'chest', name: { en: 'Chest', fr: 'Pectoraux' }, muscles: [
+    { key: 'pecUpper', name: { en: 'Upper chest', fr: 'Haut des pecs' }, keys: ['pecUpper'] },
+    { key: 'pecLower', name: { en: 'Lower chest', fr: 'Bas des pecs' }, keys: ['pecLower'] },
+  ] },
+  { key: 'back', name: { en: 'Back', fr: 'Dos' }, muscles: [
+    { key: 'lats', name: { en: 'Lats', fr: 'Grands dorsaux' }, keys: ['lats', 'teresMajor'] },
+    { key: 'midBack', name: { en: 'Mid back', fr: 'Milieu du dos' }, keys: ['rhomboids', 'trapsMid', 'trapsLower', 'infraspinatus'] },
+    { key: 'traps', name: { en: 'Traps', fr: 'Trapèzes' }, keys: ['trapsUpper'] },
+    { key: 'lowerBack', name: { en: 'Lower back', fr: 'Lombaires' }, keys: ['lowerBack'] },
+  ] },
+  { key: 'shoulders', name: { en: 'Shoulders', fr: 'Épaules' }, muscles: [
+    { key: 'deltFront', name: { en: 'Front delts', fr: 'Deltoïdes avant' }, keys: ['deltFront'] },
+    { key: 'deltSide', name: { en: 'Side delts', fr: 'Deltoïdes latéraux' }, keys: ['deltSide'] },
+    { key: 'deltRear', name: { en: 'Rear delts', fr: 'Deltoïdes arrière' }, keys: ['deltRear'] },
+  ] },
+  { key: 'arms', name: { en: 'Arms', fr: 'Bras' }, muscles: [
+    { key: 'biceps', name: { en: 'Biceps', fr: 'Biceps' }, keys: ['biceps', 'brachialis'] },
+    { key: 'triceps', name: { en: 'Triceps', fr: 'Triceps' }, keys: ['triceps'] },
+    { key: 'forearms', name: { en: 'Forearms', fr: 'Avant-bras' }, keys: ['forearmFlex', 'forearmExt'] },
+  ] },
+  { key: 'legs', name: { en: 'Legs', fr: 'Jambes' }, muscles: [
+    { key: 'quads', name: { en: 'Quads', fr: 'Quadriceps' }, keys: ['quads'] },
+    { key: 'hamstrings', name: { en: 'Hamstrings', fr: 'Ischios' }, keys: ['hamstrings'] },
+    { key: 'adductors', name: { en: 'Adductors', fr: 'Adducteurs' }, keys: ['adductors'] },
+    { key: 'calves', name: { en: 'Calves', fr: 'Mollets' }, keys: ['calves', 'shins'] },
+  ] },
+  { key: 'glutes', name: { en: 'Glutes', fr: 'Fessiers' }, muscles: [
+    { key: 'glutes', name: { en: 'Glutes', fr: 'Grand fessier' }, keys: ['glutes'] },
+    { key: 'glutesMed', name: { en: 'Glute medius', fr: 'Moyen fessier' }, keys: ['glutesMed'] },
+  ] },
+  { key: 'core', name: { en: 'Core', fr: 'Abdos' }, muscles: [
+    { key: 'abs', name: { en: 'Abs', fr: 'Abdominaux' }, keys: ['abs', 'serratus'] },
+    { key: 'obliques', name: { en: 'Obliques', fr: 'Obliques' }, keys: ['obliques'] },
+  ] },
+]

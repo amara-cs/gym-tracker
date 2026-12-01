@@ -66,3 +66,14 @@ export function levelFor(workouts: number): { level: number; progress: number; t
   if (next === undefined) return { level, progress: 1, toNext: null }
   return { level, progress: (workouts - cur) / (next - cur), toNext: next - workouts }
 }
+
+export const LEVEL_NAMES: { en: string; fr: string }[] = [
+  { en: 'Baby gorilla', fr: 'Bébé gorille' },
+  { en: 'Juvenile', fr: 'Jeune gorille' },
+  { en: 'Young silverback', fr: 'Jeune dos argenté' },
+  { en: 'Silverback', fr: 'Dos argenté' },
+  { en: 'Alpha silverback', fr: 'Dos argenté alpha' },
+  { en: 'Troop leader', fr: 'Chef de troupe' },
+  { en: 'Mountain legend', fr: 'Légende des montagnes' },
+  { en: 'King of the jungle', fr: 'Roi de la jungle' },
+]

@@ -27,7 +27,7 @@ export default function TodayScreen() {
   const weekStart = startOfWeek().getTime()
   const doneThisWeek = (finished ?? []).filter((w) => (w.finishedAt ?? 0) >= weekStart).length
   const program = PROGRAMS.find((p) => p.id === profile.programId)
-  const weekTarget = program?.days ?? Math.max(ordered.length, 1)
+  const weekTarget = profile.daysPerWeek ?? program?.days ?? Math.max(ordered.length, 1)
   const lvl = levelFor(finished?.length ?? 0)
 
   if (profile.reviewed === false) return <Navigate to="/review" replace />

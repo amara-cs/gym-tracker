@@ -19,6 +19,10 @@ import RoutineEditScreen from './screens/RoutineEditScreen'
 import ProgressScreen from './screens/ProgressScreen'
 import SettingsScreen from './screens/SettingsScreen'
 import ReviewScreen from './screens/ReviewScreen'
+import AnalyzeScreen from './screens/AnalyzeScreen'
+import TipsScreen from './screens/TipsScreen'
+import ExerciseStatsScreen from './screens/ExerciseStatsScreen'
+import BodyScreen from './screens/BodyScreen'
 
 export default function App() {
   const user = useAuthUser()
@@ -65,6 +69,10 @@ function SignedIn({ user }: { user: User }) {
               <Route path="/progress" element={<ProgressScreen />} />
               <Route path="/settings" element={<SettingsScreen />} />
               <Route path="/review" element={<ReviewScreen />} />
+              <Route path="/analyze" element={<AnalyzeScreen />} />
+              <Route path="/tips" element={<TipsScreen />} />
+              <Route path="/stats/:id" element={<ExerciseStatsScreen />} />
+              <Route path="/body" element={<BodyScreen />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </div>

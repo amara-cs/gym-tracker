@@ -24,6 +24,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Banc à 30-45°, omoplates serrées', 'Descends les haltères vers le haut des pectoraux, coudes à environ 45° du corps', 'Pousse vers le haut en rapprochant légèrement les haltères'],
     },
     step: 2,
+    video: 'JKnpHchOWPU',
   },
   Seated_Cable_Rows: {
     fr: 'Rowing assis à la poulie',
@@ -33,6 +34,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Dos droit, genoux légèrement fléchis', 'Tire la poignée vers le nombril en serrant les omoplates', 'Laisse les bras s’allonger sans arrondir le dos'],
     },
     step: 2.5,
+    video: 'GZbfZ033f74',
   },
   'Wide-Grip_Lat_Pulldown': {
     fr: 'Tirage vertical prise large',
@@ -42,6 +44,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Poitrine sortie, buste légèrement incliné', 'Tire la barre vers le haut de la poitrine, coudes vers les côtes', 'Remonte la barre en contrôlant'],
     },
     step: 2.5,
+    video: 'lueEJGjTuPQ',
   },
   Side_Lateral_Raise: {
     fr: 'Élévations latérales haltères',
@@ -51,6 +54,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Coudes légèrement fléchis, ce sont eux qui montent', 'Monte jusqu’à hauteur d’épaules, pas plus', 'Redescends lentement, sans élan'],
     },
     step: 1,
+    video: 'XPPfnSEATJA',
   },
   Standing_Biceps_Cable_Curl: {
     fr: 'Curl biceps à la poulie',
@@ -60,6 +64,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Coudes collés au corps', 'Monte et contracte en haut', 'Redescends complètement, lentement'],
     },
     step: 2.5,
+    video: '16aEi1a68E0',
   },
   Triceps_Pushdown: {
     fr: 'Extension triceps à la poulie haute',
@@ -69,6 +74,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Coudes fixes le long du corps', 'Pousse jusqu’à bras tendus', 'Laisse remonter jusqu’à hauteur de poitrine'],
     },
     step: 2.5,
+    video: 'HIKzvHkibWc',
   },
   Barbell_Squat: {
     fr: 'Squat barre',
@@ -78,6 +84,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Gaine les abdos avant chaque répétition', 'Genoux dans l’axe des pieds', 'Descends aussi bas que possible dos neutre, pousse avec le milieu du pied'],
     },
     step: 2.5,
+    video: '7v_V6xiA_AA',
   },
   Romanian_Deadlift: {
     fr: 'Soulevé de terre roumain',
@@ -87,6 +94,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Genoux souples, pousse les hanches en arrière', 'Barre près des jambes, dos plat', 'Arrête à l’étirement des ischios, puis ramène les hanches'],
     },
     step: 2.5,
+    video: 'qWb5Zr98B-M',
   },
   Barbell_Hip_Thrust: {
     fr: 'Hip thrust barre',
@@ -96,6 +104,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Haut du dos sur le bord du banc, pieds à plat', 'Menton et côtes rentrés, pousse avec les talons', 'Serre les fessiers une seconde en haut'],
     },
     step: 2.5,
+    video: 'LM8XHLYJoYs',
   },
   Lying_Leg_Curls: {
     fr: 'Leg curl allongé',
@@ -105,6 +114,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Hanches plaquées sur le banc', 'Ramène les talons vers les fessiers', 'Redescends lentement'],
     },
     step: 2.5,
+    video: 'SbSNUXPRkc8',
   },
   Standing_Calf_Raises: {
     fr: 'Extensions des mollets debout',
@@ -114,6 +124,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Étirement complet en bas', 'Monte le plus haut possible et marque une pause', 'Sans rebond'],
     },
     step: 2.5,
+    video: 'MAMzF7iZNkc',
   },
   Cable_Crunch: {
     fr: 'Crunch à la poulie',
@@ -123,6 +134,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['À genoux, corde de chaque côté de la tête', 'Enroule les côtes vers le bassin, les hanches ne bougent pas', 'Expire en contractant'],
     },
     step: 2.5,
+    video: 'kc0PRn372lo',
   },
   Dumbbell_Bench_Press: {
     fr: 'Développé couché haltères',
@@ -132,6 +144,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Pieds ancrés, omoplates serrées et basses', 'Descends au niveau de la poitrine, coudes à environ 45°', 'Pousse en léger arc de cercle'],
     },
     step: 2,
+    video: 'AuNRCrdhquE',
   },
   'Bent_Over_Two-Dumbbell_Row': {
     fr: 'Rowing haltères buste penché',
@@ -141,6 +154,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Buste penché, dos plat', 'Tire les haltères vers les hanches', 'Marque une pause, redescends en contrôlant'],
     },
     step: 2,
+    video: '--gDUDFKx6Q',
   },
   Dumbbell_Shoulder_Press: {
     fr: 'Développé épaules haltères',
@@ -150,6 +164,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Assise bien droite, abdos gainés', 'Pousse vers le haut jusqu’à bras presque tendus', 'Redescends à hauteur des oreilles'],
     },
     step: 2,
+    video: 'lfb3ffbrd4Q',
   },
   Face_Pull: {
     fr: 'Face pull',
@@ -159,6 +174,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Corde à hauteur du visage', 'Tire vers le front, coudes hauts et écartés', 'Termine en tournant les mains vers l’arrière'],
     },
     step: 2.5,
+    video: '0Po47vvj9g4',
   },
   Hammer_Curls: {
     fr: 'Curl marteau',
@@ -168,6 +184,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Paumes face à face tout du long', 'Coudes le long du corps', 'Redescends lentement'],
     },
     step: 2,
+    video: 'CFBZ4jN1CMI',
   },
   Cable_Rope_Overhead_Triceps_Extension: {
     fr: 'Extension triceps à la corde au-dessus de la tête',
@@ -177,6 +194,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Dos à la poulie, corde derrière la tête', 'Coudes vers l’avant et immobiles', 'Tends les bras complètement'],
     },
     step: 2.5,
+    video: 'mRozZKkGIfg',
   },
   Leg_Press: {
     fr: 'Presse à cuisses',
@@ -186,6 +204,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Bas du dos collé au dossier', 'Descends jusqu’à environ 90° aux genoux', 'Ne verrouille pas les genoux en haut'],
     },
     step: 5,
+    video: '8ZrJ8Q9SNbY',
   },
   Split_Squat_with_Dumbbells: {
     fr: 'Fente statique haltères',
@@ -195,6 +214,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Grand écart entre les pieds, buste droit', 'Descends le genou arrière à la verticale', 'Pousse avec le talon avant'],
     },
     step: 2,
+    video: 'Wcmg-3iHwjQ',
   },
   Seated_Leg_Curl: {
     fr: 'Leg curl assis',
@@ -204,6 +224,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Coussin bien serré sur les cuisses', 'Fléchis complètement', 'Remonte lentement'],
     },
     step: 2.5,
+    video: '6aFuzQMYE00',
   },
   Thigh_Abductor: {
     fr: 'Abducteurs à la machine',
@@ -213,6 +234,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Assise droite ou légèrement penchée en avant', 'Écarte les genoux et marque une pause', 'Reviens en contrôlant'],
     },
     step: 2.5,
+    video: 'G_8LItOiZ0Q',
   },
   Leg_Extensions: {
     fr: 'Leg extension',
@@ -222,6 +244,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Genou aligné avec l’axe de la machine', 'Tends les jambes et contracte', 'Redescends lentement'],
     },
     step: 2.5,
+    video: '2lvdnQg04PM',
   },
   Hanging_Leg_Raise: {
     fr: 'Relevé de jambes suspendu',
@@ -231,6 +254,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Suspendue, sans balancer', 'Monte les jambes en enroulant le bassin', 'Redescends lentement'],
     },
     step: 0,
+    video: 'Pr1ieGZ5atk',
     bodyweight: true,
   },
   Incline_Cable_Flye: {
@@ -241,6 +265,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Banc à 30°, coudes légèrement fléchis', 'Ouvre jusqu’à sentir l’étirement des pectoraux', 'Ramène les mains au-dessus du haut de la poitrine'],
     },
     step: 2.5,
+    video: 'GtHNC-5GtR0',
   },
   'Straight-Arm_Pulldown': {
     fr: 'Tirage bras tendus à la poulie',
@@ -250,6 +275,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Bras presque tendus, buste légèrement penché', 'Ramène la barre jusqu’aux cuisses', 'Sens les dorsaux travailler, pas les bras'],
     },
     step: 2.5,
+    video: 'r34PR1mxzmU',
   },
 
   // Selectorized machines (the kind found on Technogym and similar lines)
@@ -261,6 +287,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Poignées à mi-hauteur de poitrine', 'Omoplates plaquées contre le dossier', 'Pousse sans verrouiller les coudes'],
     },
     step: 2.5,
+    video: 'n1Dyy3De1Rc',
     aliases: ['chest press machine', 'presse pectoraux'],
   },
   Leverage_Incline_Chest_Press: {
@@ -271,6 +298,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Règle le siège pour démarrer à hauteur du haut des pectoraux', 'Pousse vers le haut et l’avant', 'Redescends lentement jusqu’à l’étirement des pectoraux'],
     },
     step: 2.5,
+    video: '_OodPWexj_g',
     aliases: ['incline chest press machine'],
   },
   Machine_Shoulder_Military_Press: {
@@ -281,6 +309,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Poignées au niveau des oreilles au départ', 'Dos plaqué contre le dossier', 'Pousse sans hausser les épaules'],
     },
     step: 2.5,
+    video: 'v_2ZrziwRE0',
     aliases: ['shoulder press machine', 'presse épaules'],
   },
   Butterfly: {
@@ -291,6 +320,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Poignées à hauteur de poitrine, coudes légèrement fléchis', 'Ramène les mains en arc de cercle', 'Ouvre lentement jusqu’à un étirement confortable'],
     },
     step: 2.5,
+    video: 're5b8m-FJio',
     aliases: ['pec deck', 'pectoral machine', 'butterfly', 'chest fly machine'],
   },
   Reverse_Machine_Flyes: {
@@ -301,6 +331,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Face au dossier, bras tendus devant toi', 'Ouvre les bras jusqu’à la ligne des épaules', 'Pense aux coudes, sans trop serrer les omoplates'],
     },
     step: 2.5,
+    video: '6yMdhi2DVao',
     aliases: ['rear delt machine', 'reverse pec deck', 'rear fly'],
   },
   Leverage_Iso_Row: {
@@ -311,6 +342,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Poitrine contre l’appui', 'Tire les coudes vers l’arrière, au-delà du corps', 'Contracte, puis laisse les bras s’allonger'],
     },
     step: 2.5,
+    video: 'rADR-qRgx2A',
     aliases: ['low row', 'seated row machine', 'row machine'],
   },
   Leverage_High_Row: {
@@ -321,6 +353,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Cuisses bien calées', 'Tire les poignées vers le bas et l’arrière', 'Remonte en contrôlant'],
     },
     step: 2.5,
+    video: 'wWLSErG8qGk',
     aliases: ['high row', 'lat machine'],
   },
   Machine_Bicep_Curl: {
@@ -331,6 +364,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Coudes alignés avec l’axe de la machine', 'Monte et contracte', 'Redescends complètement'],
     },
     step: 2.5,
+    video: 'VV8Q9kb5dPw',
     aliases: ['arm curl machine'],
   },
   Machine_Triceps_Extension: {
@@ -341,6 +375,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Coudes alignés avec l’axe', 'Tends les bras complètement', 'Reviens lentement'],
     },
     step: 2.5,
+    video: 'e52m4r4qtDM',
     aliases: ['arm extension machine', 'triceps machine'],
   },
   Ab_Crunch_Machine: {
@@ -351,6 +386,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Enroule les côtes vers le bassin', 'Ne tire pas avec les bras', 'Expire en contractant'],
     },
     step: 2.5,
+    video: 'GYC04FFti4I',
     aliases: ['abdominal machine', 'abdominal crunch'],
   },
   Seated_Calf_Raise: {
@@ -361,6 +397,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Coussin sur le bas des cuisses', 'Étirement complet en bas', 'Monte haut et marque une pause'],
     },
     step: 2.5,
+    video: '3ZRe_QpvRPg',
     aliases: ['calf machine'],
   },
   Thigh_Adductor: {
@@ -371,6 +408,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Assise droite, coussins à l’intérieur des genoux', 'Serre les jambes', 'Rouvre lentement'],
     },
     step: 2.5,
+    video: 'CjAVezAggkI',
     aliases: ['adductor machine'],
   },
   Hyperextensions_Back_Extensions: {
@@ -381,6 +419,7 @@ export const CURATED: Record<string, Curated> = {
       fr: ['Hanches au bord du coussin', 'Descends dos plat', 'Remonte jusqu’à l’alignement du corps, pas plus'],
     },
     step: 2.5,
+    video: 'xyV2rF8ismg',
     bodyweight: true,
     aliases: ['back extension', 'lower back machine', 'lombaires'],
   },

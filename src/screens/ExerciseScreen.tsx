@@ -1,9 +1,10 @@
-import { useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useApp } from '../AppContext'
 import { useT } from '../i18n'
 import { equipmentName, getExercise } from '../data/library'
 import GorillaBody, { helpColor } from '../components/GorillaBody'
 import VideoBlock from '../components/VideoBlock'
+import AddToRoutine from '../components/AddToRoutine'
 import { ExercisePhoto, MachinePhotoButton } from '../components/ExercisePhoto'
 import { IconChevronLeft } from '../components/Icons'
 import { capitalize, MUSCLE_NAMES, splitByLevel } from '../lib/muscles'
@@ -35,6 +36,8 @@ export default function ExerciseScreen() {
 
       <ExercisePhoto exercise={ex} size="100%" animate style={{ height: 'auto', aspectRatio: '4 / 3' }} />
       <MachinePhotoButton exercise={ex} />
+      <AddToRoutine exercise={ex} />
+      <Link to={`/stats/${ex.id}`} className="btn">{t('progress')}</Link>
 
       <div className="card stage" style={{ paddingTop: 34 }}>
         <GorillaBody muscles={ex.muscles} size={250} lang={lang} accent={ACCENT} />
