@@ -21,6 +21,8 @@ export interface Profile {
   messages?: Record<string, string>
   /** Barbell weight for the plate calculator */
   barKg?: number
+  /** Show the warm-up sets link during workouts (off unless she turns it on) */
+  showWarmup?: boolean
   /** Planned training sessions per week (used for the weekly goal and split analysis) */
   daysPerWeek?: number
   /** False until she has looked through her routines after setup */

@@ -34,6 +34,15 @@ export default function SettingsScreen() {
       </section>
 
       <section className="col">
+        <h2 className="label">{t('warmup')}</h2>
+        <div className="seg" role="group" aria-label={t('warmup')}>
+          <button type="button" aria-pressed={profile.showWarmup === true} onClick={() => updateProfile(uid, { showWarmup: true })}>{t('on')}</button>
+          <button type="button" aria-pressed={profile.showWarmup !== true} onClick={() => updateProfile(uid, { showWarmup: false })}>{t('off')}</button>
+        </div>
+        <p className="small muted">{lang === 'fr' ? 'Affiche un lien vers des séries d’échauffement avant la première série de chaque exercice.' : 'Shows a link to suggested warm-up sets before the first set of each exercise.'}</p>
+      </section>
+
+      <section className="col">
         <h2 className="label">{t('barWeight')}</h2>
         <div className="seg" role="group" aria-label={t('barWeight')}>
           {[20, 15, 10].map((kg) => (

@@ -204,7 +204,7 @@ function WorkoutView({ workout, last }: { workout: Workout; last: Record<string,
         )}
       </div>
 
-      {we.done.length === 0 && !bodyweight && !allDone && (
+      {profile.showWarmup === true && we.done.length === 0 && !bodyweight && !allDone && (
         <button type="button" className="link-btn small" style={{ alignSelf: 'flex-start', color: 'var(--accent)' }} onClick={() => setSheet('warmup')}>{t('warmup')}</button>
       )}
 
