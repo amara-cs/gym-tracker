@@ -1,10 +1,8 @@
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { useApp } from '../AppContext'
 import { useT } from '../i18n'
-import { equipmentName, getExercise, loadFrInstructions } from '../data/library'
-import { useEffect, useState } from 'react'
+import { getExercise } from '../data/library'
 import GorillaBody, { helpColor } from '../components/GorillaBody'
-import VideoBlock from '../components/VideoBlock'
+import ExerciseHowTo from '../components/ExerciseHowTo'
 import AddToRoutine from '../components/AddToRoutine'
 import { ExercisePhoto, MachinePhotoButton } from '../components/ExercisePhoto'
 import { IconChevronLeft } from '../components/Icons'
@@ -14,17 +12,9 @@ const ACCENT = '#C6F24E'
 
 export default function ExerciseScreen() {
   const { id = '' } = useParams()
-  const { uid, profile } = useApp()
   const { t, lang } = useT()
   const navigate = useNavigate()
   const ex = getExercise(id)
-  const [frSteps, setFrSteps] = useState<string[] | null>(null)
-  useEffect(() => {
-    if (lang !== 'fr') return
-    let alive = true
-    loadFrInstructions().then((m) => { if (alive) setFrSteps(m[id] ?? null) })
-    return () => { alive = false }
-  }, [lang, id])
 
   if (!ex) {
     return (
@@ -58,29 +48,7 @@ export default function ExerciseScreen() {
         {helping.length > 0 && <span className="muted"> · {helping.map((k) => MUSCLE_NAMES[lang][k]).join(', ')}</span>}
       </p>
 
-      <section className="col">
-        <h2 className="label">{t('formVideo')}</h2>
-        <VideoBlock uid={uid} profile={profile} exercise={ex} />
-      </section>
-
-      {ex.cues && (
-        <section className="col">
-          <h2 className="label">{t('cues')}</h2>
-          <ul className="col" style={{ margin: 0, paddingLeft: 18 }}>
-            {ex.cues[lang].map((c) => <li key={c}>{c}</li>)}
-          </ul>
-        </section>
-      )}
-
-      {ex.instructions.length > 0 && (
-        <section className="col">
-          <h2 className="label">{t('instructions')}{lang === 'fr' && !frSteps ? ' (EN)' : ''}</h2>
-          <ol className="col small" style={{ margin: 0, paddingLeft: 18, lineHeight: 1.5 }}>
-            {(lang === 'fr' && frSteps ? frSteps : ex.instructions).filter((s) => s.trim()).map((s, i) => <li key={i}>{s}</li>)}
-          </ol>
-        </section>
-      )}
-      <p className="small muted">{t('equipment')}: {equipmentName(ex.equipment, lang)}</p>
+      <ExerciseHowTo exercise={ex} />
     </main>
   )
 }

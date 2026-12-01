@@ -36,7 +36,8 @@ export function suggest(last: SetEntry[] | undefined, sets: number, repMin: numb
   return { weight: topWeight, reps, kind: 'add-reps' }
 }
 
-export const formatKg = (w: number) => (Number.isInteger(w) ? String(w) : w.toFixed(1).replace(/\.0$/, ''))
+/** Up to two decimals, so machine add-on weights like 6.25 kg show exactly. */
+export const formatKg = (w: number) => String(Math.round(w * 100) / 100)
 
 export const formatSets = (sets: SetEntry[], bodyweight = false) => {
   if (!sets.length) return ''

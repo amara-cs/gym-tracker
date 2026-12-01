@@ -5,7 +5,7 @@ import { useT } from '../i18n'
 import { alternatives, equipmentName, exerciseName, getExercise, WEIGHT_STEPS, type Exercise } from '../data/library'
 import GorillaBody, { helpColor } from '../components/GorillaBody'
 import { Loading, Sheet, Stepper } from '../components/ui'
-import VideoBlock from '../components/VideoBlock'
+import ExerciseHowTo from '../components/ExerciseHowTo'
 import { ExercisePhoto, MachinePhotoButton } from '../components/ExercisePhoto'
 import { IconArrowUp, IconCheck, IconChevronDown, IconChevronRight, IconPlay, IconSwap, IconUndo } from '../components/Icons'
 import { capitalize, MUSCLE_NAMES, splitByLevel } from '../lib/muscles'
@@ -94,8 +94,17 @@ function WorkoutView({ workout, last }: { workout: Workout; last: Record<string,
   }, [remaining, restEnd, profile.soundOn])
   const setRest = (end: number) => { setRestEnd(end); localStorage.setItem(REST_KEY, String(end)) }
 
-  const [sheet, setSheet] = useState<'video' | 'swap' | 'photo' | 'warmup' | null>(null)
+  const [sheet, setSheet] = useState<'swap' | 'photo' | 'warmup' | null>(null)
   const swaps = sheet === 'swap' && ex ? alternatives(library, ex) : []
+  // "How to do it" dropdown: closed by default, closes again when she moves to another exercise
+  const howToKey = `${idx}-${we.exerciseId}`
+  const [howTo, setHowTo] = useState({ key: howToKey, open: false })
+  const howToOpen = howTo.key === howToKey && howTo.open
+  const howToRef = useRef<HTMLDivElement>(null)
+  const openHowTo = (open: boolean, scroll = false) => {
+    setHowTo({ key: howToKey, open })
+    if (scroll) requestAnimationFrame(() => howToRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+  }
   const isBarbell = ex?.equipment === 'barbell'
   const bar = profile.barKg ?? 20
   const plateText = (w: number) => {
@@ -174,7 +183,7 @@ function WorkoutView({ workout, last }: { workout: Workout; last: Record<string,
         <div className="row between" style={{ alignItems: 'center' }}>
           <h1 className="display grow" style={{ fontSize: 34 }}>{name}</h1>
           <div className="row" style={{ gap: 8 }}>
-            <button type="button" className="btn icon round" aria-label={t('formVideo')} onClick={() => setSheet('video')} style={{ background: ACCENT, color: 'var(--on-accent)', border: 0 }}><IconPlay /></button>
+            <button type="button" className="btn icon round" aria-label={t('formVideo')} onClick={() => openHowTo(true, true)} style={{ background: ACCENT, color: 'var(--on-accent)', border: 0 }}><IconPlay /></button>
             <button type="button" className="btn icon round" aria-label={t('swap')} onClick={() => setSheet('swap')}><IconSwap /></button>
           </div>
         </div>
@@ -189,6 +198,33 @@ function WorkoutView({ workout, last }: { workout: Workout; last: Record<string,
           )}
         </p>
       </div>
+
+      {ex && (
+        <div ref={howToRef} className="card col" style={{ padding: 0, gap: 0, scrollMarginTop: 12 }}>
+          <button
+            type="button"
+            aria-expanded={howToOpen}
+            aria-controls="how-to"
+            onClick={() => openHowTo(!howToOpen)}
+            className="row between"
+            style={{ width: '100%', padding: '14px 16px', border: 0, background: 'none', color: 'inherit', font: 'inherit', textAlign: 'left', gap: 12 }}
+          >
+            <span className="col" style={{ gap: 2 }}>
+              <span className="label accent">{t('instructions')}</span>
+              <span className="small muted">{lang === 'fr' ? 'Vidéo, points clés, étape par étape' : 'Video, form cues, step by step'}</span>
+            </span>
+            <IconChevronDown size={20} style={{ flexShrink: 0, transform: howToOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }} />
+          </button>
+          {howToOpen && (
+            <div id="how-to" className="col" style={{ gap: 14, padding: '0 16px 16px' }}>
+              <ExerciseHowTo exercise={ex} />
+              <button type="button" className="btn" onClick={() => openHowTo(false)}>
+                <IconChevronDown size={18} style={{ transform: 'rotate(180deg)' }} />{lang === 'fr' ? 'Masquer' : 'Hide'}
+              </button>
+            </div>
+          )}
+        </div>
+      )}
 
       <div className="card row between" style={{ gap: 12 }}>
         <div className="grow">
@@ -266,17 +302,6 @@ function WorkoutView({ workout, last }: { workout: Workout; last: Record<string,
 
       <button type="button" className="link-btn small danger" style={{ alignSelf: 'center', color: 'var(--danger)' }} onClick={discard}>{t('discard')}</button>
 
-      {sheet === 'video' && ex && (
-        <Sheet title={t('formVideo')} onClose={() => setSheet(null)}>
-          <p style={{ fontWeight: 700 }}>{name}</p>
-          <VideoBlock uid={uid} profile={profile} exercise={ex} />
-          {ex.cues && (
-            <ul className="col small" style={{ margin: 0, paddingLeft: 18 }}>
-              {ex.cues[lang].map((c) => <li key={c}>{c}</li>)}
-            </ul>
-          )}
-        </Sheet>
-      )}
       {sheet === 'warmup' && ex && (
         <Sheet title={t('warmup')} onClose={() => setSheet(null)}>
           <p className="small muted">{t('warmupHint')}</p>
@@ -305,19 +330,31 @@ function WorkoutView({ workout, last }: { workout: Workout; last: Record<string,
           {swaps.length === 0 && (
             <p className="muted">{lang === 'fr' ? 'Aucun exercice assez proche dans la bibliothèque.' : 'No close match in the library.'}</p>
           )}
+          {swaps.length > 0 && (
+            <p className="small muted">{lang === 'fr' ? 'Classés selon les muscles en commun avec cet exercice.' : 'Ranked by how many muscles they share with this exercise.'}</p>
+          )}
           <ul className="list">
-            {swaps.map((alt) => (
-              <li key={alt.id}>
-                <button type="button" className="list-item" onClick={() => swapTo(alt)}>
-                  <ExercisePhoto exercise={alt} size={56} />
-                  <span className="grow">
-                    <span style={{ display: 'block', fontWeight: 600 }}>{alt.name[lang]}</span>
-                    <span className="small muted">{equipmentName(alt.equipment, lang)}</span>
-                  </span>
-                  <IconChevronRight size={18} />
-                </button>
-              </li>
-            ))}
+            {swaps.map(({ exercise: alt, match }) => {
+              const pct = Math.round(match * 100)
+              return (
+                <li key={alt.id}>
+                  <button type="button" className="list-item" onClick={() => swapTo(alt)}>
+                    <ExercisePhoto exercise={alt} size={56} />
+                    <span className="grow col" style={{ gap: 4, minWidth: 0 }}>
+                      <span style={{ fontWeight: 600 }}>{alt.name[lang]}</span>
+                      <span className="small muted">{equipmentName(alt.equipment, lang)}</span>
+                      <span className="row" style={{ gap: 8 }} aria-label={lang === 'fr' ? `${pct} % de muscles en commun` : `${pct}% muscle match`}>
+                        <span aria-hidden="true" style={{ flex: 1, height: 6, borderRadius: 3, background: 'var(--line)', overflow: 'hidden' }}>
+                          <span style={{ display: 'block', width: `${pct}%`, height: '100%', borderRadius: 3, background: ACCENT }} />
+                        </span>
+                        <span aria-hidden="true" className="small" style={{ fontWeight: 700, fontVariantNumeric: 'tabular-nums', minWidth: 38, textAlign: 'right' }}>{pct}%</span>
+                      </span>
+                    </span>
+                    <IconChevronRight size={18} style={{ flexShrink: 0 }} />
+                  </button>
+                </li>
+              )
+            })}
           </ul>
         </Sheet>
       )}

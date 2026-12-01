@@ -39,6 +39,14 @@ function defaultStep(eq: string): number {
   return 2.5
 }
 
+/** Exercises the source dataset tags with the wrong main muscle. */
+const MUSCLE_FIXES: Record<string, MuscleMap> = {
+  Cable_Hip_Adduction: { adductors: 3 },
+  Hip_Flexion_with_Band: { quads: 2, abs: 1 },
+  Flutter_Kicks: { abs: 3, quads: 1 },
+  Cable_Internal_Rotation: { pecLower: 1, deltFront: 1 },
+}
+
 function toExercise(r: RawExercise, fr: Record<string, string>): Exercise {
   const c = CURATED[r.id]
   return {
@@ -47,7 +55,7 @@ function toExercise(r: RawExercise, fr: Record<string, string>): Exercise {
     equipment: r.eq,
     category: r.cat,
     level: r.lvl,
-    muscles: c?.m ?? r.m,
+    muscles: c?.m ?? MUSCLE_FIXES[r.id] ?? r.m,
     images: r.img,
     instructions: r.ins,
     cues: c?.cues,
@@ -130,7 +138,7 @@ const AREA_OF = new Map<MuscleKey, string>(
 
 /** Highest level per muscle area. Comparing areas instead of single muscles keeps two rows similar
  *  even when one lists "rhomboids" and the other "middle traps" as the main muscle. */
-function areaLevels(m: MuscleMap): Map<string, number> {
+export function areaLevels(m: MuscleMap): Map<string, number> {
   const out = new Map<string, number>()
   for (const [k, v] of Object.entries(m)) {
     const area = AREA_OF.get(k as MuscleKey) ?? k
@@ -142,31 +150,57 @@ function areaLevels(m: MuscleMap): Map<string, number> {
 const SWAP_CATEGORIES = new Set(['strength', 'powerlifting'])
 
 /** How alike two muscle profiles are, from 0 to 1 (cosine similarity over muscle areas). */
-function similarity(a: Map<string, number>, b: Map<string, number>): number {
+export function similarity(a: Map<string, number>, b: Map<string, number>): number {
   let dot = 0, na = 0, nb = 0
   for (const [k, v] of a) { na += v * v; dot += v * (b.get(k) ?? 0) }
   for (const v of b.values()) nb += v * v
   return na && nb ? dot / Math.sqrt(na * nb) : 0
 }
 
-/** Exercises that train the same main muscles, for the "machine taken" swap. Best matches first. */
-export function alternatives(list: Exercise[], target: Exercise, limit = 15): Exercise[] {
+const GYM_EQUIPMENT = new Set(['machine', 'cable', 'dumbbell', 'barbell', 'e-z curl bar'])
+
+/** Small ranking nudge toward exercises that are easy to do in a regular gym. */
+function practicality(e: Exercise): number {
+  let p = 0
+  if (e.curated) p += 0.06
+  if (GYM_EQUIPMENT.has(e.equipment)) p += 0.04
+  else if (e.equipment !== 'body only') p -= 0.04
+  if (/\b(bands?|chains?)\b/i.test(e.name.en)) p -= 0.06
+  if (e.level === 'expert') p -= 0.03
+  return p
+}
+
+export interface Alternative {
+  exercise: Exercise
+  /** How much the muscle profiles overlap, 0 to 1 */
+  match: number
+}
+
+/** Close matches are shown up to MAX; if fewer than MIN are close, the next best are added down to FLOOR. */
+const SWAP = { close: 0.8, floor: 0.7, min: 3, max: 5 }
+
+/** Exercises that train the same muscles, for the "machine taken" swap. Highest overlap first. */
+export function alternatives(list: Exercise[], target: Exercise): Alternative[] {
   const t = areaLevels(target.muscles)
   const mainAreas = [...t].filter(([, v]) => v === 3).map(([a]) => a)
   if (!mainAreas.length) return []
-  const scored: { e: Exercise; s: number }[] = []
+  const scored: (Alternative & { rank: number })[] = []
   for (const e of list) {
     if (e.id === target.id || !SWAP_CATEGORIES.has(e.category)) continue
     const a = areaLevels(e.muscles)
     // At least one of the target's main muscles must be a main muscle here too
     if (!mainAreas.some((area) => a.get(area) === 3)) continue
-    const s = similarity(t, a) + (e.curated ? 0.05 : 0)
-    if (s >= 0.6) scored.push({ e, s })
+    const match = similarity(t, a)
+    if (match >= SWAP.floor) scored.push({ exercise: e, match, rank: match + practicality(e) })
   }
-  return scored
-    .sort((x, y) => y.s - x.s || x.e.name.en.localeCompare(y.e.name.en))
-    .slice(0, limit)
-    .map((x) => x.e)
+  scored.sort((x, y) => y.rank - x.rank || x.exercise.name.en.localeCompare(y.exercise.name.en))
+  const close = scored.filter((x) => x.match >= SWAP.close).slice(0, SWAP.max)
+  const picked = close.length >= SWAP.min
+    ? close
+    : [...close, ...scored.filter((x) => x.match < SWAP.close).slice(0, SWAP.min - close.length)]
+  return picked
+    .sort((x, y) => y.match - x.match || y.rank - x.rank)
+    .map(({ exercise, match }) => ({ exercise, match }))
 }
 
 /** Extracts the video id from common YouTube link formats. */

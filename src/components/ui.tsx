@@ -42,8 +42,15 @@ export function Stepper({ label, value, display, step, min = 0, onSet, decimal =
       <input
         aria-label={label}
         inputMode={decimal ? 'decimal' : 'numeric'}
+        enterKeyHint="done"
         value={text ?? display}
-        onFocus={(e) => { setText(display); requestAnimationFrame(() => e.target.select()) }}
+        // Sized to the number so the dashed underline shows it can be typed
+        style={{ width: `${Math.max(2, (text ?? display).length) + 0.8}ch` }}
+        onFocus={(e) => {
+          const input = e.target
+          setText(String(round(value)))
+          requestAnimationFrame(() => { input.select(); input.setSelectionRange(0, input.value.length) })
+        }}
         onChange={(e) => setText(e.target.value)}
         onBlur={commit}
         onKeyDown={(e) => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur() }}

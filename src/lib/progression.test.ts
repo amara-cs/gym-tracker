@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatSets, levelFor, startOfWeek, suggest } from './progression'
+import { formatKg, formatSets, levelFor, startOfWeek, suggest } from './progression'
 
 describe('suggest', () => {
   it('asks for a starting weight the first time', () => {
@@ -46,5 +46,15 @@ describe('levels and weeks', () => {
     const mon = startOfWeek(tue)
     expect(mon.getDay()).toBe(1)
     expect(mon.getDate()).toBe(30)
+  })
+})
+
+describe('formatKg', () => {
+  it('keeps machine add-on weights exact', () => {
+    expect(formatKg(6.25)).toBe('6.25')
+    expect(formatKg(11.25)).toBe('11.25')
+    expect(formatKg(7.5)).toBe('7.5')
+    expect(formatKg(20)).toBe('20')
+    expect(formatKg(0.1 + 0.2)).toBe('0.3')
   })
 })

@@ -66,6 +66,7 @@ const en = {
   undoSet: 'Undo last set',
   // exercise
   instructions: 'How to do it',
+  steps: 'Step by step',
   cues: 'Form cues',
   findOnYoutube: 'Find on YouTube',
   pasteVideo: 'Paste a YouTube link',
@@ -240,6 +241,7 @@ const fr: Record<StringKey, string> = {
   kgLifted: '{n} kg soulevés',
   undoSet: 'Annuler la dernière série',
   instructions: 'Exécution',
+  steps: 'Étape par étape',
   cues: 'Points clés',
   findOnYoutube: 'Chercher sur YouTube',
   pasteVideo: 'Colle un lien YouTube',
