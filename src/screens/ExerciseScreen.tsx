@@ -76,7 +76,7 @@ export default function ExerciseScreen() {
         <section className="col">
           <h2 className="label">{t('instructions')}{lang === 'fr' && !frSteps ? ' (EN)' : ''}</h2>
           <ol className="col small" style={{ margin: 0, paddingLeft: 18, lineHeight: 1.5 }}>
-            {(lang === 'fr' && frSteps ? frSteps : ex.instructions).map((s, i) => <li key={i}>{s}</li>)}
+            {(lang === 'fr' && frSteps ? frSteps : ex.instructions).filter((s) => s.trim()).map((s, i) => <li key={i}>{s}</li>)}
           </ol>
         </section>
       )}
