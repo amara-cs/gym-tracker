@@ -334,17 +334,6 @@ export const CURATED: Record<string, Curated> = {
     video: '3dJzVebHVos',
     aliases: ['rear delt machine', 'reverse pec deck', 'rear fly'],
   },
-  'Single-Arm_Cable_Reverse_Fly': {
-    fr: 'Oiseau unilatéral à la poulie',
-    m: { deltRear: 3, trapsMid: 1, rhomboids: 1, infraspinatus: 1 },
-    cues: {
-      en: ['Pulley at shoulder height, cable crossing in front of you', 'Sweep the arm out wide, leading with the elbow, until it is in line with your shoulder', 'Keep your body still and the shoulder down; control the way back'],
-      fr: ['Poulie à hauteur d’épaule, câble qui croise devant toi', 'Ouvre le bras en arc de cercle, en pensant au coude, jusqu’à la ligne de l’épaule', 'Garde le corps immobile et l’épaule basse ; contrôle le retour'],
-    },
-    step: 2.5,
-    video: 'Pi6q9TExWgs',
-    aliases: ['single arm rear delt fly', 'one arm cable reverse fly', 'cable rear delt fly', 'rear fly', 'reverse fly', 'oiseau poulie', 'oiseau un bras'],
-  },
   Leverage_Iso_Row: {
     fr: 'Rowing assis à la machine',
     m: { lats: 3, rhomboids: 3, trapsMid: 1, deltRear: 1, biceps: 1, teresMajor: 1 },

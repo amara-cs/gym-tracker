@@ -1,5 +1,7 @@
 import { CURATED } from './curated'
-import { EXTRA_EXERCISES } from './extra'
+import { EXTRA_CURATED, EXTRA_EXERCISES, EXTRA_STEPS_FR, IMAGE_FIXES } from './extra'
+import { ALIASES } from './aliases'
+export { searchExercises } from './search'
 import type { Lang } from '../i18n'
 import { MUSCLE_GROUPS, type MuscleKey, type MuscleMap } from '../lib/muscles'
 
@@ -32,7 +34,8 @@ export interface Exercise {
 }
 
 const IMAGE_BASE = 'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/'
-export const imageUrl = (path: string) => IMAGE_BASE + path
+/** Dataset photos live on GitHub; our own video frames are served by the app itself (/ex/...). */
+export const imageUrl = (path: string) => (path.startsWith('/') ? path : IMAGE_BASE + path)
 
 function defaultStep(eq: string): number {
   if (eq === 'dumbbell' || eq === 'kettlebells') return 2
@@ -49,7 +52,7 @@ const MUSCLE_FIXES: Record<string, MuscleMap> = {
 }
 
 function toExercise(r: RawExercise, fr: Record<string, string>): Exercise {
-  const c = CURATED[r.id]
+  const c = CURATED[r.id] ?? EXTRA_CURATED[r.id]
   return {
     id: r.id,
     name: { en: r.n, fr: c?.fr ?? fr[r.id] ?? r.n },
@@ -57,13 +60,13 @@ function toExercise(r: RawExercise, fr: Record<string, string>): Exercise {
     category: r.cat,
     level: r.lvl,
     muscles: c?.m ?? MUSCLE_FIXES[r.id] ?? r.m,
-    images: r.img,
+    images: r.img.length ? r.img : IMAGE_FIXES[r.id] ?? [],
     instructions: r.ins,
     cues: c?.cues,
     step: c?.step ?? defaultStep(r.eq),
     bodyweight: c?.bodyweight ?? r.eq === 'body only',
     video: c?.video,
-    aliases: c?.aliases ?? [],
+    aliases: [...(c?.aliases ?? []), ...(ALIASES[r.id] ?? [])],
     curated: Boolean(c),
   }
 }
@@ -96,8 +99,6 @@ export function exerciseName(e: Exercise | undefined, lang: Lang, fallbackId = '
   return e.name[lang]
 }
 
-const normalize = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
-
 export type EquipmentFilter = 'all' | 'machine' | 'cable' | 'dumbbell' | 'barbell' | 'bodyweight' | 'other'
 
 export function equipmentGroup(eq: string): Exclude<EquipmentFilter, 'all'> {
@@ -114,22 +115,6 @@ export interface SearchOptions {
   muscles?: MuscleKey[]
   equipment?: EquipmentFilter
   includeStretches?: boolean
-}
-
-export function searchExercises(list: Exercise[], query: string, opts: SearchOptions = {}): Exercise[] {
-  const q = normalize(query.trim())
-  const words = q.split(/\s+/).filter(Boolean)
-  const filtered = list.filter((e) => {
-    if (opts.muscles?.length && !opts.muscles.some((k) => (e.muscles[k] ?? 0) >= 3)) return false
-    if (opts.equipment && opts.equipment !== 'all' && equipmentGroup(e.equipment) !== opts.equipment) return false
-    if (!opts.includeStretches && !words.length && e.category === 'stretching') return false
-    if (!words.length) return true
-    const hay = normalize(`${e.name.en} ${e.name.fr} ${e.equipment} ${e.aliases.join(' ')}`)
-    return words.every((w) => hay.includes(w))
-  })
-  // Checked exercises first, then strength before stretching
-  const rank = (e: Exercise) => (e.curated ? 0 : 1) * 10 + (e.category === 'strength' ? 0 : e.category === 'stretching' ? 2 : 1)
-  return filtered.sort((a, b) => rank(a) - rank(b) || a.name.en.localeCompare(b.name.en))
 }
 
 /** Fine muscle key → the muscle chip it belongs to (lats, mid back, quads, ...). */
@@ -240,7 +225,7 @@ export function loadFrInstructions(): Promise<Record<string, string[]>> {
     frInstructions = import('./fr-instructions.json')
       .then((m) => ({
         ...((m.default ?? m) as unknown as Record<string, string[]>),
-        ...Object.fromEntries(EXTRA_EXERCISES.map((e) => [e.id, e.insFr])),
+        ...EXTRA_STEPS_FR,
       }))
       .catch(() => ({}))
   }
