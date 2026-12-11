@@ -11,11 +11,35 @@ import { IconCheck, IconChevronDown, IconChevronLeft, IconPlus, IconTrash } from
 import { deleteRoutine, saveRoutine } from '../store'
 
 function NumField({ label, value, onChange, min = 1, max = 600 }: { label: string; value: number; onChange: (n: number) => void; min?: number; max?: number }) {
+  // While she types, keep her text as is (it may be empty or below the minimum for a moment);
+  // pass on any valid number right away, and settle the final value when she leaves the field
+  const [text, setText] = useState<string | null>(null)
+  const settle = () => {
+    const n = parseInt(text ?? '', 10)
+    if (!Number.isNaN(n)) onChange(Math.max(min, Math.min(max, n)))
+    setText(null)
+  }
   return (
     <label className="field" style={{ flex: 1, minWidth: 0 }}>
       <span className="small muted">{label}</span>
-      <input className="input" style={{ height: 44, padding: '0 8px', textAlign: 'center' }} inputMode="numeric" type="number" min={min} max={max} value={value}
-        onChange={(e) => onChange(Math.max(min, Math.min(max, Number(e.target.value) || min)))} />
+      <input
+        className="input"
+        style={{ height: 44, padding: '0 8px', textAlign: 'center' }}
+        type="text"
+        inputMode="numeric"
+        pattern="[0-9]*"
+        enterKeyHint="done"
+        value={text ?? String(value)}
+        onFocus={(e) => { const el = e.target; setText(String(value)); requestAnimationFrame(() => el.select()) }}
+        onChange={(e) => {
+          const t = e.target.value.replace(/[^0-9]/g, '')
+          setText(t)
+          const n = parseInt(t, 10)
+          if (!Number.isNaN(n) && n >= min && n <= max) onChange(n)
+        }}
+        onBlur={settle}
+        onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur() }}
+      />
     </label>
   )
 }
