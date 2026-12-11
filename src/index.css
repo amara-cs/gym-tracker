@@ -107,6 +107,9 @@ h1, h2, h3, p { margin: 0; }
 .tabbar a.active { color: var(--accent); }
 
 .sheet-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); z-index: 40; display: flex; align-items: flex-end; justify-content: center; }
+/* Children keep their height; the sheet scrolls instead of squeezing them */
+.sheet > * { flex-shrink: 0; }
+.sheet-sticky { position: sticky; top: -16px; z-index: 2; background: var(--bg); margin: -4px -20px 0; padding: 4px 20px 8px; display: flex; flex-direction: column; gap: 10px; border-bottom: 1px solid var(--line); }
 .sheet { width: 100%; max-width: 520px; max-height: 88vh; overflow: auto; background: var(--bg); border-radius: 24px 24px 0 0; border-top: 1px solid var(--line); padding: 16px 20px calc(20px + var(--safe-bottom)); display: flex; flex-direction: column; gap: 12px; }
 
 .stepper { display: flex; flex-direction: column; align-items: center; gap: 8px; }

@@ -110,8 +110,10 @@ export default function RoutineEditScreen() {
 
       {picking && (
         <Sheet title={t('addExercise')} onClose={() => setPicking(false)}>
-          <ExerciseFilters f={f} searchId="pick-q" />
-          <p className="small muted">{t('results', { n: f.results.length })}</p>
+          <div className="sheet-sticky">
+            <ExerciseFilters f={f} searchId="pick-q" />
+            <p className="small muted">{t('results', { n: f.results.length })}</p>
+          </div>
           <ul className="list">
             {f.shown.map((e) => (
               <li key={e.id}>
