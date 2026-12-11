@@ -32,7 +32,7 @@ Pushing to `main` runs tests, builds and deploys the app to the Firebase Hosting
 
 ## Testing mode (no login)
 
-While the flow is being tested, `REQUIRE_LOGIN` in `src/App.tsx` is `false`: the app signs in anonymously
-(Firebase Authentication → Sign-in method → Anonymous must be enabled). Data still saves to Firestore, tied to
-that device's anonymous account. Settings → Account → "Start over from setup" gives a fresh account.
-Set `REQUIRE_LOGIN` back to `true` to show the email and password screen again.
+`REQUIRE_LOGIN` in `src/App.tsx` controls the login screen. It is `true` for real use: she signs in with email and
+password, so her data can be restored on a new phone. Setting it to `false` skips the login screen and signs in
+anonymously (Firebase Authentication → Sign-in method → Anonymous must be enabled). Anonymous data is tied to that one
+device and cannot be recovered if the app's storage is cleared.

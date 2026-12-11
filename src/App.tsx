@@ -29,7 +29,7 @@ import BodyScreen from './screens/BodyScreen'
  * Testing mode: no login screen. The app signs in anonymously, so data still saves and syncs.
  * Set to true to bring back the email and password screen.
  */
-export const REQUIRE_LOGIN = false
+export const REQUIRE_LOGIN = true
 
 export default function App() {
   const user = useAuthUser()

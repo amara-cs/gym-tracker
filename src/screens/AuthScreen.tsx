@@ -1,4 +1,4 @@
-import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from 'firebase/auth'
+import { createUserWithEmailAndPassword, sendPasswordResetEmail, signInWithEmailAndPassword } from 'firebase/auth'
 import { useState, type FormEvent } from 'react'
 import { auth } from '../firebase'
 import { useT } from '../i18n'
@@ -25,6 +25,31 @@ export default function AuthScreen() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const [resetSent, setResetSent] = useState('')
+  const fr = lang === 'fr'
+
+  const reset = async () => {
+    setError('')
+    setResetSent('')
+    const address = email.trim()
+    if (!address) {
+      setError(fr ? 'Écris d’abord ton e-mail ci-dessus.' : 'Type your email above first.')
+      return
+    }
+    setBusy(true)
+    try {
+      auth.languageCode = lang
+      await sendPasswordResetEmail(auth, address)
+      setResetSent(address)
+    } catch (err) {
+      const code = (err as { code?: string }).code ?? ''
+      // Don't reveal whether an account exists for this address
+      if (code === 'auth/user-not-found') setResetSent(address)
+      else setError(friendlyError(code, fr))
+    } finally {
+      setBusy(false)
+    }
+  }
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
@@ -58,9 +83,21 @@ export default function AuthScreen() {
           {mode === 'create' && <span className="small muted">{t('passwordHint')}</span>}
         </div>
         {error && <p className="error" role="alert">{error}</p>}
+        {resetSent && (
+          <p className="small" role="status" style={{ color: 'var(--accent)' }}>
+            {fr
+              ? `Si un compte existe pour ${resetSent}, un lien pour choisir un nouveau mot de passe vient d’y être envoyé. Regarde aussi dans les spams.`
+              : `If there is an account for ${resetSent}, a link to choose a new password is on its way. Check your spam folder too.`}
+          </p>
+        )}
         <button className="btn primary small-text" type="submit" disabled={busy}>{mode === 'create' ? t('createAccount') : t('signIn')}</button>
+        {mode === 'signin' && (
+          <button type="button" className="link-btn small" style={{ alignSelf: 'center' }} disabled={busy} onClick={reset}>
+            {fr ? 'Mot de passe oublié ?' : 'Forgot your password?'}
+          </button>
+        )}
       </form>
-      <button type="button" className="link-btn" onClick={() => { setMode(mode === 'create' ? 'signin' : 'create'); setError('') }}>
+      <button type="button" className="link-btn" onClick={() => { setMode(mode === 'create' ? 'signin' : 'create'); setError(''); setResetSent('') }}>
         {mode === 'create' ? t('haveAccount') : t('noAccount')}
       </button>
     </main>
