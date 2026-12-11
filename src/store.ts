@@ -1,4 +1,5 @@
 import { onAuthStateChanged, type User } from 'firebase/auth'
+import type { WaterSettings } from './lib/water'
 import {
   collection, deleteDoc, doc, getDoc, getDocs, onSnapshot, orderBy, query, setDoc, updateDoc, where, limit, writeBatch,
 } from 'firebase/firestore'
@@ -23,6 +24,8 @@ export interface Profile {
   barKg?: number
   /** Show the warm-up sets link during workouts (off unless she turns it on) */
   showWarmup?: boolean
+  /** Water goal, creatine dose and bottle size (defaults in lib/water.ts) */
+  water?: Partial<WaterSettings>
   /** Planned training sessions per week (used for the weekly goal and split analysis) */
   daysPerWeek?: number
   /** False until she has looked through her routines after setup */
@@ -63,7 +66,7 @@ const workoutsCol = (uid: string) => collection(db, 'users', uid, 'workouts')
 const lastCol = (uid: string) => collection(db, 'users', uid, 'lastSets')
 const photosCol = (uid: string) => collection(db, 'users', uid, 'photos')
 
-const newId = () => (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36))
+export const newId = () => (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36))
 
 // ---- Sync status: counts writes the server has not confirmed yet ----
 let pending = 0
@@ -260,11 +263,13 @@ export function setVideo(uid: string, profile: Profile, exerciseId: string, vide
 }
 
 export async function exportBackup(uid: string) {
-  const [profileSnap, routines, workouts, last] = await Promise.all([
+  const [profileSnap, routines, workouts, last, body, water] = await Promise.all([
     getDoc(userDoc(uid)),
     getDocs(routinesCol(uid)),
     getDocs(workoutsCol(uid)),
     getDocs(lastCol(uid)),
+    getDocs(collection(db, 'users', uid, 'body')),
+    getDocs(collection(db, 'users', uid, 'water')),
   ])
   const data = {
     exportedAt: new Date().toISOString(),
@@ -272,6 +277,8 @@ export async function exportBackup(uid: string) {
     routines: routines.docs.map((d) => ({ id: d.id, ...d.data() })),
     workouts: workouts.docs.map((d) => ({ id: d.id, ...d.data() })),
     lastSets: last.docs.map((d) => ({ id: d.id, ...d.data() })),
+    body: body.docs.map((d) => ({ id: d.id, ...d.data() })),
+    water: water.docs.map((d) => ({ id: d.id, ...d.data() })),
   }
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })
   const name = `gorilla-gains-backup-${new Date().toISOString().slice(0, 10)}.json`

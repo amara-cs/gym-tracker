@@ -29,3 +29,15 @@ describe('alternatives (machine taken swap)', () => {
     expect(alts.map((a) => a.match)).toEqual([...alts.map((a) => a.match)].sort((x, y) => y - x))
   })
 })
+
+describe('extra exercises', () => {
+  test('single-arm cable reverse fly is in the library and swaps with the rear delt machine', async () => {
+    const lib = await loadLibrary()
+    const ex = lib.find((x) => x.id === 'Single-Arm_Cable_Reverse_Fly')
+    expect(ex?.curated).toBe(true)
+    expect(ex?.muscles.deltRear).toBe(3)
+    expect(new Set(lib.map((x) => x.id)).size).toBe(lib.length)
+    const machine = lib.find((x) => x.id === 'Reverse_Machine_Flyes')!
+    expect(alternatives(lib, machine).map((a) => a.exercise.id)).toContain('Single-Arm_Cable_Reverse_Fly')
+  })
+})

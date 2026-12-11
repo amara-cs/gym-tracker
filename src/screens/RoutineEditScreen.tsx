@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useApp } from '../AppContext'
 import { useT } from '../i18n'
@@ -8,7 +8,7 @@ import { Sheet } from '../components/ui'
 import { ExercisePhoto } from '../components/ExercisePhoto'
 import { ExerciseFilters, exerciseSubtitle, ShowMoreButton, useExerciseFilter } from '../components/ExerciseFilters'
 import { IconCheck, IconChevronDown, IconChevronLeft, IconPlus, IconTrash } from '../components/Icons'
-import { deleteRoutine, saveRoutine } from '../store'
+import { deleteRoutine, newId, saveRoutine } from '../store'
 
 function NumField({ label, value, onChange, min = 1, max = 600 }: { label: string; value: number; onChange: (n: number) => void; min?: number; max?: number }) {
   // While she types, keep her text as is (it may be empty or below the minimum for a moment);
@@ -52,38 +52,54 @@ export default function RoutineEditScreen() {
   const existing = id && id !== 'new' ? routines.find((r) => r.id === id) : undefined
   const [name, setName] = useState(existing?.name ?? '')
   const [items, setItems] = useState<RoutineExercise[]>(existing?.exercises ?? [])
+  // Every change is written right away (offline-first), so closing the app or an update reload never loses edits.
+  // A new routine gets its id up front and is only created once she actually changes something.
+  const [rid] = useState(() => existing?.id ?? newId())
+  const [createdAt] = useState(() => existing?.createdAt ?? Date.now())
+  const touched = useRef(false)
+  const deleted = useRef(false)
+  const stored = routines.some((r) => r.id === rid)
+  useEffect(() => {
+    if (!touched.current || deleted.current) return
+    saveRoutine(uid, { id: rid, name: name.trim() || t('newRoutine'), exercises: items, createdAt }, profile)
+    // Once a new routine exists, point the address bar at it (without remounting) so a reload reopens it
+    if (id === 'new') window.history.replaceState(window.history.state, '', `/routines/${rid}`)
+    // profile and t only matter for the write itself; re-running on them would write again for nothing
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [uid, rid, name, items, createdAt, id])
+  const edit = <T,>(set: (v: T) => void) => (v: T) => { touched.current = true; set(v) }
+  const changeName = edit(setName)
+  const changeItems = edit(setItems)
   const [picking, setPicking] = useState(false)
   // Filters live here so the chosen muscle stays selected the next time she adds an exercise
   const f = useExerciseFilter(library)
   const inRoutine = new Set(items.map((it) => it.exerciseId))
 
-  const update = (i: number, patch: Partial<RoutineExercise>) => setItems(items.map((it, j) => (j === i ? { ...it, ...patch } : it)))
+  const update = (i: number, patch: Partial<RoutineExercise>) => changeItems(items.map((it, j) => (j === i ? { ...it, ...patch } : it)))
   const move = (i: number, dir: -1 | 1) => {
     const j = i + dir
     if (j < 0 || j >= items.length) return
     const next = [...items]
     ;[next[i], next[j]] = [next[j], next[i]]
-    setItems(next)
-  }
-  const save = () => {
-    saveRoutine(uid, { id: existing?.id, name: name.trim() || t('newRoutine'), exercises: items, createdAt: existing?.createdAt ?? Date.now() }, profile)
-    navigate(-1)
+    changeItems(next)
   }
   const remove = () => {
-    if (!existing || !window.confirm(`${t('deleteRoutine')}?`)) return
-    deleteRoutine(uid, existing.id, profile)
+    if (!stored || !window.confirm(`${t('deleteRoutine')}?`)) return
+    deleted.current = true
+    deleteRoutine(uid, rid, profile)
     navigate(-1)
   }
 
   return (
     <main className="screen">
       <div className="row between">
-        <button type="button" className="btn icon round" aria-label={t('cancel')} onClick={() => navigate(-1)}><IconChevronLeft /></button>
-        <button type="button" className="btn" style={{ background: 'var(--accent)', color: 'var(--on-accent)', border: 0 }} onClick={save}>{t('save')}</button>
+        <button type="button" className="btn icon round" aria-label={t('back')} onClick={() => navigate(-1)}><IconChevronLeft /></button>
+        <button type="button" className="btn" style={{ background: 'var(--accent)', color: 'var(--on-accent)', border: 0 }} onClick={() => navigate(-1)}>{t('doneEditing')}</button>
       </div>
+      <p className="small muted" style={{ marginTop: -8 }}>{t('autosaved')}</p>
       <div className="field">
         <label htmlFor="rname">{t('routineName')}</label>
-        <input id="rname" className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder={t('newRoutine')} />
+        <input id="rname" className="input" value={name} onChange={(e) => changeName(e.target.value)} placeholder={t('newRoutine')} />
       </div>
 
       <ul className="col" style={{ listStyle: 'none', margin: 0, padding: 0, gap: 10 }}>
@@ -94,7 +110,7 @@ export default function RoutineEditScreen() {
               <span style={{ fontWeight: 700 }} className="grow">{getExercise(it.exerciseId)?.name[lang] ?? it.exerciseId}</span>
               <button type="button" className="btn icon ghost" style={{ border: 0 }} aria-label={t('moveUp')} disabled={i === 0} onClick={() => move(i, -1)}><IconChevronDown size={18} style={{ transform: 'rotate(180deg)' }} /></button>
               <button type="button" className="btn icon ghost" style={{ border: 0 }} aria-label={t('moveDown')} disabled={i === items.length - 1} onClick={() => move(i, 1)}><IconChevronDown size={18} /></button>
-              <button type="button" className="btn icon ghost" style={{ border: 0, color: 'var(--danger)' }} aria-label={t('remove')} onClick={() => setItems(items.filter((_, j) => j !== i))}><IconTrash size={18} /></button>
+              <button type="button" className="btn icon ghost" style={{ border: 0, color: 'var(--danger)' }} aria-label={t('remove')} onClick={() => changeItems(items.filter((_, j) => j !== i))}><IconTrash size={18} /></button>
             </div>
             <div className="row" style={{ gap: 8 }}>
               <NumField label={t('sets')} value={it.sets} max={10} onChange={(n) => update(i, { sets: n })} />
@@ -106,7 +122,7 @@ export default function RoutineEditScreen() {
         ))}
       </ul>
       <button type="button" className="btn" onClick={() => setPicking(true)}><IconPlus size={18} />{t('addExercise')}</button>
-      {existing && <button type="button" className="link-btn" style={{ color: 'var(--danger)', alignSelf: 'center' }} onClick={remove}>{t('deleteRoutine')}</button>}
+      {stored && <button type="button" className="link-btn" style={{ color: 'var(--danger)', alignSelf: 'center' }} onClick={remove}>{t('deleteRoutine')}</button>}
 
       {picking && (
         <Sheet title={t('addExercise')} onClose={() => setPicking(false)}>
@@ -118,7 +134,7 @@ export default function RoutineEditScreen() {
             {f.shown.map((e) => (
               <li key={e.id}>
                 <button type="button" className="list-item" onClick={() => {
-                  setItems([...items, { exerciseId: e.id, sets: 3, repMin: 8, repMax: 12, restSec: DEFAULT_REST_SEC }])
+                  changeItems([...items, { exerciseId: e.id, sets: 3, repMin: 8, repMax: 12, restSec: DEFAULT_REST_SEC }])
                   setPicking(false)
                   f.setQ('')
                 }}>

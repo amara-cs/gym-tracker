@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { signOut } from 'firebase/auth'
 import { useState } from 'react'
 import { useApp } from '../AppContext'
@@ -49,6 +50,11 @@ export default function SettingsScreen() {
             <button key={kg} type="button" aria-pressed={(profile.barKg ?? 20) === kg} onClick={() => updateProfile(uid, { barKg: kg })}>{kg} kg</button>
           ))}
         </div>
+      </section>
+
+      <section className="col">
+        <h2 className="label">{lang === 'fr' ? 'Eau et créatine' : 'Water & creatine'}</h2>
+        <Link to="/water" className="btn">{lang === 'fr' ? 'Objectif d’eau, dose de créatine, bouteille' : 'Water goal, creatine dose, bottle size'}</Link>
       </section>
 
       <LevelMessages />

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom'
 import { signInAnonymously, type User } from 'firebase/auth'
 import { auth } from './firebase'
 import { AppContext } from './AppContext'
@@ -24,6 +24,7 @@ import AnalyzeScreen from './screens/AnalyzeScreen'
 import TipsScreen from './screens/TipsScreen'
 import ExerciseStatsScreen from './screens/ExerciseStatsScreen'
 import BodyScreen from './screens/BodyScreen'
+import WaterScreen from './screens/WaterScreen'
 
 /**
  * Testing mode: no login screen. The app signs in anonymously, so data still saves and syncs.
@@ -81,7 +82,7 @@ function SignedIn({ user }: { user: User }) {
               <Route path="/library" element={<LibraryScreen />} />
               <Route path="/exercise/:id" element={<ExerciseScreen />} />
               <Route path="/routines" element={<RoutinesScreen />} />
-              <Route path="/routines/:id" element={<RoutineEditScreen />} />
+              <Route path="/routines/:id" element={<RoutineEditRoute />} />
               <Route path="/progress" element={<ProgressScreen />} />
               <Route path="/settings" element={<SettingsScreen />} />
               <Route path="/review" element={<ReviewScreen />} />
@@ -89,6 +90,7 @@ function SignedIn({ user }: { user: User }) {
               <Route path="/tips" element={<TipsScreen />} />
               <Route path="/stats/:id" element={<ExerciseStatsScreen />} />
               <Route path="/body" element={<BodyScreen />} />
+              <Route path="/water" element={<WaterScreen />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </div>
@@ -96,4 +98,10 @@ function SignedIn({ user }: { user: User }) {
       </AppContext.Provider>
     </LangContext.Provider>
   )
+}
+
+/** A fresh editor per routine, so going from one routine straight to another never carries the old one's edits over. */
+function RoutineEditRoute() {
+  const { id } = useParams()
+  return <RoutineEditScreen key={id} />
 }

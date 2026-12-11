@@ -9,6 +9,7 @@ import { IconChevronRight, IconPlay } from '../components/Icons'
 import { capitalize, mergeMuscles, MUSCLE_NAMES, splitByLevel } from '../lib/muscles'
 import { levelFor, startOfWeek } from '../lib/progression'
 import { startWorkout, useActiveWorkout, useFinishedWorkouts } from '../store'
+import WaterCard from '../components/WaterCard'
 
 const ACCENT = '#C6F24E'
 
@@ -85,6 +86,8 @@ export default function TodayScreen() {
             </div>
             {doneThisWeek >= weekTarget && !active && <p className="banner">{t('restDayDone', { n: weekTarget })}</p>}
 
+            <WaterCard />
+
             <button type="button" className="btn primary" style={{ marginTop: 'auto' }} onClick={start}>
               <IconPlay size={20} />
               {active ? t('resumeWorkout') : t('startRoutine', { name: next.name })}
@@ -94,6 +97,7 @@ export default function TodayScreen() {
           <div className="col" style={{ marginTop: 40 }}>
             <p className="muted">{t('noRoutines')}</p>
             <Link to="/routines" className="btn">{t('routines')}</Link>
+            <WaterCard />
           </div>
         )}
       </main>

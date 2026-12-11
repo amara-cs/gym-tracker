@@ -1,4 +1,5 @@
 import { CURATED } from './curated'
+import { EXTRA_EXERCISES } from './extra'
 import type { Lang } from '../i18n'
 import { MUSCLE_GROUPS, type MuscleKey, type MuscleMap } from '../lib/muscles'
 
@@ -78,7 +79,7 @@ export function loadLibrary(): Promise<Exercise[]> {
     loading = Promise.all([import('./library.json'), import('./fr-names.json')]).then(([mod, frMod]) => {
       const raw = (mod.default ?? mod) as unknown as RawExercise[]
       const fr = (frMod.default ?? frMod) as unknown as Record<string, string>
-      cache = raw.map((r) => toExercise(r, fr))
+      cache = [...raw, ...EXTRA_EXERCISES].map((r) => toExercise(r, fr))
       byId = new Map(cache.map((e) => [e.id, e]))
       return cache
     })
@@ -237,7 +238,10 @@ let frInstructions: Promise<Record<string, string[]>> | null = null
 export function loadFrInstructions(): Promise<Record<string, string[]>> {
   if (!frInstructions) {
     frInstructions = import('./fr-instructions.json')
-      .then((m) => (m.default ?? m) as unknown as Record<string, string[]>)
+      .then((m) => ({
+        ...((m.default ?? m) as unknown as Record<string, string[]>),
+        ...Object.fromEntries(EXTRA_EXERCISES.map((e) => [e.id, e.insFr])),
+      }))
       .catch(() => ({}))
   }
   return frInstructions
