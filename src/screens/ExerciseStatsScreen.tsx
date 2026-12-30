@@ -9,6 +9,7 @@ import { Loading } from '../components/ui'
 import { IconChevronLeft } from '../components/Icons'
 import { formatKg, formatSets } from '../lib/progression'
 import { exerciseHistory } from '../lib/stats'
+import { formatTime, timedKind } from '../lib/timed'
 import { useFinishedWorkouts } from '../store'
 
 export default function ExerciseStatsScreen() {
@@ -21,7 +22,9 @@ export default function ExerciseStatsScreen() {
   if (!finished) return <Loading />
 
   const ex = getExercise(id)
-  const bodyweight = ex?.bodyweight ?? false
+  const timed = timedKind(ex)
+  const bodyweight = timed !== null || (ex?.bodyweight ?? false)
+  const scoreName = timed ? t('minutes') : bodyweight ? t('reps') : t('estMax')
   const fmtDate = (ms: number) => new Date(ms).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-US', { day: 'numeric', month: 'short' })
   const best = history.reduce<(typeof history)[number] | null>((b, s) => (!b || s.bestE1rm > b.bestE1rm ? s : b), null)
 
@@ -40,20 +43,20 @@ export default function ExerciseStatsScreen() {
           {best && (
             <div className="row" style={{ gap: 8 }}>
               <div className="card grow">
-                <p className="small muted">{bodyweight ? t('reps') : t('estMax')}</p>
-                <p className="display" style={{ fontSize: 34 }}>{formatKg(best.bestE1rm)}{bodyweight ? '' : ' kg'}</p>
+                <p className="small muted">{scoreName}</p>
+                <p className="display" style={{ fontSize: 34 }}>{timed ? formatTime(timed, best.bestE1rm) : formatKg(best.bestE1rm)}{bodyweight ? '' : ' kg'}</p>
               </div>
-              <div className="card grow">
+              {!timed && <div className="card grow">
                 <p className="small muted">{t('bestSet')}</p>
                 <p className="display" style={{ fontSize: 34 }}>{bodyweight ? best.best.r : `${formatKg(best.best.w)}×${best.best.r}`}</p>
-              </div>
+              </div>}
             </div>
           )}
           <div className="card">
-            <p className="small muted" style={{ marginBottom: 6 }}>{bodyweight ? t('reps') : t('estMax')}</p>
+            <p className="small muted" style={{ marginBottom: 6 }}>{scoreName}</p>
             <LineChart
               points={history.map((s) => ({ x: s.at, y: s.bestE1rm }))}
-              unit={bodyweight ? '' : 'kg'}
+              unit={timed ? 'min' : bodyweight ? '' : 'kg'}
               formatX={fmtDate}
               ariaLabel={`${exerciseName(ex, lang, id)}: ${history.map((s) => formatKg(s.bestE1rm)).join(', ')}`}
             />
@@ -66,7 +69,7 @@ export default function ExerciseStatsScreen() {
                   <Link to={`/done/${s.workoutId}`} className="list-item">
                     <span className="grow">
                       <span style={{ display: 'block', fontWeight: 600 }}>{fmtDate(s.at)}</span>
-                      <span className="small muted">{formatSets(s.sets, bodyweight)}</span>
+                      <span className="small muted">{timed ? `${s.sets.map((x) => formatTime(timed, x.r)).join(', ')} min` : formatSets(s.sets, bodyweight)}</span>
                     </span>
                     {!bodyweight && <span className="small muted">{formatKg(s.bestE1rm)} kg</span>}
                   </Link>

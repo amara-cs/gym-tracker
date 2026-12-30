@@ -1,6 +1,7 @@
-import type { Exercise } from '../data/library'
+import { getExercise, type Exercise } from '../data/library'
 import { MUSCLE_GROUPS, type MuscleKey } from './muscles'
 import { LEVELS, levelFor } from './progression'
+import { readSets } from './timed'
 
 interface WorkoutLike {
   routineId?: string
@@ -106,9 +107,9 @@ export function musclesWorked(w: WorkoutLike, lookup: (id: string) => Exercise |
   return [...out.values()].sort((a, b) => b.sets - a.sets)
 }
 
-/** Total kg moved (weight × reps over every set). */
+/** Total kg moved (weight × reps over every set; cardio and planks don't count). */
 export function volume(w: WorkoutLike): number {
-  return w.exercises.reduce((n, e) => n + e.done.reduce((m, s) => m + s.w * s.r, 0), 0)
+  return w.exercises.reduce((n, e) => n + readSets(getExercise(e.exerciseId), e.done).reduce((m, s) => m + s.w * s.r, 0), 0)
 }
 
 /** The last finished workout of the same routine before this one. */

@@ -8,6 +8,18 @@ import { normalize, stem } from './search'
 const top = (lib: Exercise[], q: string, n = 3) => searchExercises(lib, q).slice(0, n).map((e) => e.id)
 
 describe('search', () => {
+  test('finds cardio machines by everyday names', async () => {
+    const lib = await loadLibrary()
+    expect(top(lib, 'bike', 2)).toEqual(['Bicycling_Stationary', 'Recumbent_Bike'])
+    expect(top(lib, 'vélo', 1)).toEqual(['Bicycling_Stationary'])
+    expect(top(lib, 'tapis de course', 2)).toContain('Running_Treadmill')
+    expect(top(lib, 'treadmill')).toEqual(expect.arrayContaining(['Running_Treadmill', 'Walking_Treadmill']))
+    expect(top(lib, 'escalier', 2)).toContain('Stairmaster')
+    expect(top(lib, 'rameur', 1)).toEqual(['Rowing_Stationary'])
+    expect(top(lib, 'elliptique', 1)).toEqual(['Elliptical_Trainer'])
+    expect(searchExercises(lib, 'cardio').length).toBeGreaterThanOrEqual(10)
+  })
+
   test('normalize and stem', () => {
     expect(normalize('Élévations latérales')).toBe('elevations laterales')
     expect(stem('raises')).toBe('raise')

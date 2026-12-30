@@ -2,11 +2,13 @@ import { Link } from 'react-router-dom'
 import { useApp } from '../AppContext'
 import { useT } from '../i18n'
 import Jug from './Jug'
-import { IconCheck, IconPlus } from './Icons'
+import { IconCheck, IconChevronRight, IconPlus } from './Icons'
 import { dayKey, formatL, goalMl, totalMl, waterSettings } from '../lib/water'
 import { addWater, setCreatineTaken, useWaterDay } from '../waterStore'
 
-/** Compact water jug for the Today screen: one tap adds her usual bottle. */
+const SECOND_ML = 500
+
+/** Compact water jug for the Today screen: one tap adds her usual bottle (0.75 L) or 0.5 L. */
 export default function WaterCard() {
   const { uid, profile } = useApp()
   const { lang } = useT()
@@ -18,9 +20,12 @@ export default function WaterCard() {
   const drunk = totalMl(day?.entries ?? [])
   const level = goal ? drunk / goal : 0
 
+  // Her usual bottle plus one other common size, so both are one tap away
+  const sizes = [s.servingMl, s.servingMl === SECOND_ML ? 750 : SECOND_ML]
+
   return (
-    <section className="card row" style={{ gap: 12, padding: '10px 12px' }}>
-      <Link to="/water" className="row grow" style={{ gap: 12, color: 'inherit', textDecoration: 'none', minWidth: 0 }} aria-label={fr ? 'Eau et créatine' : 'Water and creatine'}>
+    <section className="card col" style={{ gap: 10, padding: '10px 12px 12px' }}>
+      <Link to="/water" className="row" style={{ gap: 12, color: 'inherit', textDecoration: 'none', minWidth: 0 }} aria-label={fr ? 'Eau et créatine' : 'Water and creatine'}>
         <Jug level={level} size={60} />
         <span className="col grow" style={{ gap: 4, minWidth: 0 }}>
           <span className="label accent">{fr ? 'Eau' : 'Water'}</span>
@@ -29,23 +34,26 @@ export default function WaterCard() {
           </span>
           <span className="bar" style={{ height: 5 }}><span style={{ width: `${Math.min(1, level) * 100}%`, background: '#4FB3FF' }} /></span>
         </span>
+        <IconChevronRight size={18} style={{ color: 'var(--text-2)', flexShrink: 0 }} />
       </Link>
-      <span className="col" style={{ gap: 6, flexShrink: 0 }}>
-        <button type="button" className="btn small-text" style={{ height: 38, padding: '0 12px', gap: 4 }} onClick={() => addWater(uid, today, s.servingMl, goal)} aria-label={fr ? `Ajouter ${formatL(s.servingMl, lang)}` : `Add ${formatL(s.servingMl, lang)}`}>
-          <IconPlus size={16} />{formatL(s.servingMl, lang)}
-        </button>
+      <div className="row" style={{ gap: 8 }}>
+        {sizes.map((ml) => (
+          <button key={ml} type="button" className="btn grow" style={{ padding: '0 6px', gap: 4, background: 'var(--surface-2)' }} onClick={() => addWater(uid, today, ml, goal)} aria-label={fr ? `Ajouter ${formatL(ml, lang)}` : `Add ${formatL(ml, lang)}`}>
+            <IconPlus size={16} />{formatL(ml, lang)}
+          </button>
+        ))}
         {s.creatineG > 0 && (
           <button
             type="button"
-            className="btn small-text"
+            className="btn grow"
             aria-pressed={day?.creatine === true}
             onClick={() => setCreatineTaken(uid, today, !day?.creatine, goal)}
-            style={{ height: 30, padding: '0 10px', gap: 4, fontSize: 12, ...(day?.creatine ? { color: 'var(--accent)', borderColor: 'var(--accent)' } : {}) }}
+            style={{ padding: '0 6px', gap: 4, ...(day?.creatine ? { color: 'var(--accent)', borderColor: 'var(--accent)' } : {}) }}
           >
-            {day?.creatine && <IconCheck size={12} />}{fr ? 'Créatine' : 'Creatine'}
+            {day?.creatine && <IconCheck size={14} />}{fr ? 'Créatine' : 'Creatine'}
           </button>
         )}
-      </span>
+      </div>
     </section>
   )
 }

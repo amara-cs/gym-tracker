@@ -10,6 +10,7 @@ import { capitalize, mergeMuscles, MUSCLE_NAMES, splitByLevel } from '../lib/mus
 import { levelFor, startOfWeek } from '../lib/progression'
 import { startWorkout, useActiveWorkout, useFinishedWorkouts } from '../store'
 import WaterCard from '../components/WaterCard'
+import MealCard from '../components/MealCard'
 
 const ACCENT = '#C6F24E'
 
@@ -87,6 +88,7 @@ export default function TodayScreen() {
             {doneThisWeek >= weekTarget && !active && <p className="banner">{t('restDayDone', { n: weekTarget })}</p>}
 
             <WaterCard />
+            <MealCard />
 
             <button type="button" className="btn primary" style={{ marginTop: 'auto' }} onClick={start}>
               <IconPlay size={20} />
@@ -98,6 +100,7 @@ export default function TodayScreen() {
             <p className="muted">{t('noRoutines')}</p>
             <Link to="/routines" className="btn">{t('routines')}</Link>
             <WaterCard />
+            <MealCard />
           </div>
         )}
       </main>

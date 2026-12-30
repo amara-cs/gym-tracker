@@ -8,6 +8,7 @@ import { Loading } from '../components/ui'
 import { mergeMuscles, type MuscleMap } from '../lib/muscles'
 import { formatKg, LEVEL_NAMES, levelFor, suggest } from '../lib/progression'
 import { recordsIn } from '../lib/stats'
+import { formatTime, timedKind } from '../lib/timed'
 import { localDay, musclesWorked, previousOfRoutine, streakFor, volume, XP_PER_WORKOUT, xpFor } from '../lib/recap'
 import { useFinishedWorkouts, useWorkout } from '../store'
 
@@ -97,6 +98,7 @@ export default function DoneScreen() {
   const nextTime = trained
     .map((e) => {
       const ex = getExercise(e.exerciseId)
+      if (timedKind(ex)) return null
       const step = profile.steps?.[e.exerciseId] ?? ex?.step ?? 2.5
       const s = suggest(e.done, e.sets, e.repMin, e.repMax, ex?.bodyweight ? 0 : step)
       return s.kind === 'add-weight' ? { id: e.exerciseId, weight: s.weight } : null
@@ -173,7 +175,7 @@ export default function DoneScreen() {
 
       <dl className="row" style={{ gap: 8, margin: 0 }}>
         <div className="card grow center"><dt className="small muted">{t('sets')}</dt><dd className="display" style={{ margin: 0, fontSize: 30 }}>{sets}</dd></div>
-        <div className="card grow center">
+        {kg > 0 && <div className="card grow center">
           <dt className="small muted">kg</dt>
           <dd className="display" style={{ margin: 0, fontSize: 30 }}>{formatKg(Math.round(kg))}</dd>
           {change !== null && (
@@ -181,7 +183,7 @@ export default function DoneScreen() {
               {tr('vsLast', { p: `${change > 0 ? '+' : change < 0 ? '−' : ''}${Math.abs(change)}%` })}
             </dd>
           )}
-        </div>
+        </div>}
         {minutes !== null && <div className="card grow center"><dt className="small muted">min</dt><dd className="display" style={{ margin: 0, fontSize: 30 }}>{minutes}</dd></div>}
       </dl>
 
@@ -189,15 +191,18 @@ export default function DoneScreen() {
         <section className="card col" style={{ gap: 8 }}>
           <p className="label accent">{t('newRecords')}</p>
           <ul className="list">
-            {records.map((r) => (
+            {records.map((r) => {
+              const timed = timedKind(getExercise(r.exerciseId))
+              return (
               <li key={r.exerciseId} className="row between" style={{ padding: '8px 0', gap: 10 }}>
                 <span className="grow" style={{ fontWeight: 600 }}>{exerciseName(getExercise(r.exerciseId), lang, r.exerciseId)}</span>
                 <span className="small" style={{ textAlign: 'right' }}>
-                  <strong>{r.set.w > 0 ? `${formatKg(r.set.w)} kg × ${r.set.r}` : `${r.set.r}`}</strong>
+                  <strong>{timed ? `${formatTime(timed, r.set.r)} min` : r.set.w > 0 ? `${formatKg(r.set.w)} kg × ${r.set.r}` : `${r.set.r}`}</strong>
                   {r.set.w > 0 && <span className="muted"><br />{t('estMax')} {formatKg(r.value)} · {t('recordLine', { prev: formatKg(r.previous) })}</span>}
                 </span>
               </li>
-            ))}
+              )
+            })}
           </ul>
         </section>
       )}

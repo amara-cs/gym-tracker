@@ -21,10 +21,10 @@ import ProgressScreen from './screens/ProgressScreen'
 import SettingsScreen from './screens/SettingsScreen'
 import ReviewScreen from './screens/ReviewScreen'
 import AnalyzeScreen from './screens/AnalyzeScreen'
-import TipsScreen from './screens/TipsScreen'
 import ExerciseStatsScreen from './screens/ExerciseStatsScreen'
 import BodyScreen from './screens/BodyScreen'
 import WaterScreen from './screens/WaterScreen'
+import MealsScreen from './screens/MealsScreen'
 
 /**
  * Testing mode: no login screen. The app signs in anonymously, so data still saves and syncs.
@@ -87,10 +87,10 @@ function SignedIn({ user }: { user: User }) {
               <Route path="/settings" element={<SettingsScreen />} />
               <Route path="/review" element={<ReviewScreen />} />
               <Route path="/analyze" element={<AnalyzeScreen />} />
-              <Route path="/tips" element={<TipsScreen />} />
               <Route path="/stats/:id" element={<ExerciseStatsScreen />} />
               <Route path="/body" element={<BodyScreen />} />
               <Route path="/water" element={<WaterScreen />} />
+              <Route path="/meals" element={<MealsScreen />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </div>

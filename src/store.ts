@@ -26,6 +26,8 @@ export interface Profile {
   showWarmup?: boolean
   /** Water goal, creatine dose and bottle size (defaults in lib/water.ts) */
   water?: Partial<WaterSettings>
+  /** Foods she doesn't eat, never suggested on the meals page (keys from data/foods.json) */
+  hiddenFoods?: string[]
   /** Planned training sessions per week (used for the weekly goal and split analysis) */
   daysPerWeek?: number
   /** False until she has looked through her routines after setup */
@@ -195,15 +197,6 @@ export async function createProfile(uid: string, lang: Lang, program: Program | 
   write(batch.commit())
 }
 
-export async function applyProgram(uid: string, program: Program, lang: Lang, existing: Routine[]) {
-  const routines = routinesFromProgram(program, lang)
-  const batch = writeBatch(db)
-  existing.forEach((r) => batch.delete(doc(routinesCol(uid), r.id)))
-  routines.forEach((r) => batch.set(doc(routinesCol(uid), r.id), { name: r.name, exercises: r.exercises, createdAt: r.createdAt }))
-  batch.update(userDoc(uid), { programId: program.id, rotation: routines.map((r) => r.id), nextIndex: 0 })
-  write(batch.commit())
-}
-
 export function updateProfile(uid: string, patch: Partial<Profile>) {
   write(updateDoc(userDoc(uid), patch))
 }
@@ -263,13 +256,14 @@ export function setVideo(uid: string, profile: Profile, exerciseId: string, vide
 }
 
 export async function exportBackup(uid: string) {
-  const [profileSnap, routines, workouts, last, body, water] = await Promise.all([
+  const [profileSnap, routines, workouts, last, body, water, meals] = await Promise.all([
     getDoc(userDoc(uid)),
     getDocs(routinesCol(uid)),
     getDocs(workoutsCol(uid)),
     getDocs(lastCol(uid)),
     getDocs(collection(db, 'users', uid, 'body')),
     getDocs(collection(db, 'users', uid, 'water')),
+    getDocs(collection(db, 'users', uid, 'meals')),
   ])
   const data = {
     exportedAt: new Date().toISOString(),
@@ -279,6 +273,7 @@ export async function exportBackup(uid: string) {
     lastSets: last.docs.map((d) => ({ id: d.id, ...d.data() })),
     body: body.docs.map((d) => ({ id: d.id, ...d.data() })),
     water: water.docs.map((d) => ({ id: d.id, ...d.data() })),
+    meals: meals.docs.map((d) => ({ id: d.id, ...d.data() })),
   }
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })
   const name = `gorilla-gains-backup-${new Date().toISOString().slice(0, 10)}.json`

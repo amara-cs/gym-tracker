@@ -5,6 +5,7 @@ import { useT, type StringKey } from '../i18n'
 import { exerciseName, getExercise } from '../data/library'
 import GorillaBody, { levelColor } from '../components/GorillaBody'
 import { ExercisePhoto } from '../components/ExercisePhoto'
+import MonthCalendar from '../components/MonthCalendar'
 import { Bar, Loading, Sheet, TabBar } from '../components/ui'
 import { IconChevronRight } from '../components/Icons'
 import { UNITS } from '../lib/analysis'
@@ -12,7 +13,9 @@ import { levelForSets, type MuscleKey, type MuscleMap } from '../lib/muscles'
 import { formatKg, LEVEL_NAMES, levelFor, startOfWeek } from '../lib/progression'
 import { streakFor, xpFor } from '../lib/recap'
 import { loggedLifts, setsPerMuscle } from '../lib/stats'
-import { useFinishedWorkouts, type Workout } from '../store'
+import { formatTime, timedKind } from '../lib/timed'
+import { dayKey } from '../lib/water'
+import { useFinishedWorkouts } from '../store'
 
 const ACCENT = '#C6F24E'
 
@@ -74,7 +77,6 @@ export default function ProgressScreen() {
 
         <div className="col" style={{ gap: 8 }}>
           <HubLink to="/analyze" title="analyzeTitle" text="analyzeCard" />
-          <HubLink to="/tips" title="tipsTitle" text="tipsCard" />
           <HubLink to="/body" title="body" text="bodyCard" />
         </div>
 
@@ -107,7 +109,7 @@ export default function ProgressScreen() {
 
         <section className="col">
           <h2 className="label">{t('calendar')}</h2>
-          <MonthCalendar workouts={finished} lang={lang} />
+          <MonthCalendar marked={new Set(finished.map((w) => dayKey(w.finishedAt ?? w.startedAt)))} lang={lang} />
         </section>
 
         {lifts.length > 0 && (
@@ -116,6 +118,7 @@ export default function ProgressScreen() {
             <ul className="list">
               {lifts.slice(0, 30).map((l) => {
                 const ex = getExercise(l.exerciseId)
+                const timed = timedKind(ex)
                 const diff = l.latest.bestE1rm - l.first.bestE1rm
                 return (
                   <li key={l.exerciseId}>
@@ -124,12 +127,12 @@ export default function ProgressScreen() {
                       <span className="grow">
                         <span style={{ display: 'block', fontWeight: 600 }}>{exerciseName(ex, lang, l.exerciseId)}</span>
                         <span className="small muted">
-                          {l.latest.best.w > 0 ? `${formatKg(l.latest.best.w)} kg × ${l.latest.best.r}` : `${l.latest.best.r}`}
+                          {timed ? `${formatTime(timed, l.latest.best.r)} min` : l.latest.best.w > 0 ? `${formatKg(l.latest.best.w)} kg × ${l.latest.best.r}` : `${l.latest.best.r}`}
                           {' · '}{t('sessionsCount', { n: l.sessions })}
                         </span>
                       </span>
                       {l.sessions > 1 && diff !== 0 && (
-                        <span className="small" style={{ color: diff > 0 ? ACCENT : 'var(--text-2)', fontWeight: 700 }}>{diff > 0 ? '+' : ''}{formatKg(Math.round(diff * 10) / 10)}</span>
+                        <span className="small" style={{ color: diff > 0 ? ACCENT : 'var(--text-2)', fontWeight: 700 }}>{diff > 0 ? '+' : ''}{timed ? `${diff < 0 ? '-' : ''}${formatTime(timed, Math.abs(diff))} min` : formatKg(Math.round(diff * 10) / 10)}</span>
                       )}
                       <IconChevronRight size={18} style={{ color: 'var(--text-2)' }} />
                     </Link>
@@ -186,48 +189,5 @@ function HubLink({ to, title, text }: { to: string; title: StringKey; text: Stri
       </span>
       <IconChevronRight size={18} style={{ color: 'var(--text-2)' }} />
     </Link>
-  )
-}
-
-function MonthCalendar({ workouts, lang }: { workouts: Workout[]; lang: 'en' | 'fr' }) {
-  const [offset, setOffset] = useState(0)
-  const now = new Date()
-  const month = new Date(now.getFullYear(), now.getMonth() + offset, 1)
-  const days = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate()
-  const lead = (month.getDay() + 6) % 7
-  const trained = new Set(
-    workouts
-      .filter((w) => w.finishedAt)
-      .map((w) => new Date(w.finishedAt as number))
-      .filter((d) => d.getMonth() === month.getMonth() && d.getFullYear() === month.getFullYear())
-      .map((d) => d.getDate()),
-  )
-  const isToday = (d: number) => offset === 0 && d === now.getDate()
-  const weekdays = lang === 'fr' ? ['L', 'M', 'M', 'J', 'V', 'S', 'D'] : ['M', 'T', 'W', 'T', 'F', 'S', 'S']
-  const title = month.toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-US', { month: 'long', year: 'numeric' })
-
-  return (
-    <div className="card col" style={{ gap: 8 }}>
-      <div className="row between">
-        <button type="button" className="btn icon ghost" style={{ border: 0 }} aria-label="Previous month" onClick={() => setOffset(offset - 1)}>‹</button>
-        <span style={{ fontWeight: 700, textTransform: 'capitalize' }}>{title} · {trained.size}</span>
-        <button type="button" className="btn icon ghost" style={{ border: 0 }} aria-label="Next month" disabled={offset >= 0} onClick={() => setOffset(offset + 1)}>›</button>
-      </div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0, 1fr))', gap: 4, textAlign: 'center' }}>
-        {weekdays.map((d, i) => <span key={i} className="small muted">{d}</span>)}
-        {Array.from({ length: lead }, (_, i) => <span key={`b${i}`} />)}
-        {Array.from({ length: days }, (_, i) => {
-          const d = i + 1
-          const on = trained.has(d)
-          return (
-            <span key={d} style={{
-              height: 34, borderRadius: 17, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13,
-              background: on ? 'var(--accent)' : 'transparent', color: on ? 'var(--on-accent)' : isToday(d) ? 'var(--text)' : 'var(--text-2)',
-              fontWeight: on || isToday(d) ? 700 : 400, border: isToday(d) && !on ? '1.5px solid var(--line-strong)' : 'none',
-            }}>{d}</span>
-          )
-        })}
-      </div>
-    </div>
   )
 }

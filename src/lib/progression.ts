@@ -18,7 +18,7 @@ const round = (n: number) => Math.round(n * 100) / 100
  * Double progression: stay at a weight until every working set reaches the top of the
  * rep range, then add one weight step and start again at the bottom of the range.
  */
-export function suggest(last: SetEntry[] | undefined, sets: number, repMin: number, repMax: number, step: number): Suggestion {
+export function suggest(last: SetEntry[] | undefined, sets: number, repMin: number, repMax: number, step: number, repStep = 1): Suggestion {
   if (!last || last.length === 0) {
     return { weight: 0, reps: Array.from({ length: sets }, () => repMin), kind: 'first' }
   }
@@ -28,10 +28,10 @@ export function suggest(last: SetEntry[] | undefined, sets: number, repMin: numb
   if (allTop && step > 0) {
     return { weight: round(topWeight + step), reps: Array.from({ length: sets }, () => repMin), kind: 'add-weight' }
   }
-  // Same weight: aim for one more rep on each set, capped at the top of the range
+  // Same weight: aim for one more rep (or `repStep` more minutes) on each set, capped at the top of the range
   const reps = Array.from({ length: sets }, (_, i) => {
     const prev = last[i]?.w === topWeight ? last[i].r : repMin
-    return Math.min(repMax, Math.max(repMin, prev + 1))
+    return Math.min(repMax, Math.max(repMin, prev + repStep))
   })
   return { weight: topWeight, reps, kind: 'add-reps' }
 }

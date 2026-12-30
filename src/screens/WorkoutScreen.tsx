@@ -11,6 +11,7 @@ import { IconArrowUp, IconCheck, IconChevronDown, IconChevronRight, IconPlay, Ic
 import { capitalize, MUSCLE_NAMES, splitByLevel } from '../lib/muscles'
 import { formatKg, formatSets, suggest } from '../lib/progression'
 import { platesPerSide, warmupSets } from '../lib/stats'
+import { DEFAULT_TARGET, formatTime, MAX_MINUTES, parseTime, readSets, readTarget, TIME_STEP, timedKind } from '../lib/timed'
 import { discardWorkout, finishWorkout, updateProfile, updateWorkout, useActiveWorkout, useLastSets, type LastSets, type Workout } from '../store'
 
 const ACCENT = '#C6F24E'
@@ -62,20 +63,24 @@ function WorkoutView({ workout, last }: { workout: Workout; last: Record<string,
   const idx = Math.min(workout.current, workout.exercises.length - 1)
   const we = workout.exercises[idx]
   const ex = getExercise(we.exerciseId)
-  const lastSets = last[we.exerciseId]?.sets
-  const bodyweight = ex?.bodyweight ?? false
+  // Cardio and planks are logged in minutes: no weight, and `r` holds the time
+  const timed = timedKind(ex)
+  const target = readTarget(ex, we)
+  const lastSets = last[we.exerciseId] && readSets(ex, last[we.exerciseId].sets)
+  const bodyweight = timed !== null || (ex?.bodyweight ?? false)
+  const showReps = (r: number) => (timed ? formatTime(timed, r) : String(r))
   const step = profile.steps?.[we.exerciseId] ?? (ex?.step || 2.5)
   const cycleStep = () => {
     const i = WEIGHT_STEPS.indexOf(step)
     const next = WEIGHT_STEPS[(i + 1) % WEIGHT_STEPS.length]
     updateProfile(uid, { steps: { ...(profile.steps ?? {}), [we.exerciseId]: next } })
   }
-  const sug = suggest(lastSets, we.sets, we.repMin, we.repMax, bodyweight ? 0 : step)
+  const sug = suggest(lastSets, we.sets, target.repMin, target.repMax, bodyweight ? 0 : step, timed ? TIME_STEP[timed] : 1)
   const setIndex = we.done.length
   const allDone = setIndex >= we.sets
 
   const defaultWeight = we.done.length ? we.done[we.done.length - 1].w : sug.weight
-  const defaultReps = sug.reps[setIndex] ?? (we.done.length ? we.done[we.done.length - 1].r : we.repMin)
+  const defaultReps = sug.reps[setIndex] ?? (we.done.length ? we.done[we.done.length - 1].r : target.repMin)
   const key = `${idx}-${we.exerciseId}-${setIndex}`
   const [entry, setEntry] = useState({ key, w: defaultWeight, r: defaultReps })
   if (entry.key !== key) setEntry({ key, w: defaultWeight, r: defaultReps })
@@ -139,7 +144,10 @@ function WorkoutView({ workout, last }: { workout: Workout; last: Record<string,
     navigate('/', { replace: true })
   }
   const swapTo = (alt: Exercise) => {
-    replaceCurrent((e) => ({ ...e, exerciseId: alt.id, done: [] }))
+    const altTimed = timedKind(alt)
+    // A rep range makes no sense as a time (and the other way round), so start from that kind's usual target
+    const targets = altTimed === timed ? {} : altTimed ? DEFAULT_TARGET[altTimed] : { sets: 3, repMin: 8, repMax: 12 }
+    replaceCurrent((e) => ({ ...e, ...targets, exerciseId: alt.id, done: [] }))
     setSheet(null)
   }
 
@@ -230,14 +238,14 @@ function WorkoutView({ workout, last }: { workout: Workout; last: Record<string,
         <div className="grow">
           <p className="label">{t('lastTime')}</p>
           <p style={{ marginTop: 2, fontVariantNumeric: 'tabular-nums' }}>
-            {lastSets?.length ? formatSets(lastSets, bodyweight) : <span className="small muted">{t('firstTime', { min: we.repMin, max: we.repMax })}</span>}
+            {lastSets?.length ? (timed ? `${lastSets.map((s) => showReps(s.r)).join(', ')} min` : formatSets(lastSets, bodyweight)) : <span className="small muted">{t(timed ? 'firstTimeTimed' : 'firstTime', { min: showReps(target.repMin), max: showReps(target.repMax) })}</span>}
           </p>
         </div>
         {sug.kind === 'add-weight' && (
           <span className="chip" style={{ color: ACCENT, gap: 6, flexShrink: 0 }}><IconArrowUp size={14} />{t('tryWeight', { w: formatKg(sug.weight) })}</span>
         )}
         {sug.kind === 'add-reps' && !allDone && (
-          <span className="chip dim" style={{ flexShrink: 0 }}>{t('tryReps', { r: sug.reps[setIndex] ?? we.repMax })}</span>
+          <span className="chip dim" style={{ flexShrink: 0 }}>{t(timed ? 'tryTime' : 'tryReps', { r: showReps(sug.reps[setIndex] ?? target.repMax) })}</span>
         )}
       </div>
 
@@ -249,7 +257,7 @@ function WorkoutView({ workout, last }: { workout: Workout; last: Record<string,
         <div className="row wrap" style={{ gap: 6 }} aria-label="Logged sets">
           {we.done.map((s, i) => (
             <span key={i} className="chip solid" style={{ gap: 6, fontVariantNumeric: 'tabular-nums' }}>
-              <IconCheck size={14} style={{ color: ACCENT }} />{bodyweight ? `${s.r}` : `${formatKg(s.w)} × ${s.r}`}
+              <IconCheck size={14} style={{ color: ACCENT }} />{timed ? `${showReps(s.r)} min` : bodyweight ? `${s.r}` : `${formatKg(s.w)} × ${s.r}`}
             </span>
           ))}
           <button type="button" className="btn icon round ghost" aria-label={t('undoSet')} onClick={undo} style={{ border: 0 }}><IconUndo size={18} /></button>
@@ -279,7 +287,11 @@ function WorkoutView({ workout, last }: { workout: Workout; last: Record<string,
                   {isBarbell && entry.w > bar && <span className="small muted">{t('perSide')}: {plateText(entry.w)}</span>}
                 </div>
               )}
-              <Stepper label={t('reps')} value={entry.r} display={String(entry.r)} step={1} min={1} onSet={(r) => setEntry({ ...entry, r })} />
+              {timed ? (
+                <Stepper key={timed} label={t('minutes')} value={entry.r} display={showReps(entry.r)} step={TIME_STEP[timed]} min={timed === 'hold' ? 0.25 : 1} max={MAX_MINUTES[timed]} parse={(x) => parseTime(timed, x)} onSet={(r) => setEntry({ ...entry, r })} />
+              ) : (
+                <Stepper label={t('reps')} value={entry.r} display={String(entry.r)} step={1} min={1} onSet={(r) => setEntry({ ...entry, r })} />
+              )}
             </div>
           </section>
           <button type="button" className="btn primary" style={{ marginTop: 'auto' }} onClick={logSet}>

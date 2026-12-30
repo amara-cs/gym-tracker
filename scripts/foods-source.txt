@@ -1,0 +1,298 @@
+# key | Ciqual code | English | French | group | portion g | grams per piece (blank if not counted) | flags | extra names, comma separated
+# flags: r = can be suggested as something to add, c = usually a cheap way to get its nutrients
+# --- meat, fish, eggs, plant protein
+chicken-breast|36018|Chicken breast|Blanc de poulet|protein|130||r|chicken,poulet,filet de poulet,chicken filet,escalope de poulet,escalope poulet,chicken strips,emince de poulet,aiguillettes de poulet,volaille
+chicken-thigh|36006|Chicken thigh|Cuisse de poulet|protein|130||rc|chicken leg,chicken legs,haut de cuisse,pilon de poulet,drumstick
+roast-chicken|36005|Roast chicken|Poulet rôti|protein|130|||rotisserie chicken
+nuggets|36027|Chicken nuggets|Nuggets de poulet|protein|100|20||nuggets,tenders,chicken tenders,poulet pane,breaded chicken,cordon bleu
+turkey|36308|Turkey escalope|Escalope de dinde|protein|120|||turkey,dinde,turkey breast,blanc de dinde
+beef-steak|6207|Beef steak|Steak de bœuf|protein|125|||beef,steak,boeuf,bavette,entrecote,rumsteck,faux filet,roast beef,rosbif,onglet
+minced-beef|6251|Lean minced beef (5% fat)|Steak haché 5 %|protein|100||r|minced beef,ground beef,mince,steak hache,boeuf hache,viande hachee,hamburger patty
+meatballs|25163|Meatballs|Boulettes de bœuf|protein|100|25||boulettes,boulette de viande
+pork|28205|Pork|Porc|protein|120|||roti de porc,cote de porc,pork chop,filet mignon,porc roti
+lamb|21523|Lamb|Agneau|protein|120|||gigot,cotelette d agneau,lamb chop
+veal|6564|Veal|Veau|protein|120|||escalope de veau
+duck|36202|Duck|Canard|protein|130|||magret,magret de canard,confit de canard
+ham|28900|Cooked ham|Jambon blanc|protein|40|40|r|ham,jambon,jambon cuit,jambon de paris
+dried-ham|28800|Dried ham|Jambon cru|protein|30|15||prosciutto,serrano,jambon de parme,jambon serrano,jambon sec
+turkey-slices|28964|Turkey slices|Blanc de dinde en tranches|protein|40|20||jambon de dinde,jambon de poulet,blanc de poulet en tranche
+sausage|30005|Pork sausage|Chipolata|protein|60|60||sausage,saucisse,saucisse de toulouse,merguez,knack,hot dog sausage
+saucisson|30300|Dry sausage|Saucisson sec|protein|25|||saucisson,salami,chorizo,charcuterie
+bacon|28725|Bacon|Lardons|protein|30|||bacon,lardon,pancetta
+chicken-liver|40116|Chicken liver|Foie de poulet|protein|100|||liver,foie,foie de volaille
+black-pudding|8704|Black pudding|Boudin noir|protein|110|||boudin,blood sausage
+salmon|25996|Salmon|Saumon|fish|130||r|pave de saumon,saumon grille,salmon filet
+smoked-salmon|26037|Smoked salmon|Saumon fumé|fish|40|||lox
+tuna-can|26039|Canned tuna|Thon en boîte|fish|70||rc|tuna,thon,thon au naturel,tuna can,thon naturel
+sardines|26034|Canned sardines|Sardines en boîte|fish|75||rc|sardine,sardines
+mackerel|26097|Canned mackerel|Maquereaux en boîte|fish|75||rc|mackerel,maquereau
+white-fish|26249|White fish|Poisson blanc|fish|130||r|fish,poisson,cod,cabillaud,colin,merlu,hake,sole,haddock,lieu noir,dorade,tilapia
+trout|27006|Trout|Truite|fish|130|||truite
+breaded-fish|26030|Breaded fish|Poisson pané|fish|135|||fish fingers,fish sticks,batonnet de poisson
+shrimp|10007|Shrimp|Crevettes|fish|80|||shrimp,prawn,crevette,gambas
+mussels|10013|Mussels|Moules|fish|120||rc|mussel,moule
+squid|10037|Squid|Calamars|fish|100|||calamari,calamar,encornet,poulpe,octopus
+surimi|26046|Surimi|Surimi|fish|75|||crab stick,batonnet de crabe
+egg|22010|Eggs|Œufs|protein|100|50|rc|egg,oeuf,oeuf dur,boiled egg,poached egg,oeuf poche,oeuf au plat,fried egg,scrambled egg,oeuf brouille,oeuf mollet
+omelette|22500|Omelette|Omelette|protein|145|||omelet
+tofu|20904|Tofu|Tofu|protein|120||rc|tofu fume,smoked tofu
+tempeh|20917|Tempeh|Tempeh|protein|100|||
+falafel|25590|Falafel|Falafels|protein|120|20||falafel
+veggie-patty|20914|Soy patty|Galette de soja|protein|90|90||veggie burger,steak vegetal,galette vegetale,veggie steak,plant based burger,steak de soja
+seitan|25598|Seitan|Seitan|protein|100|||
+# --- legumes
+lentils|20360|Lentils|Lentilles|legume|150||rc|lentil,lentille,lentille corail,dahl,dal,dhal
+chickpeas|20507|Chickpeas|Pois chiches|legume|150||rc|chickpea,pois chiche
+red-beans|20503|Kidney beans|Haricots rouges|legume|150||rc|red beans,kidney bean,black beans,haricot noir,haricots noirs,beans
+white-beans|20502|White beans|Haricots blancs|legume|150||rc|white bean,baked beans,cannellini,flageolets
+split-peas|20506|Split peas|Pois cassés|legume|150||rc|split pea,pois casse
+fava-beans|20543|Fava beans|Fèves|legume|120|||fava,feve,broad beans
+peas|20037|Peas|Petits pois|legume|120||rc|pea,petit pois,green peas
+hummus|25621|Hummus|Houmous|legume|50|||houmous,humus,hoummous
+# --- starches
+pasta|9811|Pasta|Pâtes|starch|180||rc|pates,spaghetti,penne,tagliatelle,macaroni,fusilli,noodle,coquillettes,linguine,farfalle,rigatoni,orzo
+wholewheat-pasta|9871|Whole-wheat pasta|Pâtes complètes|starch|180||rc|wholegrain pasta,whole grain pasta,wholewheat pasta,pates completes,brown pasta
+rice|9104|White rice|Riz blanc|starch|150||rc|rice,riz,riz basmati,basmati,jasmine rice,riz thai,sticky rice
+brown-rice|9103|Brown rice|Riz complet|starch|150||rc|wholegrain rice,whole grain rice
+quinoa|9341|Quinoa|Quinoa|starch|150||r|
+couscous-grain|9683|Couscous grain|Semoule|starch|150||rc|semolina,semoule de ble,graine de couscous
+bulgur|9691|Bulgur|Boulgour|starch|150||rc|bulghur,boulghour
+wheat|9081|Wheat grains|Blé (type Ebly)|starch|150||c|ebly,ble
+polenta|9615|Polenta|Polenta|starch|150||c|
+rice-noodles|9901|Rice noodles|Vermicelles de riz|starch|150|||vermicelle,vermicelli,rice vermicelli,nouilles de riz,pates de riz
+potato|4048|Potatoes|Pommes de terre|starch|200||rc|potato,pomme de terre,patate,boiled potatoes,baked potato,pommes vapeur,patates sautees,pomme de terre au four
+mash|4047|Mashed potatoes|Purée|starch|200|||mash,mashed potato,puree de pomme de terre
+fries|4032|Fries|Frites|starch|130|||french fries,frite,potatoes wedges,wedges
+sweet-potato|4102|Sweet potato|Patate douce|starch|180||r|sweet potatoes,patates douces
+gnocchi|25510|Gnocchi|Gnocchis|starch|165|||gnocchi
+plantain|53101|Plantain|Banane plantain|starch|150|||aloco,alloco
+oats|32140|Oats|Flocons d’avoine|starch|50||rc|oat,avoine,oatmeal,flocon d avoine,overnight oats,rolled oats
+muesli|32004|Muesli|Muesli|starch|50|||granola
+cereal|32003|Breakfast cereal|Céréales|starch|40|||cereales,cornflakes,corn flakes,special k
+baguette|7001|White bread (baguette)|Pain blanc (baguette)|starch|60|30|c|bread,pain,baguette,tartine,toast,pain grille,french bread
+wholemeal-bread|7110|Whole-wheat bread|Pain complet|starch|60|30|rc|wholewheat bread,whole wheat bread,wholegrain bread,whole grain bread,brown bread,pain integral,pain aux cereales,wholemeal bread,rye bread,pain de seigle
+country-bread|7100|Country bread|Pain de campagne|starch|60|30||sourdough,pain au levain,levain
+sandwich-bread|7200|Sandwich bread|Pain de mie|starch|50|25||white toast,toast bread,bagel,bun
+pita|7180|Pita bread|Pain pita|starch|60|60||pita,naan,pain libanais
+tortilla|7815|Wheat tortilla|Tortilla de blé|starch|50|50||tortilla
+rice-cakes|7352|Rice cakes|Galettes de riz|starch|16|8||rice cake,galette de riz,corn cakes,galette de mais
+# --- vegetables
+spinach|20027|Spinach|Épinards|veg|150||rc|epinard,baby spinach
+broccoli|20351|Broccoli|Brocoli|veg|150||rc|brocolis
+cauliflower|20017|Cauliflower|Chou-fleur|veg|150||c|chou fleur
+kale|20219|Kale|Chou kale|veg|120||r|kale,chou frise
+brussels-sprouts|20309|Brussels sprouts|Choux de Bruxelles|veg|130||r|brussel sprouts,chou de bruxelles
+cabbage|20015|Cabbage|Chou vert|veg|120||c|chou,chou blanc,chou rouge,red cabbage,coleslaw
+green-beans|20030|Green beans|Haricots verts|veg|150||rc|green bean,haricot vert,french beans
+zucchini|20021|Zucchini|Courgettes|veg|150|||courgette
+eggplant|20002|Eggplant|Aubergine|veg|150|||aubergine,aubergines
+tomato|20385|Tomatoes|Tomates|veg|110|110||tomato,tomate,cherry tomatoes,tomates cerises,tomate cerise
+carrots|20009|Carrots|Carottes|veg|100||c|carrot,carotte,carottes rapees,grated carrots
+bell-pepper|20087|Red bell pepper|Poivron rouge|veg|100||r|bell pepper,poivron,peppers,poivrons
+cucumber|20019|Cucumber|Concombre|veg|100|||concombres
+lettuce|20031|Lettuce|Salade verte|veg|50|||salad,salade,laitue,lettuce,green salad,mesclun,iceberg
+arugula|20217|Arugula|Roquette|veg|30|||rocket,rucola
+lambs-lettuce|20099|Lamb’s lettuce|Mâche|veg|40|||mache
+mushrooms|20010|Mushrooms|Champignons|veg|100|||mushroom,champignon
+corn|20066|Sweet corn|Maïs|veg|80|||corn,mais,sweetcorn
+beetroot|20003|Beetroot|Betterave|veg|100|||beet,beets,betteraves
+leek|20327|Leeks|Poireaux|veg|120||c|leek,poireau
+onion|20035|Onions|Oignons|veg|30|||onion,oignon
+asparagus|20349|Asparagus|Asperges|veg|120|||asperge
+artichoke|20000|Artichoke|Artichaut|veg|120|||artichauts
+radish|20045|Radishes|Radis|veg|60|||radish
+squash|20292|Butternut squash|Courge butternut|veg|150||c|squash,pumpkin,butternut,potiron,potimarron,courge,citrouille
+vegetables|20499|Mixed vegetables|Légumes|veg|150|||vegetable,veggies,veggie,legume,vegetables,legumes grilles,poelee de legumes,ratatouille vegetables
+# --- fruit
+banana|13005|Banana|Banane|fruit|120|120|rc|
+apple|13396|Apple|Pomme|fruit|150|150|rc|apples,pommes
+pear|13397|Pear|Poire|fruit|150|150|r|
+orange|13034|Orange|Orange|fruit|150|150|rc|
+clementine|13024|Clementines|Clémentines|fruit|120|60|rc|clementine,mandarine,mandarin,tangerine
+kiwi|13021|Kiwi|Kiwi|fruit|75|75|rc|
+strawberries|13014|Strawberries|Fraises|fruit|125||r|strawberry,fraise
+raspberries|13015|Raspberries|Framboises|fruit|125||r|raspberry,framboise
+blueberries|13028|Blueberries|Myrtilles|fruit|100|||blueberry,myrtille
+berries|13997|Mixed berries|Fruits rouges|fruit|125||r|berry,berries,fruit rouge,frozen berries
+grapes|13395|Grapes|Raisin frais|fruit|120|||grape,fr:raisin
+mango|13025|Mango|Mangue|fruit|150|||
+pineapple|13002|Pineapple|Ananas|fruit|130|||
+peach|13398|Peach|Pêche|fruit|130|130||peche,nectarine,brugnon
+apricot|13000|Apricots|Abricots|fruit|120|40||apricot,abricot
+melon|13026|Melon|Melon|fruit|200|||cantaloupe
+watermelon|13036|Watermelon|Pastèque|fruit|250|||pasteque
+grapefruit|13614|Grapefruit|Pamplemousse|fruit|150|||
+avocado|13004|Avocado|Avocat|fat|75|140|r|guacamole,avocats
+dates|13011|Dates|Dattes|fruit|24|8|r|datte,date
+prunes|13042|Prunes|Pruneaux|fruit|30|8|rc|pruneau,en:prune
+dried-apricots|13001|Dried apricots|Abricots secs|fruit|30|8|r|abricot sec
+raisins|13046|Raisins|Raisins secs|fruit|30||c|raisin sec,dried raisins,en:raisin
+dried-figs|13013|Dried figs|Figues sèches|fruit|40|20|r|figue seche,dried fig
+fruit|13999|Fruit|Fruit|fruit|130|130||fruits,fruit salad,salade de fruits
+compote|13214|Fruit purée (no added sugar)|Compote (sans sucres ajoutés)|fruit|100|100|c|compote,applesauce,compote de pomme
+lemon|13009|Lemon|Citron|fruit|20|||citron,lemon juice,jus de citron
+# --- dairy
+yogurt|19593|Plain yogurt|Yaourt nature|dairy|125|125|rc|yogurt,yoghurt,yaourt,yaourts,kefir,lait ribot,lait fermente
+greek-yogurt|19860|Greek yogurt|Yaourt à la grecque|dairy|125|125||greek yoghurt,yaourt grec,yaourt grecque
+fruit-yogurt|19676|Fruit yogurt|Yaourt aux fruits|dairy|125|125||yaourt sucre,flavored yogurt,yaourt aromatise
+skyr|19724|Skyr|Skyr|dairy|140|||high protein yogurt,yaourt proteine,yaourt hyperproteine,hipro
+fromage-blanc|19644|Fromage blanc 0%|Fromage blanc 0 %|dairy|150||rc|fromage blanc,quark,fromage frais
+petit-suisse|19666|Petit-suisse|Petit-suisse|dairy|60|60||petits suisses
+milk|19033|Semi-skimmed milk|Lait demi-écrémé|dairy|200||rc|milk,lait,glass of milk,verre de lait
+soy-milk|18901|Soy drink (added calcium)|Boisson soja (enrichie en calcium)|dairy|200||r|soy milk,lait de soja,lait soja,soja,soy
+almond-milk|18111|Almond drink|Boisson à l’amande|dairy|200|||almond milk,lait d amande
+cheese|12999|Cheese|Fromage|dairy|30|||fromages
+emmental|12115|Emmental|Emmental|dairy|30||rc|gruyere,swiss cheese,emmental rape,fromage rape,grated cheese
+comte|12110|Comté|Comté|dairy|30|||beaufort,abondance
+camembert|12001|Camembert|Camembert|dairy|30|||brie
+goat-cheese|12812|Goat cheese|Fromage de chèvre|dairy|30|||chevre,goats cheese
+feta|12066|Feta|Feta|dairy|40|||
+mozzarella|19590|Mozzarella|Mozzarella|dairy|60|125||burrata,mozza
+parmesan|12120|Parmesan|Parmesan|dairy|15|||grana padano
+cheddar|12726|Cheddar|Cheddar|dairy|30|||
+ricotta|19585|Ricotta|Ricotta|dairy|65|||cottage cheese,cottage
+raclette|12749|Raclette cheese|Raclette|dairy|125|||fondue
+cream|19402|Cream|Crème|dairy|20|||creme fraiche,sour cream,creme liquide
+# --- fats, nuts, seeds
+olive-oil|17270|Olive oil|Huile d’olive|fat|10||rc|oil,huile,olive oil,huile d olive,vinaigrette
+butter|16414|Butter|Beurre|fat|10|||beurre
+almonds|15000|Almonds|Amandes|fat|30||r|almond,amande
+walnuts|15005|Walnuts|Noix|fat|30||r|walnut,noix de grenoble,nuts
+hazelnuts|15004|Hazelnuts|Noisettes|fat|30||r|hazelnut,noisette
+cashews|15055|Cashews|Noix de cajou|fat|30|||cashew,cajou
+pistachios|15044|Pistachios|Pistaches|fat|30|||pistachio,pistache
+peanuts|15001|Peanuts|Cacahuètes|fat|30||rc|peanut,cacahuete,cacahouete
+peanut-butter|15202|Peanut butter|Beurre de cacahuète|fat|20||rc|beurre de cacahouete,pate d arachide,pb
+chia|15047|Chia seeds|Graines de chia|fat|15||r|chia,graine de chia
+flax|15034|Flax seeds|Graines de lin|fat|10||c|flax,linseed,lin,graine de lin
+pumpkin-seeds|15064|Pumpkin seeds|Graines de courge|fat|20||r|pumpkin seed,graine de courge
+sunflower-seeds|15011|Sunflower seeds|Graines de tournesol|fat|20||rc|sunflower seed,graine de tournesol
+olives|13184|Olives|Olives|fat|25|||olive,tapenade
+mayo|11054|Mayonnaise|Mayonnaise|fat|15|||mayo
+pesto|11179|Pesto|Pesto|fat|30|||
+# --- dishes
+pizza|25516|Pizza|Pizza|dish|300|||
+burger|25414|Cheeseburger|Cheeseburger|dish|150|150||burger,hamburger,cheese burger,big mac
+kebab|25428|Kebab|Kebab|dish|300|300||doner,sandwich grec,tacos francais,shawarma,chawarma
+sushi|25456|Sushi|Sushis|dish|220|25||sushi,maki,california roll,sashimi
+lasagna|25081|Lasagna|Lasagnes|dish|300|||lasagne,lasagna
+bolognese|25085|Pasta bolognese|Pâtes bolognaise|dish|300|||spaghetti bolognese,spaghetti bolognaise,pasta bolognese,bolognese,bolognaise,pates bolo,bolo,spag bol
+carbonara|25135|Pasta carbonara|Pâtes carbonara|dish|300|||carbonara,spaghetti carbonara,carbo
+ravioli|25216|Filled pasta (ravioli)|Raviolis|dish|200|||ravioli,tortellini,raviole
+couscous-meat|25152|Meat couscous|Couscous à la viande|dish|350|||couscous,couscous poulet,couscous merguez,chicken couscous
+risotto|25189|Risotto|Risotto|dish|250|||
+parmentier|25009|Shepherd’s pie|Hachis parmentier|dish|300|||parmentier,cottage pie,shepherds pie
+gratin|25056|Gratin dauphinois|Gratin dauphinois|dish|200|||gratin
+veg-gratin|25238|Vegetable gratin|Gratin de légumes|dish|250|||gratin de courgettes,gratin de chou fleur
+croque|25547|Croque-monsieur|Croque-monsieur|dish|150|150||croque madame,grilled cheese,croque
+quiche|25405|Quiche lorraine|Quiche lorraine|dish|150|||quiche,tarte salee
+crepe|23799|Crepes|Crêpes|dish|100|50||crepe,pancake,pancakes
+galette|23801|Buckwheat galette|Galette de sarrasin|dish|130|130||galette,galette bretonne,buckwheat crepe,galette complete
+tabbouleh|25608|Tabbouleh|Taboulé|dish|200|||tabouleh,taboule
+caesar|25628|Chicken Caesar salad|Salade César au poulet|dish|250|||caesar salad,salade cesar,cesar,caesar
+curry|25174|Coconut chicken curry|Poulet curry coco|dish|300|||curry,chicken curry,curry de poulet,poulet au curry,butter chicken,tikka masala,poulet coco,thai curry
+chili|25111|Chili con carne|Chili con carne|dish|300|||chili,chilli
+tagine|25204|Chicken tagine|Tajine de poulet|dish|300|||tajine,tagine
+asian-noodles|9085|Asian noodles (meat, vegetables)|Nouilles asiatiques (viande, légumes)|dish|300|||pad thai,ramen,pho,udon,nouilles sautees,chow mein,bo bun,fried noodles,nouilles chinoises,chinese noodles
+instant-noodles|25243|Instant noodles|Nouilles instantanées|dish|300|||cup noodles,nouilles instantanees
+fried-rice|25088|Cantonese fried rice|Riz cantonais|dish|250|||fried rice,riz cantonnais,riz saute
+spring-roll|25419|Fresh spring roll|Rouleau de printemps|dish|135|135||summer roll
+nem|25674|Fried spring rolls|Nems|dish|75|40||nem,spring roll,imperial roll
+samosa|25438|Samosa|Samoussa|dish|75|40||samoussas
+dumplings|25110|Steamed dumplings|Raviolis vapeur|dish|170|20||dumpling,gyoza,dim sum,ravioli chinois,ravioli vapeur
+wrap|25647|Chicken wrap|Wrap au poulet|dish|200|200||wrap
+burrito|25459|Beef burrito|Burrito au bœuf|dish|250|250||burrito,tacos,taco,enchilada
+fajita|25460|Chicken fajita|Fajita au poulet|dish|200|150||fajitas
+sandwich|25543|Baguette sandwich|Sandwich baguette|dish|200|200||sandwich,jambon beurre,sandwich poulet,panini,banh mi
+lentil-soup|25900|Lentil soup|Soupe de lentilles|dish|300|||soupe lentille
+veg-soup|25903|Vegetable soup|Soupe de légumes|dish|300||c|soup,soupe,veloute,potage,vegetable soup,soupe de courge,pumpkin soup,soupe a la tomate,tomato soup
+miso|25972|Miso soup|Soupe miso|dish|250|||miso
+gazpacho|25967|Gazpacho|Gaspacho|dish|250|||gaspacho
+# --- sweet, snacks, drinks
+croissant|7603|Croissant|Croissant|sweet|55|55||
+pain-choc|7730|Pain au chocolat|Pain au chocolat|sweet|65|65||chocolatine,chocolate croissant
+brioche|7746|Brioche|Brioche|sweet|50|||french toast,pain perdu
+cookie|24684|Chocolate cookies|Cookies|sweet|40|20||cookie,biscuit,biscuits,gateau sec,oreo,petit beurre
+cake|23000|Cake|Gâteau|sweet|90|||gateau,cakes,birthday cake,gateau d anniversaire,cheesecake,quatre quarts
+choc-cake|23585|Chocolate cake|Gâteau au chocolat|sweet|90|||brownie,fondant au chocolat,moelleux au chocolat,gateau chocolat
+fruit-tart|23498|Fruit tart|Tarte aux fruits|sweet|115|||tarte,tart
+muffin|23951|Muffin|Muffin|sweet|60|60||
+donut|23900|Pastry|Pâtisserie|sweet|100|||pastry,donut,beignet,eclair,mille feuille
+dark-chocolate|31005|Dark chocolate|Chocolat noir|sweet|20|5|r|chocolat noir
+chocolate|31004|Milk chocolate|Chocolat au lait|sweet|20|5||chocolate,chocolat
+spread|31032|Chocolate-hazelnut spread|Pâte à tartiner|sweet|20|||nutella
+ice-cream|39527|Ice cream|Glace|sweet|100|||icecream,glaces,sorbet,gelato
+candy|31060|Candy|Bonbons|sweet|30|||bonbon,sweets,candies,haribo
+honey|31008|Honey|Miel|sweet|15|||miel
+jam|31006|Jam|Confiture|sweet|20|||confiture,marmelade
+maple-syrup|31034|Maple syrup|Sirop d’érable|sweet|20|||sirop erable,sirop
+sugar|31016|Sugar|Sucre|sweet|5|5||sucre
+choc-mousse|39210|Chocolate mousse|Mousse au chocolat|sweet|100|||mousse chocolat
+tiramisu|19698|Tiramisu|Tiramisu|sweet|100|||
+cereal-bar|31113|Cereal bar|Barre de céréales|sweet|30|30||granola bar,barre cereale
+chips|4004|Potato chips|Chips|sweet|30|||crisps,chips de pomme de terre,doritos,nachos
+popcorn|9231|Popcorn|Pop-corn|sweet|25||c|pop corn
+orange-juice|2070|Orange juice|Jus d’orange|drink|200|||juice,jus,jus de fruit,fruit juice,oj,jus fruits
+smoothie|2500|Smoothie|Smoothie|drink|250|||
+soda|18018|Soda|Soda|drink|330|||coke,coca,cola,sprite,fanta,coca cola,ice tea,limonade
+beer|5001|Beer|Bière|drink|250|||biere,pinte,pint
+wine|5210|Wine|Vin|drink|125|||vin rouge,vin blanc,red wine,white wine,prosecco,champagne
+latte|18151|Milk coffee|Café au lait|drink|200|||latte,cappuccino,cafe latte,cafe creme,flat white
+ketchup|11008|Ketchup|Ketchup|sauce|15|||
+tomato-sauce|25525|Tomato sauce|Sauce tomate|sauce|80|||sauce tomate,marinara,passata,coulis de tomate
+soy-sauce|11104|Soy sauce|Sauce soja|sauce|10|||sauce soja
+coconut-milk|18041|Coconut milk|Lait de coco|sauce|60|||creme de coco,coconut cream
+# more everyday foods
+egg-white|22008|Egg whites|Blancs d’œufs|protein|66|33||egg white,blanc d oeuf,blanc oeuf,egg white omelette
+rusks|7300|Rusks|Biscottes|starch|30|10||biscotte,rusk,cracotte,wasa
+crackers|7351|Crackers|Crackers|starch|25|||cracker,biscuit sale
+endive|20026|Endives|Endives|veg|100|||endive,chicory
+bean-sprouts|20531|Bean sprouts|Pousses de haricot mungo|veg|80|||pousse soja,germe soja,bean sprout
+cherries|13008|Cherries|Cerises|fruit|125|||cherry,cerise
+plums|13100|Plums|Prunes fraîches|fruit|110|55||plum,fr:prune,mirabelle,quetsche
+figs|13012|Fresh figs|Figues fraîches|fruit|100|50||fig,figue
+lychees|13023|Lychees|Litchis|fruit|100|||lychee,litchi
+pomegranate|13018|Pomegranate|Grenade|fruit|100|||grenade
+cream-cheese|12069|Cream cheese|Fromage frais à tartiner|dairy|30|||kiri,philadelphia,saint moret,st moret,boursin,tartare,vache qui rit
+tzatziki|19863|Tzatziki|Tzatziki|sauce|50|||tzatziki
+tarama|8293|Taramasalata|Tarama|sauce|30|||tarama
+rillettes|8001|Pork rillettes|Rillettes|protein|40|||rillette
+pate|8206|Terrine (pâté)|Terrine (pâté)|protein|40|||terrine
+cassoulet|25002|Cassoulet|Cassoulet|dish|350|||cassoulet
+choucroute|25003|Sauerkraut with meats|Choucroute garnie|dish|350|||choucroute,sauerkraut
+moussaka|25123|Moussaka|Moussaka|dish|300|||moussaka
+bourguignon|25033|Beef bourguignon|Bœuf bourguignon|dish|300|||bourguignon,beef stew,boeuf carotte,pot au feu
+blanquette|25001|Veal blanquette|Blanquette de veau|dish|300|||blanquette
+stuffed-tomato|25103|Stuffed tomatoes|Tomates farcies|dish|250|||stuffed tomato,tomate farcie
+onion-soup|25910|Onion soup|Soupe à l’oignon|dish|300|||soupe oignon
+apple-tart|23490|Apple tart|Tarte aux pommes|sweet|110|||apple pie,tarte pomme,tarte tatin
+lemon-tart|23485|Lemon tart|Tarte au citron|sweet|110|||tarte citron,lemon pie
+flan|19674|Egg custard|Flan|sweet|100|||custard,creme caramel,creme brulee
+rice-pudding|39251|Rice pudding|Riz au lait|sweet|115|||riz lait
+gingerbread|23200|Gingerbread|Pain d’épices|sweet|40|||pain epice
+madeleine|24630|Madeleines|Madeleines|sweet|50|25||madeleine
+hot-chocolate|18104|Hot chocolate|Chocolat chaud|drink|200|||chocolat chaud,cacao,hot cocoa
+apple-juice|2074|Apple juice|Jus de pomme|drink|200|||jus pomme
+# Not in Ciqual: a rough value per scoop (about 22 g of protein), labels differ
+whey|MANUAL 73 0 0 0 0 0 0 0 0|Protein shake (estimate)|Shake protéiné (estimation)|protein|30|30||whey,protein shake,shake,shaker,protein powder,shake proteine,shaker proteine,proteine,protein,protein bar,barre proteinee,barre proteine
+# --- dishes made of several foods: names = food:grams
+@poke bowl,poke = rice:150 salmon:80 avocado:50 carrots:40
+@porridge = oats:50 milk:200
+@avocado toast,toast avocat,tartine avocat = baguette:60 avocado:75
+@fish chips = breaded-fish:135 fries:130
+@mac cheese = pasta:180 cheese:40
+@paella = rice:200 shrimp:60 chicken-thigh:60 bell-pepper:40
+@buddha bowl = quinoa:120 chickpeas:100 avocado:50 carrots:50 spinach:30
+@bibimbap = rice:150 minced-beef:80 egg:50 carrots:40 spinach:40
+@shakshuka,chakchouka = egg:100 tomato-sauce:150 bell-pepper:50
+@salade nicoise,nicoise,nicoise salad = lettuce:50 tuna-can:70 egg:50 tomato:110 green-beans:50 olives:20
+@hot dog,hotdog = sausage:60 sandwich-bread:50
+@tomate mozza,tomates mozza,tomate mozzarella,caprese = tomato:110 mozzarella:60 olive-oil:10
+@curry pois chiches,chickpea curry,chana masala = chickpeas:150 coconut-milk:100
+@gratin pates,pasta bake,pasta gratin = pasta:200 cheese:40 cream:30
+@lentil curry,curry lentilles = lentils:180 coconut-milk:100
+@cereales lait = cereal:40 milk:200
+@kinder bueno,kinder,snickers,twix,kit kat,mars,bounty,chocolate bar,barre chocolatee = chocolate:40
+@fruits secs,mixed nuts,trail mix,melange noix = almonds:15 raisins:15
+@mcdo,mcdonalds,mcdonald,macdo,burger king = burger:150 fries:130
+@acai bowl,acai,smoothie bowl = smoothie:250 banana:60 muesli:30

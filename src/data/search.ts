@@ -83,7 +83,7 @@ for (const group of SYNONYM_GROUPS) {
 }
 
 /** Edit distance with swapped letters counting as one edit, stopping early once it exceeds `max`. */
-function distance(a: string, b: string, max: number): number {
+export function distance(a: string, b: string, max: number): number {
   if (Math.abs(a.length - b.length) > max) return max + 1
   const d: number[][] = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array<number>(b.length).fill(0)])
   for (let j = 1; j <= b.length; j++) d[0][j] = j
@@ -146,7 +146,7 @@ const best = (q: string, words: string[]) => words.reduce((m, h) => (m === 1 ? m
 
 /** Small nudge toward exercises that are easy to do in a regular gym. */
 function prior(e: Exercise): number {
-  return (e.curated ? 0.6 : 0) + (e.category === 'strength' ? 0.3 : e.category === 'stretching' ? -1 : 0)
+  return (e.curated ? 0.6 : 0) + (e.category === 'strength' || (e.category === 'cardio' && e.equipment === 'machine') ? 0.3 : e.category === 'stretching' ? -1 : 0)
 }
 
 export function searchExercises(list: Exercise[], query: string, opts: SearchOptions = {}): Exercise[] {

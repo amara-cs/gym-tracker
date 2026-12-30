@@ -97,4 +97,16 @@ export const ALIASES: Record<string, string[]> = {
   Hanging_Leg_Raise: ['hanging knee raise', 'releve de jambes suspendu'],
   Standing_Cable_Wood_Chop: ['woodchop', 'wood chop', 'cable chop', 'bucheron poulie'],
   Pallof_Press: ['pallof', 'anti rotation press'],
+
+  // Cardio
+  Bicycling_Stationary: ['cardio', 'bike', 'exercise bike', 'stationary bike', 'spin bike', 'spinning', 'velo', 'velo de cardio', 'velo appartement', 'biking'],
+  Recumbent_Bike: ['cardio', 'bike', 'velo assis', 'velo allonge'],
+  Running_Treadmill: ['cardio', 'run', 'tapis de course', 'tapis', 'courir', 'course'],
+  Jogging_Treadmill: ['cardio', 'jog', 'tapis de course', 'tapis', 'footing'],
+  Walking_Treadmill: ['cardio', 'walk', 'incline walk', 'tapis de marche', 'tapis', 'marche', 'marche inclinee'],
+  Elliptical_Trainer: ['cardio', 'elliptical', 'cross trainer', 'elliptique', 'velo elliptique'],
+  Stairmaster: ['cardio', 'stairs', 'stair climber', 'stepper', 'escalier', 'simulateur d escalier', 'escaliers'],
+  Step_Mill: ['cardio', 'stairs', 'stair climber', 'escalier', 'escaliers'],
+  Rowing_Stationary: ['cardio', 'rower', 'rowing machine', 'rameur'],
+  Rope_Jumping: ['cardio', 'jump rope', 'skipping', 'corde a sauter'],
 }

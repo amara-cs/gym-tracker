@@ -51,11 +51,14 @@ const MUSCLE_FIXES: Record<string, MuscleMap> = {
   Cable_Internal_Rotation: { pecLower: 1, deltFront: 1 },
 }
 
+/** Dataset names that mean something else at the gym: its "Air Bike" is the ab exercise, not the machine. */
+const NAME_FIXES: Record<string, string> = { Air_Bike: 'Bicycle Crunch' }
+
 function toExercise(r: RawExercise, fr: Record<string, string>): Exercise {
   const c = CURATED[r.id] ?? EXTRA_CURATED[r.id]
   return {
     id: r.id,
-    name: { en: r.n, fr: c?.fr ?? fr[r.id] ?? r.n },
+    name: { en: NAME_FIXES[r.id] ?? r.n, fr: c?.fr ?? fr[r.id] ?? r.n },
     equipment: r.eq,
     category: r.cat,
     level: r.lvl,

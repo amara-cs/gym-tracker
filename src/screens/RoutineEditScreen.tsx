@@ -8,15 +8,29 @@ import { Sheet } from '../components/ui'
 import { ExercisePhoto } from '../components/ExercisePhoto'
 import { ExerciseFilters, exerciseSubtitle, ShowMoreButton, useExerciseFilter } from '../components/ExerciseFilters'
 import { IconCheck, IconChevronDown, IconChevronLeft, IconPlus, IconTrash } from '../components/Icons'
+import { DEFAULT_TARGET, formatTime, MAX_MINUTES, parseTime, readTarget, timedKind } from '../lib/timed'
 import { deleteRoutine, newId, saveRoutine } from '../store'
 
-function NumField({ label, value, onChange, min = 1, max = 600 }: { label: string; value: number; onChange: (n: number) => void; min?: number; max?: number }) {
+interface NumFieldProps {
+  label: string
+  value: number
+  onChange: (n: number) => void
+  min?: number
+  max?: number
+  /** For values shown in another format, like 1:30 */
+  format?: (n: number) => string
+  parse?: (text: string) => number | null
+  /** Save only when she leaves the field: half-typed plank times mean something else (4 is 4 minutes, 45 is 45 seconds) */
+  lazy?: boolean
+}
+
+function NumField({ label, value, onChange, min = 1, max = 600, format = String, parse = (s) => (s ? parseInt(s, 10) : null), lazy = false }: NumFieldProps) {
   // While she types, keep her text as is (it may be empty or below the minimum for a moment);
   // pass on any valid number right away, and settle the final value when she leaves the field
   const [text, setText] = useState<string | null>(null)
   const settle = () => {
-    const n = parseInt(text ?? '', 10)
-    if (!Number.isNaN(n)) onChange(Math.max(min, Math.min(max, n)))
+    const n = parse(text ?? '')
+    if (n !== null) onChange(Math.max(min, Math.min(max, n)))
     setText(null)
   }
   return (
@@ -27,15 +41,15 @@ function NumField({ label, value, onChange, min = 1, max = 600 }: { label: strin
         style={{ height: 44, padding: '0 8px', textAlign: 'center' }}
         type="text"
         inputMode="numeric"
-        pattern="[0-9]*"
         enterKeyHint="done"
-        value={text ?? String(value)}
-        onFocus={(e) => { const el = e.target; setText(String(value)); requestAnimationFrame(() => el.select()) }}
+        value={text ?? format(value)}
+        onFocus={(e) => { const el = e.target; setText(format(value)); requestAnimationFrame(() => el.select()) }}
         onChange={(e) => {
-          const t = e.target.value.replace(/[^0-9]/g, '')
+          const t = e.target.value.replace(/[^0-9:]/g, '')
           setText(t)
-          const n = parseInt(t, 10)
-          if (!Number.isNaN(n) && n >= min && n <= max) onChange(n)
+          if (lazy) return
+          const n = parse(t)
+          if (n !== null && n >= min && n <= max) onChange(n)
         }}
         onBlur={settle}
         onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur() }}
@@ -103,7 +117,10 @@ export default function RoutineEditScreen() {
       </div>
 
       <ul className="col" style={{ listStyle: 'none', margin: 0, padding: 0, gap: 10 }}>
-        {items.map((it, i) => (
+        {items.map((it, i) => {
+          const timed = timedKind(getExercise(it.exerciseId))
+          const range = readTarget(getExercise(it.exerciseId), it)
+          return (
           <li key={`${it.exerciseId}-${i}`} className="card col" style={{ gap: 10 }}>
             <div className="row between">
               <ExercisePhoto exercise={getExercise(it.exerciseId)} size={56} />
@@ -112,14 +129,24 @@ export default function RoutineEditScreen() {
               <button type="button" className="btn icon ghost" style={{ border: 0 }} aria-label={t('moveDown')} disabled={i === items.length - 1} onClick={() => move(i, 1)}><IconChevronDown size={18} /></button>
               <button type="button" className="btn icon ghost" style={{ border: 0, color: 'var(--danger)' }} aria-label={t('remove')} onClick={() => changeItems(items.filter((_, j) => j !== i))}><IconTrash size={18} /></button>
             </div>
-            <div className="row" style={{ gap: 8 }}>
+            <div className="row" style={{ gap: 8, alignItems: 'flex-end' }}>
               <NumField label={t('sets')} value={it.sets} max={10} onChange={(n) => update(i, { sets: n })} />
-              <NumField label={`${t('repRange')} min`} value={it.repMin} max={100} onChange={(n) => update(i, { repMin: n, repMax: Math.max(n, it.repMax) })} />
-              <NumField label="max" value={it.repMax} max={100} onChange={(n) => update(i, { repMax: Math.max(n, it.repMin) })} />
+              {timed ? (
+                <>
+                  <NumField label={t('timeFrom')} value={range.repMin} min={timed === 'hold' ? 0.25 : 1} max={MAX_MINUTES[timed]} lazy={timed === 'hold'} format={(n) => formatTime(timed, n)} parse={(x) => parseTime(timed, x)} onChange={(n) => update(i, { repMin: n, repMax: Math.max(n, range.repMax) })} />
+                  <NumField label={t('timeTo')} value={range.repMax} min={timed === 'hold' ? 0.25 : 1} max={MAX_MINUTES[timed]} lazy={timed === 'hold'} format={(n) => formatTime(timed, n)} parse={(x) => parseTime(timed, x)} onChange={(n) => update(i, { repMin: range.repMin, repMax: Math.max(n, range.repMin) })} />
+                </>
+              ) : (
+                <>
+                  <NumField label={`${t('repRange')} min`} value={it.repMin} max={100} onChange={(n) => update(i, { repMin: n, repMax: Math.max(n, it.repMax) })} />
+                  <NumField label="max" value={it.repMax} max={100} onChange={(n) => update(i, { repMax: Math.max(n, it.repMin) })} />
+                </>
+              )}
               <NumField label={t('restSec')} value={it.restSec} min={15} max={600} onChange={(n) => update(i, { restSec: n })} />
             </div>
           </li>
-        ))}
+          )
+        })}
       </ul>
       <button type="button" className="btn" onClick={() => setPicking(true)}><IconPlus size={18} />{t('addExercise')}</button>
       {stored && <button type="button" className="link-btn" style={{ color: 'var(--danger)', alignSelf: 'center' }} onClick={remove}>{t('deleteRoutine')}</button>}
@@ -134,7 +161,8 @@ export default function RoutineEditScreen() {
             {f.shown.map((e) => (
               <li key={e.id}>
                 <button type="button" className="list-item" onClick={() => {
-                  changeItems([...items, { exerciseId: e.id, sets: 3, repMin: 8, repMax: 12, restSec: DEFAULT_REST_SEC }])
+                  const kind = timedKind(e)
+                  changeItems([...items, { exerciseId: e.id, ...(kind ? DEFAULT_TARGET[kind] : { sets: 3, repMin: 8, repMax: 12 }), restSec: DEFAULT_REST_SEC }])
                   setPicking(false)
                   f.setQ('')
                 }}>

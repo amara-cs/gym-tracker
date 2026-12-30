@@ -3,6 +3,7 @@ import { useApp } from '../AppContext'
 import { useT } from '../i18n'
 import { DEFAULT_REST_SEC } from '../data/programs'
 import type { Exercise } from '../data/library'
+import { DEFAULT_TARGET, timedKind } from '../lib/timed'
 import { saveRoutine } from '../store'
 import { Sheet } from './ui'
 import { IconPlus } from './Icons'
@@ -19,7 +20,9 @@ export default function AddToRoutine({ exercise, label, className = 'btn' }: { e
     const r = routines.find((x) => x.id === routineId)
     if (!r) return
     const repMin = exercise.equipment === 'machine' || exercise.equipment === 'cable' ? 10 : 8
-    saveRoutine(uid, { ...r, exercises: [...r.exercises, { exerciseId: exercise.id, sets: 3, repMin, repMax: repMin + 4, restSec: DEFAULT_REST_SEC }] }, profile)
+    const timed = timedKind(exercise)
+    const target = timed ? DEFAULT_TARGET[timed] : { sets: 3, repMin, repMax: repMin + 4 }
+    saveRoutine(uid, { ...r, exercises: [...r.exercises, { exerciseId: exercise.id, ...target, restSec: DEFAULT_REST_SEC }] }, profile)
     setOpen(false)
     setToast(t('addedTo', { name: r.name }))
     setTimeout(() => setToast(''), 2200)

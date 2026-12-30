@@ -1,6 +1,7 @@
-import type { Exercise } from '../data/library'
+import { getExercise, type Exercise } from '../data/library'
 import type { MuscleKey, MuscleLevel } from './muscles'
 import type { SetEntry } from './progression'
+import { readSets } from './timed'
 
 export interface WorkoutLike {
   id: string
@@ -9,7 +10,7 @@ export interface WorkoutLike {
   exercises: { exerciseId: string; done: SetEntry[] }[]
 }
 
-/** Estimated one-rep max (Epley). For bodyweight sets (w = 0) the reps themselves are the score. */
+/** Estimated one-rep max (Epley). For bodyweight and timed sets (w = 0) the reps or minutes themselves are the score. */
 export function e1rm(s: SetEntry): number {
   if (s.w <= 0) return s.r
   if (s.r <= 1) return s.w
@@ -30,7 +31,7 @@ export function exerciseHistory(workouts: WorkoutLike[], exerciseId: string): Se
   const out: Session[] = []
   for (const w of workouts) {
     if (!w.finishedAt) continue
-    const sets = w.exercises.filter((e) => e.exerciseId === exerciseId).flatMap((e) => e.done)
+    const sets = readSets(getExercise(exerciseId), w.exercises.filter((e) => e.exerciseId === exerciseId).flatMap((e) => e.done))
     if (!sets.length) continue
     let best = sets[0]
     for (const s of sets) if (e1rm(s) > e1rm(best)) best = s
@@ -47,8 +48,9 @@ export function recordsIn(workout: WorkoutLike, all: WorkoutLike[]): LiftRecord[
   const out: LiftRecord[] = []
   for (const ex of workout.exercises) {
     if (!ex.done.length) continue
-    let best = ex.done[0]
-    for (const s of ex.done) if (e1rm(s) > e1rm(best)) best = s
+    const done = readSets(getExercise(ex.exerciseId), ex.done)
+    let best = done[0]
+    for (const s of done) if (e1rm(s) > e1rm(best)) best = s
     const prev = exerciseHistory(before, ex.exerciseId)
     if (!prev.length) continue
     const previous = Math.max(...prev.map((p) => p.bestE1rm))

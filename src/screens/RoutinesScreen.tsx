@@ -2,10 +2,9 @@ import { Link } from 'react-router-dom'
 import { useApp } from '../AppContext'
 import { useT } from '../i18n'
 import { getExercise } from '../data/library'
-import { PROGRAMS } from '../data/programs'
 import { TabBar } from '../components/ui'
 import { IconChevronDown, IconChevronRight, IconPlus } from '../components/Icons'
-import { applyProgram, updateProfile } from '../store'
+import { updateProfile } from '../store'
 
 export default function RoutinesScreen() {
   const { uid, profile, routines } = useApp()
@@ -34,10 +33,7 @@ export default function RoutinesScreen() {
               <li key={r.id} className="row" style={{ gap: 4 }}>
                 <Link to={`/routines/${r.id}`} className="list-item grow">
                   <span className="grow">
-                    <span className="row" style={{ gap: 8 }}>
-                      <span style={{ fontWeight: 700 }}>{r.name}</span>
-                      {r.id === nextId && <span className="label accent" style={{ fontSize: 10 }}>{t('todayLabel')}</span>}
-                    </span>
+                    <span style={{ display: 'block', fontWeight: 700 }}>{r.name}</span>
                     <span className="small muted" style={{ display: 'block', marginTop: 2 }}>
                       {r.exercises.map((e) => getExercise(e.exerciseId)?.name[lang] ?? e.exerciseId).slice(0, 3).join(', ')}
                       {r.exercises.length > 3 ? ` +${r.exercises.length - 3}` : ''}
@@ -53,25 +49,6 @@ export default function RoutinesScreen() {
             ))}
           </ul>
           <Link to="/routines/new" className="btn"><IconPlus size={18} />{t('newRoutine')}</Link>
-        </section>
-
-        <section className="col" style={{ marginTop: 8 }}>
-          <h2 className="label">{t('switchProgram')}</h2>
-          {PROGRAMS.map((p) => (
-            <button
-              key={p.id}
-              type="button"
-              className="card"
-              style={{ textAlign: 'left', border: `1.5px solid ${profile.programId === p.id ? 'var(--accent)' : 'transparent'}`, color: 'inherit' }}
-              onClick={() => { if (window.confirm(t('switchConfirm'))) applyProgram(uid, p, lang, routines) }}
-            >
-              <div className="row between">
-                <span style={{ fontWeight: 700 }}>{p.name[lang]}</span>
-                <span className="small muted">{t('daysPerWeek', { n: p.id === 'ppl' ? '3-6' : p.days })}</span>
-              </div>
-              <p className="small muted" style={{ marginTop: 4 }}>{p.routines.map((r) => r.name[lang]).join(' · ')}</p>
-            </button>
-          ))}
         </section>
       </main>
       <TabBar />

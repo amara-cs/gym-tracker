@@ -5,6 +5,7 @@ import { useT } from '../i18n'
 import { getExercise } from '../data/library'
 import { ExercisePhoto } from '../components/ExercisePhoto'
 import { IconPlus } from '../components/Icons'
+import { formatTime, readTarget, timedKind } from '../lib/timed'
 import { updateProfile } from '../store'
 
 /** After setup: walk through every routine before the first workout. */
@@ -31,12 +32,14 @@ export default function ReviewScreen() {
           <ul className="list">
             {r.exercises.map((e, i) => {
               const ex = getExercise(e.exerciseId)
+              const timed = timedKind(ex)
+              const range = readTarget(ex, e)
               return (
                 <li key={`${e.exerciseId}-${i}`} className="row" style={{ gap: 12, padding: '8px 0' }}>
                   <ExercisePhoto exercise={ex} size={56} />
                   <span className="grow">
                     <span style={{ display: 'block', fontWeight: 600 }}>{ex?.name[lang] ?? e.exerciseId}</span>
-                    <span className="small muted">{e.sets} × {e.repMin}-{e.repMax} · {t('restShort', { s: e.restSec })}</span>
+                    <span className="small muted">{e.sets} × {timed ? `${formatTime(timed, range.repMin)}-${formatTime(timed, range.repMax)} min` : `${e.repMin}-${e.repMax}`} · {t('restShort', { s: e.restSec })}</span>
                   </span>
                 </li>
               )

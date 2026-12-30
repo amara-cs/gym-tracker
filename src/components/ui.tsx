@@ -18,21 +18,24 @@ export function TabBar() {
   )
 }
 
-export function Stepper({ label, value, display, step, min = 0, onSet, decimal = false }: {
+export function Stepper({ label, value, display, step, min = 0, max = Infinity, onSet, decimal = false, parse }: {
   label: string
   value: number
   display: string
   step: number
   min?: number
+  max?: number
   onSet: (n: number) => void
   decimal?: boolean
+  /** Reads typed text for values shown in another format, like 1:30 */
+  parse?: (text: string) => number | null
 }) {
   const [text, setText] = useState<string | null>(null)
   const round = (n: number) => Math.round(n * 100) / 100
   const commit = () => {
     if (text !== null) {
-      const n = parseFloat(text.replace(',', '.'))
-      if (!Number.isNaN(n)) onSet(Math.max(min, decimal ? round(n) : Math.round(n)))
+      const n = parse ? parse(text) : parseFloat(text.replace(',', '.'))
+      if (n !== null && !Number.isNaN(n)) onSet(Math.min(max, Math.max(min, decimal || parse ? round(n) : Math.round(n))))
     }
     setText(null)
   }
@@ -48,7 +51,7 @@ export function Stepper({ label, value, display, step, min = 0, onSet, decimal =
         style={{ width: `${Math.max(2, (text ?? display).length) + 0.8}ch` }}
         onFocus={(e) => {
           const input = e.target
-          setText(String(round(value)))
+          setText(parse ? display : String(round(value)))
           requestAnimationFrame(() => { input.select(); input.setSelectionRange(0, input.value.length) })
         }}
         onChange={(e) => setText(e.target.value)}
@@ -57,7 +60,7 @@ export function Stepper({ label, value, display, step, min = 0, onSet, decimal =
       />
       <div className="btns">
         <button type="button" onClick={() => onSet(Math.max(min, round(value - step)))} aria-label={`${label} -${step}`}><IconMinus /></button>
-        <button type="button" className="plus" onClick={() => onSet(round(value + step))} aria-label={`${label} +${step}`}><IconPlus /></button>
+        <button type="button" className="plus" onClick={() => onSet(Math.min(max, round(value + step)))} aria-label={`${label} +${step}`}><IconPlus /></button>
       </div>
     </div>
   )
