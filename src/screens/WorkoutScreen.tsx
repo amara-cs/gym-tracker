@@ -158,12 +158,12 @@ function WorkoutView({ workout, last }: { workout: Workout; last: Record<string,
   return (
     <main className="screen" style={{ gap: 12, paddingTop: 'calc(10px + var(--safe-top))' }}>
       <header className="row between">
-        <button type="button" className="btn icon round" aria-label={t('today')} onClick={() => navigate('/')}><IconChevronDown /></button>
-        <div className="center">
-          <p className="display" style={{ fontSize: 20 }}>{workout.routineName} · {idx + 1}/{workout.exercises.length}</p>
+        <button type="button" className="btn icon round" style={{ flexShrink: 0 }} aria-label={t('today')} onClick={() => navigate('/')}><IconChevronDown /></button>
+        <div className="center" style={{ minWidth: 0, padding: '0 6px' }}>
+          <p className="display" style={{ fontSize: 20, overflowWrap: 'anywhere' }}>{workout.routineName} · {idx + 1}/{workout.exercises.length}</p>
           <p className="small muted" style={{ fontVariantNumeric: 'tabular-nums' }}>{mmss(now - workout.startedAt)}</p>
         </div>
-        <button type="button" className="btn round outline-accent" onClick={finish}>{t('finish').toUpperCase()}</button>
+        <button type="button" className="btn round outline-accent" style={{ flexShrink: 0 }} onClick={finish}>{t('finish').toUpperCase()}</button>
       </header>
 
       <div className="progress-segs" role="group" aria-label={t('exerciseOf', { i: idx + 1, n: workout.exercises.length })}>

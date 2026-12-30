@@ -1,6 +1,7 @@
 import { collection, deleteField, doc, FieldPath, onSnapshot, orderBy, query, setDoc, updateDoc, where } from 'firebase/firestore'
 import { useEffect, useState } from 'react'
 import { db } from './firebase'
+import { libraryReady, loadLibrary, type MealItem } from './lib/foods'
 import { parseMeal, type Meal } from './lib/meals'
 import type { Lang } from './i18n'
 import { newId } from './store'
@@ -51,13 +52,30 @@ export function useMealDays(uid: string, fromDay: string): Map<string, MealDay> 
   return d
 }
 
-/** Reads what she typed and saves it on that day. */
-export function addMeal(uid: string, day: string, text: string, lang: Lang): Meal {
-  const { items, unknown } = parseMeal(text, lang)
-  const meal: Meal = { id: newId(), at: Date.now(), text: text.trim(), items, ...(unknown.length ? { unknown } : {}) }
-  const { id, ...data } = meal
+function save(uid: string, day: string, { id, ...data }: Meal) {
   write(setDoc(doc(mealsCol(uid), day), { day, meals: { [id]: data } }, { merge: true }))
-  return meal
+}
+
+/**
+ * Reads what she typed and saves it on that day. The write happens right away; if the big food list is still loading,
+ * the meal is read again once it's there.
+ */
+export async function addMeal(uid: string, day: string, text: string, lang: Lang): Promise<Meal> {
+  const base = { id: newId(), at: Date.now(), text: text.trim() }
+  const read = (): Meal => { const { items, unknown } = parseMeal(text, lang); return { ...base, items, ...(unknown.length ? { unknown } : {}) } }
+  const first = read()
+  save(uid, day, first)
+  if (libraryReady()) return first
+  await loadLibrary()
+  if (!libraryReady()) return first
+  const again = read()
+  updateMeal(uid, day, again)
+  return again
+}
+
+/** Saves a food picked from the list as a meal of its own. */
+export function addFood(uid: string, day: string, name: string, item: MealItem) {
+  save(uid, day, { id: newId(), at: Date.now(), text: name, items: [item] })
 }
 
 export function updateMeal(uid: string, day: string, meal: Meal) {

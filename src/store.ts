@@ -8,6 +8,7 @@ import { auth, db } from './firebase'
 import type { Lang } from './i18n'
 import type { Program, RoutineExercise } from './data/programs'
 import type { SetEntry } from './lib/progression'
+import { combine, nextAfter, type Block } from './lib/session'
 
 export interface Profile {
   lang: Lang
@@ -48,7 +49,10 @@ export interface WorkoutExercise extends RoutineExercise {
 
 export interface Workout {
   id: string
+  /** The routine, or the ids of all of them joined with "+" */
   routineId: string
+  /** Everything that was combined, in order (missing in workouts from before that existed) */
+  routineIds?: string[]
   routineName: string
   startedAt: number
   finishedAt: number | null
@@ -214,15 +218,16 @@ export function deleteRoutine(uid: string, id: string, profile: Profile) {
   updateProfile(uid, { rotation, nextIndex: rotation.length ? profile.nextIndex % rotation.length : 0 })
 }
 
-export function startWorkout(uid: string, routine: Routine): string {
+/** Starts one workout out of one or more routines (and the abs and cardio blocks). */
+export function startWorkout(uid: string, blocks: Block[]): string {
   const id = newId()
+  const plan = combine(blocks)
   const w: Omit<Workout, 'id'> = {
-    routineId: routine.id,
-    routineName: routine.name,
+    ...plan,
     startedAt: Date.now(),
     finishedAt: null,
     current: 0,
-    exercises: routine.exercises.map((e) => ({ ...e, done: [] })),
+    exercises: plan.exercises.map((e) => ({ ...e, done: [] })),
   }
   write(setDoc(doc(workoutsCol(uid), id), w))
   return id
@@ -239,8 +244,8 @@ export function finishWorkout(uid: string, w: Workout, profile: Profile) {
   for (const e of w.exercises) {
     if (e.done.length) batch.set(doc(lastCol(uid), e.exerciseId), { exerciseId: e.exerciseId, at: now, sets: e.done } satisfies LastSets)
   }
-  const idx = profile.rotation.indexOf(w.routineId)
-  if (idx >= 0 && profile.rotation.length) batch.update(userDoc(uid), { nextIndex: (idx + 1) % profile.rotation.length })
+  const nextIndex = nextAfter(profile.rotation, profile.nextIndex, w.routineIds ?? [w.routineId])
+  if (nextIndex !== undefined) batch.update(userDoc(uid), { nextIndex })
   write(batch.commit())
 }
 

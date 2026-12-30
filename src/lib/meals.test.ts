@@ -1,7 +1,12 @@
-import { describe, expect, it } from 'vitest'
-import { average, FOODS, formatAmount, gapsFor, getFood, namesOf, NUTRIENTS, parseMeal, searchFoods, SWAP_FOODS, swapsFor, targetsFor, totals } from './meals'
+import { beforeAll, describe, expect, it } from 'vitest'
+import { FOODS, getFood, loadLibrary, namesOf, searchFoods } from './foods'
+import { average, formatAmount, gapsFor, NUTRIENTS, parseMeal, SWAP_FOODS, swapsFor, targetsFor, totals } from './meals'
+
+beforeAll(() => loadLibrary())
 
 const read = (s: string, lang: 'en' | 'fr' = 'en') => Object.fromEntries(parseMeal(s, lang).items.map((i) => [i.food, i.g]))
+
+const names = (s: string, lang: 'en' | 'fr' = 'en') => parseMeal(s, lang).items.map((i) => getFood(i.food)![lang])
 
 describe('reading meals', () => {
   it('reads her example', () => {
@@ -45,7 +50,7 @@ describe('reading meals', () => {
 
   it('does not count the filling twice', () => {
     expect(Object.keys(read('spaghetti bolo'))).toEqual(['bolognese'])
-    expect(Object.keys(read('sandwich au poulet et une pomme', 'fr'))).toEqual(['sandwich', 'apple'])
+    expect(names('sandwich au poulet et une pomme', 'fr')).toEqual(['Sandwich poulet crudités', 'Pomme'])
     expect(read('poke saumon', 'fr').salmon).toBe(80)
     expect(Object.keys(read('chicken salad and a sandwich'))).toEqual(['chicken-breast', 'lettuce', 'sandwich'])
   })

@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useApp } from '../AppContext'
 import { useT } from '../i18n'
-import { getFood, type Meal } from '../lib/meals'
+import { getFood, useFoodLibrary } from '../lib/foods'
+import type { Meal } from '../lib/meals'
 import { addMeal } from '../mealStore'
 import { IconPlus } from './Icons'
 
@@ -12,6 +13,7 @@ export default function MealInput({ day, label }: { day: string; label?: string 
   const fr = lang === 'fr'
   const [text, setText] = useState('')
   const [saved, setSaved] = useState<Meal | null>(null)
+  useFoodLibrary()
 
   useEffect(() => {
     if (!saved) return
@@ -21,7 +23,7 @@ export default function MealInput({ day, label }: { day: string; label?: string 
 
   const add = () => {
     if (!text.trim()) return
-    setSaved(addMeal(uid, day, text, lang))
+    addMeal(uid, day, text, lang).then(setSaved)
     setText('')
   }
   const names = saved?.items.map((i) => getFood(i.food)?.[lang]).filter(Boolean).join(', ')

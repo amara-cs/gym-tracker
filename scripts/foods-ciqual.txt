@@ -1,0 +1,449 @@
+# Everyday words, brands and portions for foods of the Ciqual table that build-food-library.mjs adds on its own.
+# Ciqual code | portion g | grams per piece | other names, comma-separated ("fr:" or "en:" in front = only in that app language) | English / French display name (optional)
+# Blank portion = Ciqual's survey portion or a default for the type of food. "code | -" leaves a food out.
+# A brand name points to the generic food of the same type: Ciqual has no brands.
+# --- beef, veal, lamb, pork
+6100 | 180 | | entrecote,cote de boeuf,ribeye,rib eye,rib steak | Beef rib steak (entrecôte) / Entrecôte de bœuf
+6110 | 150 | | faux filet,contre filet,sirloin,strip steak,new york strip | Sirloin steak / Faux-filet de bœuf
+6205 | 150 | | onglet,hanger steak | Hanger steak / Onglet de bœuf
+6211 | 130 | | bavette,flank steak | Flank steak / Bavette de bœuf
+6131 | 140 | | hampe,skirt steak | Skirt steak / Hampe de bœuf
+6210 | 100 | | rosbif,roti de boeuf,roast beef | Roast beef / Rosbif
+6141 | 150 | | joue de boeuf,beef cheek | Beef cheek / Joue de bœuf
+6271 | 150 | | paleron,pot roast,braised beef,short ribs | Braised beef (chuck) / Paleron de bœuf braisé
+6116 | 150 | | tournedos,en:filet mignon,filet de boeuf,beef tenderloin,beef fillet,chateaubriand | Beef tenderloin / Filet de bœuf (tournedos)
+6253 | 100 | | steak hache 10%,viande hachee 10%,minced beef 10%,ground beef 10% | Minced beef (10% fat) / Steak haché 10 %
+6255 | 100 | | steak hache 15%,viande hachee 15%,minced beef 15%,ground beef 15% | Minced beef (15% fat) / Steak haché 15 %
+6257 | 100 | | steak hache 20%,viande hachee 20%,minced beef 20%,ground beef 20% | Minced beef (20% fat) / Steak haché 20 %
+6581 | 180 | | jarret de veau,veal shank | Veal shank / Jarret de veau
+6511 | 150 | | cote de veau,veal chop | Veal chop / Côte de veau
+6520 | 120 | | escalope de veau,veal cutlet | Veal cutlet / Escalope de veau
+21503 | 130 | | gigot,gigot d agneau,leg of lamb,roast lamb | Leg of lamb / Gigot d’agneau
+21519 | 200 | | souris d agneau,lamb shank | Braised leg or shank of lamb / Gigot ou souris d’agneau, braisé
+21522 | 105 | | cotelette d agneau,cote d agneau,lamb chop,lamb chops | Lamb chops / Côtelettes d’agneau
+21506 | 130 | | epaule d agneau,lamb shoulder | Lamb shoulder / Épaule d’agneau
+28401 | 150 | | travers de porc,ribs,ribs de porc,spare ribs,spareribs,pork ribs,bbq ribs | Pork ribs / Travers de porc
+28101 | 120 | | cote de porc,pork chop | Pork chop / Côte de porc
+28203 | 120 | | fr:filet mignon,filet mignon de porc,pork tenderloin | Pork tenderloin / Filet mignon de porc
+28301 | 120 | | roti de porc,porc roti,roast pork | Roast pork / Rôti de porc
+28451 | 120 | | echine de porc,pork collar | Pork collar / Échine de porc
+28010 | 120 | | epaule de porc,pork shoulder | Pork shoulder / Épaule de porc
+40107 | 120 | | foie de veau,calf liver | Calf’s liver / Foie de veau
+# --- poultry
+36033 | 100 | 35 | aile de poulet,ailes de poulet,chicken wing,chicken wings,wings,ailes | Chicken wings / Ailes de poulet
+36004 | 140 | | cuisse de poulet avec peau,chicken thigh with skin | Chicken leg with skin / Cuisse de poulet avec peau
+36205 | 150 | | magret,magret de canard,duck breast | Duck breast / Magret de canard
+8109 | 150 | | | Duck confit without skin / Confit de canard sans peau
+36302 | 120 | | roti de dinde,roast turkey | Roast turkey / Rôti de dinde
+36102 | 110 | 55 | caille,quail | Quail / Caille
+# --- cold cuts and sausages
+30155 | 90 | 45 | merguez | Merguez / Merguez
+30742 | 70 | 35 | knack,knacki,saucisse de strasbourg | Strasbourg sausages (knack) / Saucisses de Strasbourg (knack)
+30134 | 80 | 40 | saucisse de francfort,frankfurter,hot dog sausage | Frankfurter / Saucisse de Francfort
+30011 | 100 | 100 | saucisse de toulouse | Toulouse sausage / Saucisse de Toulouse
+30131 | 65 | 35 | knack de volaille,saucisse de volaille,chicken sausage,saucisse de poulet | Chicken sausages / Saucisses de volaille (knack)
+30315 | 30 | | chorizo
+30350 | 30 | | salami
+30304 | 30 | | rosette
+30309 | 30 | | saucisse seche
+28803 | 40 | 40 | jambon fume,smoked ham | Smoked ham / Jambon fumé
+28963 | 40 | 20 | jambon de poulet,blanc de poulet en tranche,chicken slices,chicken ham | Chicken slices / Blanc de poulet en tranches
+28844 | 30 | 15 | jambon de parme,prosciutto,parma ham | Parma ham / Jambon de Parme
+28845 | 30 | 15 | jambon serrano,serrano,serrano ham,iberico,jambon iberique,pata negra | Serrano ham / Jambon Serrano
+28811 | 30 | 15 | jambon de bayonne,bayonne
+30789 | 30 | 15 | mortadelle,mortadella
+28503 | 30 | | bresaola
+28850 | 30 | | coppa
+8321 | 40 | | foie gras
+8211 | 45 | | pate de campagne,country pate
+8551 | 130 | 130 | andouillette
+8800 | 125 | 125 | boudin blanc,white pudding
+30104 | 100 | | saucisse de morteau,morteau
+# --- fish and seafood
+27030 | 130 | | fr:bar,loup de mer,sea bass,seabass,branzino | Sea bass / Bar (loup de mer)
+27031 | 130 | | dorade,daurade,sea bream,bream,gilthead | Sea bream / Dorade
+26192 | 130 | | colin,lieu,pollock,alaska pollock,coley | Pollock / Colin, lieu jaune
+26120 | 130 | | merlu,hake,colin merlu | Hake / Merlu
+26060 | 130 | | sole meuniere | Sole / Sole
+26024 | 130 | | morue,salt cod,bacalhau,bacalao | Salt cod / Morue
+26234 | 130 | | julienne
+26017 | 130 | | limande,lemon sole
+26081 | 130 | | lotte,monkfish | Monkfish / Lotte
+26041 | 120 | | thon frais,fresh tuna,thon grille | Fresh tuna / Thon frais, au four
+26136 | 100 | 40 | sardines grillees,grilled sardines,sardine fraiche | Grilled sardines / Sardines grillées
+26180 | 70 | | thon a l huile,thon huile,tuna in oil | Tuna in oil / Thon à l’huile
+26000 | 20 | | anchois,anchovies,anchovy | Anchovies in oil / Anchois à l’huile
+10079 | 120 | | poulpe,octopus | Octopus / Poulpe
+10084 | 120 | | calamars frits | Fried squid / Calamars frits
+10006 | 60 | | crevette grise,grey shrimp
+10061 | 80 | 10 | crevette rose,king prawn,tiger prawn | King prawns / Crevettes roses
+10004 | 90 | 20 | noix de saint jacques,coquille saint jacques,coquilles saint jacques,saint jacques,st jacques,scallop,scallops | Scallops / Noix de Saint-Jacques
+10009 | 120 | | homard,lobster | Lobster / Homard
+10044 | 100 | | langoustine | Langoustines / Langoustines
+10025 | 100 | | crabe,tourteau,crab | Crab / Crabe (tourteau)
+10020 | 80 | | bulot,whelk | Whelks / Bulots
+10099 | 40 | | escargot,snail,snails | Snails / Escargots
+26004 | 15 | | oeufs de lompe,oeufs de lump | Lumpfish roe / Œufs de lompe
+26275 | 20 | | oeufs de saumon,ikura,salmon roe | Salmon roe / Œufs de saumon
+# --- eggs
+22506 | 160 | | omelette fromage,cheese omelette,cheese omelet | Cheese omelette / Omelette au fromage
+22508 | 160 | | mushroom omelette,omelette champignon | Mushroom omelette / Omelette aux champignons
+22510 | 150 | | tortilla espagnole,tortilla de patatas,spanish omelette,spanish tortilla,potato omelette,omelette pomme de terre | Spanish omelette (tortilla) / Tortilla espagnole
+# --- plant protein
+20912 | 120 | | tofu fume,smoked tofu
+20906 | 120 | | tofu soyeux,silken tofu
+20591 | 90 | | proteine de soja texturee,pst,tvp,textured soy protein | Textured soy protein / Protéine de soja texturée
+20337 | 90 | 45 | saucisse vegetale,vegan sausage | Vegan sausage / Saucisse végétale
+# --- legumes
+20589 | 150 | | lentille corail,red lentils | Red lentils / Lentilles corail
+20513 | 150 | | flageolet,flageolets | Flageolet beans / Flageolets
+20194 | 200 | | baked beans,haricots blancs sauce tomate,heinz beans,beans on toast | Baked beans in tomato sauce / Haricots blancs à la sauce tomate
+# --- vegetables
+20172 | 100 | 15 | tomate cerise,tomates cerises,cherry tomato,cherry tomatoes,grape tomatoes | Cherry tomatoes / Tomates cerises
+20189 | 15 | | tomate sechee,tomates sechees,sun dried tomato,sun dried tomatoes,dried tomatoes | Sun-dried tomatoes / Tomates séchées
+20051 | 120 | | macedoine,macedoine de legumes | Diced mixed vegetables / Macédoine de légumes
+25626 | 120 | | macedoine mayonnaise | Diced vegetables with mayonnaise / Macédoine mayonnaise
+20018 | 60 | | coeur de palmier,coeurs de palmier,hearts of palm | Hearts of palm / Cœurs de palmier
+20355 | 120 | | chou rouge,red cabbage | Red cabbage / Chou rouge
+20357 | 150 | | potimarron,red kuri squash,hokkaido | Red kuri squash / Potimarron
+20096 | 150 | | potiron,citrouille,pumpkin | Pumpkin / Potiron
+20212 | 60 | | shiitake | Shiitake mushrooms / Shiitakés
+20125 | 100 | | champignons poeles,champignons sautes,fried mushrooms,sauteed mushrooms | Pan-fried mushrooms / Champignons poêlés
+25018 | 200 | | ratatouille | Ratatouille / Ratatouille
+25220 | 150 | | sauerkraut | Cooked sauerkraut with bacon bits / Choucroute aux lardons, sans garniture
+20498 | 200 | | poelee champetre | Pan-fried vegetables with mushrooms / Poêlée champêtre
+# --- fruit
+13399 | 130 | 130 | nectarine,brugnon | Nectarine / Nectarine
+13178 | 30 | | cranberry,cranberries,cranberry sechee,cranberries sechees,canneberge,dried cranberries | Dried cranberries / Cranberries séchées
+11004 | 20 | 8 | cornichon,cornichons,gherkin,gherkins,pickle,pickles
+15006 | 30 | | coco,noix de coco,coconut
+# --- bread
+7002 | 60 | 30 | levain,sourdough,sourdough bread,sourdough toast,pain levain | Sourdough bread / Pain au levain
+7125 | 60 | 30 | pain de seigle,seigle,rye bread | Rye bread / Pain de seigle
+7255 | 60 | 30 | pain aux cereales,pain cereales,multigrain bread,seeded bread,pain aux graines,pain graines | Multigrain bread / Pain aux céréales
+7259 | 50 | 50 | bun,burger bun,hot dog bun,pain burger,pain a burger,pain a hot dog | Burger bun / Pain à burger
+7210 | 50 | 25 | pain de mie brioche
+7400 | 20 | 10 | pain grille au froment
+7407 | 25 | 12 | krisprolls,petit pain suedois,pain suedois | Swedish toasts (Krisprolls type) / Petits pains suédois (type Krisprolls)
+7710 | 65 | 65 | pain au lait | Milk roll / Pain au lait
+7720 | 100 | 100 | pain aux raisins,pain raisin | Raisin swirl pastry / Pain aux raisins
+7525 | 15 | 5 | gressin,gressins,breadstick,breadsticks | Breadsticks / Gressins
+# --- breakfast cereals
+32001 | 40 | | chocapic,coco pops,cereales au chocolat,cereales chocolat,chocolate cereal | Chocolate cereal / Céréales au chocolat
+32016 | 40 | | tresor,cereales fourrees | Chocolate-filled cereal / Céréales fourrées au chocolat
+32133 | 40 | | miel pops,cereales au miel,honey pops | Honey corn puffs / Boules de maïs au miel
+32000 | 40 | | smacks,honey smacks,ble souffle | Honey wheat puffs / Blé soufflé au miel
+32005 | 40 | | corn flakes,cornflakes,corn flake | Corn flakes / Corn flakes
+32121 | 40 | | frosties,frosted flakes | Frosted corn flakes / Corn flakes glacés au sucre
+32030 | 40 | | special k,special k nature | Sweetened cereal flakes / Pétales de céréales sucrés
+32028 | 40 | | special k chocolat | Cereal flakes with chocolate / Pétales de céréales au chocolat
+32006 | 40 | | rice krispies,riz souffle | Puffed rice cereal / Riz soufflé (céréales)
+32142 | 40 | | honey cheerios,lion cereales,cereales lion | Honey or caramel cereal / Céréales au miel ou caramel
+32108 | 50 | | granola fruits,muesli croustillant,cruesli,crunchy muesli | Crunchy muesli with fruit / Muesli croustillant aux fruits
+32109 | 50 | | granola chocolat,granola au chocolat,cruesli chocolat,chocolate granola,muesli chocolat | Crunchy muesli with chocolate / Muesli croustillant au chocolat
+# --- potatoes
+4021 | 100 | | pomme dauphine,pommes dauphine,dauphine potatoes | Dauphine potatoes / Pommes dauphine
+4035 | 120 | | pomme noisette,pommes noisette,tater tots,potato puffs | Noisette potatoes / Pommes noisettes
+4025 | 130 | | fr:potatoes,wedges,potato wedges,country potatoes,potatoes wedges | Potato wedges / Potatoes (quartiers épicés)
+4039 | 100 | 50 | rosti,rostis,hash brown,hash browns,roesti | Rösti, hash browns / Röstis
+4027 | 200 | | pommes de terre sautees,patates sautees,patates rissolees,pommes sautees,fried potatoes,home fries | Pan-fried potatoes / Pommes de terre sautées
+4041 | 200 | | aligot,truffade | Aligot (mashed potatoes with cheese) / Aligot
+# --- dishes
+25013 | 350 | | pot au feu | Pot-au-feu (boiled beef and vegetables) / Pot-au-feu
+25164 | 300 | | osso buco,ossobuco | Osso buco / Osso buco
+25065 | 300 | | boeuf carotte,boeuf aux carottes,beef and carrots | Beef with carrots / Bœuf aux carottes
+25137 | 300 | | tartiflette | Tartiflette / Tartiflette
+25154 | 300 | | brandade,brandade de morue,parmentier de poisson,fish pie | Fish pie (brandade) / Brandade, parmentier de poisson
+25122 | 300 | | gratin de pates,gratin pates,gratin de macaroni,pasta bake,macaroni gratin | Pasta and ham gratin / Gratin de pâtes au jambon
+25198 | 300 | | pates au fromage,pates fromage,cheese pasta,cacio e pepe | Pasta with cheese sauce / Pâtes au fromage
+25190 | 250 | | poulet basquaise
+25121 | 250 | | coq au vin
+25010 | 350 | | petit sale aux lentilles,saucisse lentille,saucisses lentilles,saucisse aux lentilles | Lentils with salt pork or sausage / Petit salé ou saucisse aux lentilles
+25106 | 250 | | chou farci,chou farcis
+25073 | 325 | | endive au jambon,endives au jambon,gratin d endives
+25020 | 100 | | souffle au fromage,cheese souffle
+25183 | 300 | | nouilles aux crevettes | Noodles with shrimp / Nouilles aux crevettes
+25149 | 200 | | ravioli au fromage,ravioles | Cheese ravioli / Raviolis au fromage
+25548 | 300 | | pizza reine,pizza royale,pizza regina,pizza jambon champignon,ham and mushroom pizza | Ham and mushroom pizza (Regina) / Pizza reine (jambon, champignons)
+25404 | 300 | | margherita,pizza margherita,margarita pizza,cheese pizza | Pizza margherita / Pizza margherita
+25478 | 300 | | pizza fromage,pizza au fromage | Cheese pizza / Pizza aux fromages
+25472 | 300 | | pizza vegetarienne,veggie pizza,vegetable pizza,pizza legumes | Vegetable pizza / Pizza aux légumes
+# --- salads
+25609 | 200 | | piemontaise,salade piemontaise | Potato salad with ham and egg (piémontaise) / Salade piémontaise
+25606 | 200 | | salade de pommes de terre,potato salad,salade pomme de terre | Potato salad / Salade de pommes de terre
+25615 | 250 | | salade de pates,pasta salad | Pasta salad / Salade de pâtes
+25666 | 250 | | salade composee,mixed salad,salade mixte | Mixed salad with ham and cheese / Salade composée charcuterie-fromage
+25670 | 250 | | salade composee poulet,salade de poulet,salade au poulet | Mixed salad with chicken / Salade composée au poulet
+25614 | 200 | | salade de riz,rice salad | Rice salad / Salade de riz
+26261 | 200 | | salade de lentilles,lentil salad | Lentil salad with sausage / Salade de lentilles et saucisse
+25600 | 100 | | celeri remoulade,celeriac remoulade | Celeriac remoulade / Céleri rémoulade
+26262 | 250 | | salade grecque | Greek salad with dressing / Salade grecque avec sauce
+# --- sandwiches
+25517 | 200 | 200 | jambon beurre,sandwich jambon beurre,sandwich jambon,sandwich au jambon,ham sandwich,ham and butter sandwich,parisien | Ham and butter baguette / Sandwich jambon-beurre
+25521 | 200 | 200 | jambon fromage,jambon emmental,sandwich jambon fromage,ham and cheese sandwich,ham cheese sandwich | Ham and cheese baguette / Sandwich jambon-emmental
+25431 | 200 | 200 | sandwich thon,sandwich au thon,sandwich thon crudites,thon crudites,thon mayo,tuna sandwich,tuna melt,tuna mayo sandwich | Tuna baguette sandwich / Sandwich thon crudités
+25476 | 200 | 200 | sandwich poulet,sandwich au poulet,sandwich poulet crudites,poulet crudites,chicken sandwich,chicken mayo sandwich,banh mi | Chicken baguette sandwich / Sandwich poulet crudités
+25518 | 200 | 200 | sandwich camembert,camembert beurre | Camembert baguette / Sandwich camembert
+25519 | 200 | 200 | sandwich pate | Pâté baguette / Sandwich pâté-cornichons
+25520 | 200 | 200 | sandwich saucisson,saucisson beurre | Dry sausage baguette / Sandwich saucisson-beurre
+25530 | 200 | 200 | sandwich crudites,sandwich vegetarien,veggie sandwich,vegetable sandwich | Vegetable baguette sandwich / Sandwich crudités
+25531 | 200 | 200 | sandwich dinde,sandwich a la dinde,turkey sandwich | Turkey baguette sandwich / Sandwich dinde crudités
+25532 | 200 | 200 | sandwich oeuf,sandwich aux oeufs,egg sandwich,egg mayo sandwich | Egg baguette sandwich / Sandwich œuf crudités
+25535 | 200 | 200 | sandwich merguez | Merguez baguette / Sandwich merguez
+25488 | 200 | 200 | sandwich saumon,sandwich au saumon,salmon sandwich,smoked salmon sandwich | Smoked salmon baguette / Sandwich saumon fumé
+25434 | 200 | 200 | panini,panini mozzarella,panini jambon,panini tomate mozzarella | Panini with cured ham and mozzarella / Panini jambon cru-mozzarella
+25501 | 200 | 200 | panini fromage,panini aux fromages | Three-cheese panini / Panini aux fromages
+25542 | 200 | 200 | croque madame | Croque-madame / Croque-madame
+25403 | 150 | 150 | hot dog,hotdog | Hot dog / Hot-dog
+25402 | 120 | 120 | friand,sausage roll,feuillete a la viande | Meat puff pastry / Friand à la viande
+25401 | 120 | 120 | feuillete au fromage,feuillete fromage | Cheese puff pastry / Feuilleté au fromage
+25412 | 165 | 165 | bouchee a la reine,vol au vent | Vol-au-vent / Bouchée à la reine
+# --- soups
+25914 | 300 | | soupe tomate,soupe a la tomate,soupe de tomate,tomato soup,veloute de tomate | Tomato soup / Soupe à la tomate
+25945 | 300 | | soupe de potiron,soupe de courge,soupe potimarron,soupe courge,pumpkin soup,squash soup,butternut soup,veloute de potiron,veloute de butternut | Pumpkin soup / Soupe au potiron
+25913 | 300 | | soupe de carotte,soupe carotte,carrot soup | Carrot soup / Soupe à la carotte
+25912 | 300 | | soupe champignon,mushroom soup,veloute de champignon | Mushroom soup / Soupe aux champignons
+25907 | 300 | | soupe poireau pomme de terre,leek and potato soup,leek potato soup | Leek and potato soup / Soupe poireaux-pommes de terre
+25908 | 300 | | soupe vermicelle,chicken noodle soup,soupe poulet vermicelle | Chicken noodle soup / Soupe poulet-vermicelles
+25901 | 300 | | chicken soup,soupe au poulet,soupe de poulet | Chicken and vegetable soup / Soupe poulet-légumes
+25904 | 300 | | soupe de poisson,fish soup | Fish soup / Soupe de poisson
+25947 | 250 | | bouillon de poulet,bouillon de volaille,chicken broth,chicken stock,bone broth | Chicken broth / Bouillon de volaille
+25930 | 250 | | bouillon de boeuf,beef broth | Beef broth / Bouillon de bœuf
+25948 | 250 | | bouillon de legumes,vegetable broth,bouillon | Vegetable broth / Bouillon de légumes
+25955 | 400 | | ramen,ramens,udon,soba,soupe de nouilles,noodle soup,soupe asiatique | Asian noodle soup (ramen, udon) / Soupe de nouilles asiatique (ramen, udon)
+25976 | 400 | | ramen poulet,chicken ramen,ramen au poulet | Asian noodle soup with chicken / Soupe de nouilles asiatique au poulet
+25915 | 300 | | chorba,chorba frik | Chorba frik / Chorba frik
+25924 | 300 | | harira,soupe marocaine | Moroccan soup (harira) / Soupe marocaine (harira)
+# --- cheese
+12303 | 17 | 17 | vache qui rit,la vache qui rit,laughing cow,fromage fondu | Cheese triangle / Fromage fondu en portion
+12306 | 20 | 20 | kiri | Cream cheese square (Kiri type) / Carré frais (type Kiri)
+12070 | 30 | | boursin,fromage ail et fines herbes,garlic and herb cheese | Garlic and herb cream cheese / Fromage ail et fines herbes
+12720 | 22 | 22 | babybel,mini babybel | Wax-coated mini cheese (Babybel type) / Mini fromage enrobé de cire (type Babybel)
+12302 | 20 | 5 | apericube,apericubes | Aperitif cheese cubes / Cubes de fromage apéritif
+12300 | 20 | 20 | fromage en tranche,tranche de fromage,cheese slice,american cheese,toastinette | Cheese slice / Fromage fondu en tranche
+12520 | 30 | | bleu,fromage bleu,blue cheese,saint agur,st agur,stilton | Blue cheese / Fromage bleu
+12008 | 30 | | caprice des dieux,brillat savarin | Double-cream soft cheese / Fromage double crème
+12065 | 25 | 5 | aperivrais | Aperitif cheese bites / Bouchées de fromage apéritif
+12741 | 30 | | maasdam,leerdammer | Maasdam (Leerdammer type) / Maasdam (type Leerdammer)
+12755 | 30 | | port salut,saint paulin,string cheese,ficello | Saint-Paulin / Saint-Paulin
+12072 | 60 | | burrata | Burrata / Burrata
+19591 | 60 | | mozzarella di bufala,mozza di bufala,buffalo mozzarella | Buffalo mozzarella / Mozzarella di bufala
+# --- yogurt, desserts, milk
+19575 | 125 | 125 | yaourt vanille,yaourt a la vanille,yaourt aromatise,yaourt citron,yaourt coco,vanilla yogurt,flavored yogurt,lemon yogurt | Flavored yogurt / Yaourt aromatisé
+19599 | 125 | 125 | yaourt sucre,sweetened yogurt | Sweetened plain yogurt / Yaourt nature sucré
+19594 | 125 | 125 | yaourt 0%,yaourt maigre,fat free yogurt,yogurt 0%,yaourt nature 0% | Plain yogurt 0% / Yaourt nature 0 %
+19554 | 125 | 125 | yaourt de brebis,yaourt brebis,yaourt au lait de brebis,sheep yogurt | Sheep’s milk yogurt / Yaourt de brebis
+19556 | 125 | 125 | yaourt de chevre,yaourt au lait de chevre,goat yogurt | Goat’s milk yogurt / Yaourt de chèvre
+19669 | 140 | | skyr vanille,skyr aux fruits,skyr fruits,skyr myrtille,skyr fraise,skyr framboise,skyr mangue,vanilla skyr,fruit skyr,skyr berry | High-protein yogurt with fruit (skyr type) / Yaourt protéiné aux fruits (type skyr)
+19508 | 180 | | yaourt a boire,drinkable yogurt,yop | Drinkable yogurt / Yaourt à boire
+19516 | 100 | 100 | actimel,yakult | Probiotic drink (Actimel type) / Lait fermenté à boire (type Actimel)
+19542 | 125 | 125 | activia,activia fruits | Bifidus yogurt with fruit / Yaourt au bifidus, aux fruits
+19546 | 125 | 125 | bifidus,activia nature | Bifidus yogurt / Yaourt au bifidus, nature
+19801 | 200 | | lait ribot,buttermilk | Buttermilk / Lait ribot
+19865 | 200 | | kefir,kefir de lait | Kefir / Kéfir
+19050 | 200 | | lait ecreme,skim milk,skimmed milk,fat free milk | Skimmed milk / Lait écrémé
+19016 | 200 | | lait entier,whole milk,full fat milk | Whole milk / Lait entier
+18899 | 200 | | lait d avoine,lait avoine,oat milk,oat drink,oatly | Oat milk / Boisson à l’avoine
+39200 | 115 | 115 | danette,danette chocolat,creme dessert,creme dessert chocolat,creme au chocolat,chocolate pudding,mont blanc | Chocolate cream dessert / Crème dessert au chocolat
+39229 | 115 | 115 | danette vanille,vanilla pudding,creme dessert vanille | Vanilla cream dessert / Crème dessert à la vanille
+39247 | 115 | 115 | danette caramel | Caramel cream dessert / Crème dessert au caramel
+19681 | 115 | 115 | liegeois,liegeois chocolat,viennois,cafe liegeois,chocolat liegeois | Liégeois (cream dessert with whipped cream) / Liégeois
+39209 | 105 | 105 | creme caramel,flan caramel | Crème caramel / Crème caramel
+39213 | 100 | 100 | creme brulee | Crème brûlée / Crème brûlée
+23525 | 120 | 120 | flan patissier,flan parisien,parisian flan | Parisian flan / Flan pâtissier
+# --- pastries and cakes
+23477 | 100 | 100 | eclair,eclair au chocolat,eclair au cafe | Éclair / Éclair
+23457 | 80 | 80 | chou a la creme,cream puff,religieuse | Cream puff / Chou à la crème
+23456 | 90 | | saint honore | Saint-Honoré (whipped cream puff) / Saint-Honoré
+23467 | 30 | 10 | chouquette | Chouquettes (sugar puffs) / Chouquettes
+24666 | 100 | 100 | mille feuille,millefeuille | Mille-feuille / Mille-feuille
+23684 | 110 | | galette des rois,galette frangipane,king cake,pithiviers,frangipane | King cake (galette des rois) / Galette des rois
+23802 | 100 | | gateau basque | Basque cake / Gâteau basque
+23925 | 60 | | gateau marbre,marble cake,savane | Marble cake / Gâteau marbré
+23005 | 100 | | paris brest | Paris-Brest / Paris-Brest
+23021 | 100 | | baba au rhum,baba | Rum baba / Baba au rhum
+23121 | 110 | | far breton | Far breton (prune custard cake) / Far breton
+23122 | 110 | | kouign amann | Kouign-amann / Kouign-amann
+23496 | 115 | | tarte tatin,tatin | Tarte Tatin / Tarte Tatin
+23497 | 100 | | tarte au chocolat,chocolate tart | Chocolate tart / Tarte au chocolat
+23588 | 80 | | gateau au yaourt,yogurt cake | Yogurt cake / Gâteau au yaourt
+23586 | 90 | | fondant au chocolat,moelleux au chocolat,mi cuit,coulant au chocolat,lava cake | Chocolate fondant / Fondant au chocolat
+23030 | 100 | | buche de noel,buche,yule log | Yule log / Bûche de Noël
+23006 | 120 | | foret noire,black forest | Black Forest cake / Forêt-noire
+23880 | 60 | 60 | donut,donuts,doughnut,donut sucre | Sugar donut / Donut au sucre
+23881 | 75 | 75 | beignet,beignets,beignet a la confiture | Fruit-filled donut / Beignet fourré aux fruits
+23885 | 75 | 75 | donut au chocolat,donut chocolat,beignet nutella,beignet au chocolat,chocolate donut | Chocolate donut / Donut au chocolat
+23952 | 80 | 80 | muffin au chocolat,chocolate muffin | Chocolate muffin / Muffin au chocolat
+23024 | 40 | 20 | macaron,macarons,french macaron | Macarons / Macarons
+24664 | 30 | 30 | financier,financiers | Financier (almond cake) / Financier
+23850 | 80 | 80 | gaufre de liege,gaufre liegeoise,gaufre bruxelles,belgian waffle | Belgian waffle / Gaufre bruxelloise ou liégeoise
+23480 | 110 | 110 | chausson aux pommes,chausson pomme,apple turnover | Apple turnover / Chausson aux pommes
+24520 | 20 | 20 | meringue | Meringue / Meringue
+# --- biscuits
+24015 | 24 | 8 | petit beurre,petits beurre,lu | Petit beurre biscuits / Petit-beurre
+24016 | 25 | 12 | petit ecolier,biscuit chocolat | Chocolate-topped biscuits / Biscuits avec tablette de chocolat
+24231 | 40 | 20 | prince,bn,biscuit bn,bn chocolat,prince chocolat,prince de lu | Chocolate sandwich biscuits / Biscuits fourrés au chocolat
+24225 | 40 | 20 | bn vanille | Vanilla sandwich biscuits / Biscuits fourrés à la vanille
+24009 | 24 | 8 | speculoos,speculos,lotus biscoff,biscoff | Speculoos / Spéculoos
+24049 | 25 | | sable,sables,palet breton,galette bretonne au beurre,galette saint michel | Butter shortbread / Sablés au beurre
+24034 | 50 | 12 | belvita,biscuit petit dejeuner,breakfast biscuit | Breakfast biscuits / Biscuits petit déjeuner
+24037 | 30 | 15 | figolu,fig roll,biscuit figue | Fig biscuits / Biscuits fourrés à la figue
+24678 | 25 | 6 | barquette fraise,barquette abricot | Jam sponge biscuits / Barquettes aux fruits
+24686 | 25 | 12 | pim s,pims,jaffa cake | Jaffa cakes / Génoises aux fruits et chocolat
+24657 | 25 | 2 | mikado,pocky | Chocolate biscuit sticks / Bâtonnets au chocolat
+24441 | 20 | | langue de chat,cigarette russe | Cat’s tongue biscuits / Langues de chat
+24430 | 20 | 7 | boudoir,ladyfinger | Ladyfingers / Boudoirs
+# --- chocolate and candy
+31000 | 50 | 50 | twix,lion,barre chocolatee,chocolate bar | Chocolate biscuit bar (Twix type) / Barre chocolatée biscuitée (type Twix)
+31001 | 45 | 45 | mars,milky way,barre mars | Chocolate-coated bar (Mars type) / Barre chocolatée (type Mars)
+31071 | 50 | 50 | snickers | Chocolate nut bar (Snickers type) / Barre chocolatée aux fruits secs (type Snickers)
+31002 | 55 | 55 | bounty | Coconut chocolate bar (Bounty type) / Barre coco-chocolat (type Bounty)
+31012 | 25 | 12 | kinder,kinder maxi,kinder chocolat,kinder country,kinder surprise | Milk chocolate bar (Kinder type) / Barre chocolatée au lait (type Kinder)
+31063 | 43 | 43 | kinder bueno,bueno | Hazelnut chocolate bar (Kinder Bueno type) / Barre chocolat-noisette (type Kinder Bueno)
+31091 | 42 | 42 | kit kat,kitkat,balisto | Chocolate wafer bar (KitKat type) / Gaufrette chocolatée (type KitKat)
+31066 | 25 | 12 | ferrero rocher,ferrero,rocher suchard,truffe au chocolat,chocolate truffle,praline | Praline rocher (Ferrero type) / Rocher praliné (type Ferrero)
+31042 | 30 | | mnms,cacahuete enrobee de chocolat | Chocolate-coated peanuts (M&M’s type) / Cacahuètes enrobées de chocolat (type M&M’s)
+31041 | 30 | | smarties | Sugar-coated chocolates (Smarties type) / Dragées au chocolat (type Smarties)
+31098 | 25 | | toblerone | Milk chocolate with nougat (Toblerone type) / Chocolat au lait et nougat (type Toblerone)
+31074 | 20 | 10 | chocolat noir 70%,chocolat 70%,chocolat noir 80%,chocolat noir 85%,chocolat noir 90%,dark chocolate 70%,dark chocolate 80%,dark chocolate 85%,dark chocolate 90% | Dark chocolate 70% / Chocolat noir 70 %
+31010 | 20 | 10 | chocolat blanc,white chocolate | White chocolate / Chocolat blanc
+31018 | 20 | 10 | chocolat aux noisettes,chocolat noisette,chocolat au lait noisettes | Milk chocolate with nuts / Chocolat au lait aux fruits secs
+31092 | 24 | 12 | calisson | Calissons / Calissons
+31059 | 12 | 12 | sucette,lollipop,chupa chups | Lollipop, hard candy / Sucette, bonbon dur
+31081 | 16 | 8 | carambar,caramel mou,toffee,caramels | Soft caramels / Caramels mous
+31046 | 20 | | caramel,caramel beurre sale,caramel au beurre sale,salted caramel,sauce caramel,caramel sauce,topping caramel | Caramel sauce / Sauce caramel
+31014 | 30 | 10 | pate de fruit | Fruit jellies / Pâtes de fruits
+31127 | 30 | | nougat
+15201 | 30 | | pate d amande,marzipan,massepain
+# --- ice cream
+39503 | 80 | 80 | magnum,esquimau,ice cream bar | Chocolate-coated ice cream bar (Magnum type) / Bâtonnet glacé au chocolat (type Magnum)
+39509 | 75 | 75 | cornetto,cone glace,cone de glace,ice cream cone,cornet de glace | Ice cream cone / Cône glacé
+39512 | 150 | | sundae,mcflurry,mc flurry | Sundae / Sundae
+39515 | 100 | | glace vanille,glace a la vanille,vanilla ice cream,glace chocolat,glace au chocolat,chocolate ice cream,glace fraise,glace cafe,glace pistache,glace coco,strawberry ice cream | Ice cream (tub) / Glace en bac
+39524 | 100 | | sorbet,sorbet citron,sorbet framboise,sorbet mangue,sorbet fraise,lemon sorbet,mango sorbet | Sorbet / Sorbet
+39526 | 60 | 60 | glace a l eau,popsicle,ice lolly,mr freeze | Ice lolly / Glace à l’eau
+31035 | 50 | 50 | mars glace,glace mars | Ice cream candy bar / Barre glacée chocolatée
+39516 | 80 | | viennetta | Layered ice cream (Viennetta type) / Feuilleté glacé (type Viennetta)
+# --- snacks
+# --- drinks
+18060 | 330 | | coca zero,coke zero,diet coke,coca light,coke light,pepsi max,cola zero,coca cola zero,coca cola light,diet cola,diet pepsi,coca sans sucre | Diet cola (no sugar) / Cola sans sucres
+18010 | 330 | | limonade,sprite,7up,seven up | Lemon-lime soda / Limonade
+18019 | 330 | | orangina,fanta,soda orange | Fruit soda (Orangina type) / Soda aux fruits (type Orangina)
+18339 | 250 | | oasis,oasis tropical,tropico,capri sun | Still fruit drink (Oasis type) / Boisson aux fruits (type Oasis)
+18344 | 250 | | tonic,schweppes,indian tonic,tonic water | Tonic water / Tonic
+18075 | 330 | | ice tea,iced tea,the glace,lipton,fuze tea,the glace peche,ice tea peche | Iced tea / Thé glacé
+18352 | 250 | | boisson energisante,energy drink | Energy drink / Boisson énergisante
+5030 | 250 | | biere sans alcool,alcohol free beer,non alcoholic beer,biere 0 0,beer 0 0 | Alcohol-free beer / Bière sans alcool
+5214 | 125 | | vin rouge,red wine,verre de rouge | Red wine / Vin rouge
+5215 | 125 | | vin blanc,white wine,verre de blanc | White wine / Vin blanc
+5216 | 125 | | rose,vin rose,rose wine | Rosé wine / Vin rosé
+5207 | 125 | | champagne
+5201 | 125 | | prosecco,cremant,cava,sparkling wine,mousseux,vin petillant | Sparkling wine / Vin pétillant
+1007 | 150 | | spritz,aperol spritz,aperol,vermouth,vermouth blanc | Wine-based aperitif (spritz, vermouth) / Apéritif à base de vin (spritz, vermouth)
+5003 | 200 | | cidre,cider,hard cider
+18017 | 25 | | sirop de menthe,sirop de grenadine,grenadine,sirop a l eau,sirop de fraise,sirop de citron,menthe a l eau,sirop de peche | Syrup for water / Sirop (à diluer)
+18011 | 250 | | eau de coco,coconut water
+1000 | 25 | | pastis,ricard | Pastis / Pastis
+# --- sauces
+11110 | 15 | | vinaigrette,sauce salade,salad dressing,dressing,sauce vinaigrette | Vinaigrette / Vinaigrette
+11051 | 20 | | sauce tartare,tartar sauce
+11100 | 25 | | sauce barbecue,sauce bbq,bbq sauce,barbecue sauce,bbq
+11182 | 40 | | sauce au poivre,sauce poivre,pepper sauce,peppercorn sauce | Pepper sauce / Sauce au poivre
+11102 | 40 | | bearnaise
+11105 | 40 | | hollandaise
+11101 | 50 | | bechamel,sauce blanche bechamel,white sauce
+11203 | 30 | | sauce blanche,sauce kebab,garlic sauce,sauce blanche kebab | White kebab sauce / Sauce blanche (kebab)
+11166 | 30 | | sauce yaourt,sauce au yaourt,yogurt sauce
+11196 | 20 | | sauce burger,burger sauce
+11240 | 20 | | algerienne
+11246 | 20 | | samourai
+11243 | 20 | | andalouse
+11159 | 40 | | sauce a la creme,sauce creme,cream sauce
+11160 | 40 | | sauce champignon,mushroom sauce
+11191 | 40 | | sauce roquefort,blue cheese sauce
+11114 | 130 | | sauce bolognaise,bolognese sauce | Bolognese sauce / Sauce bolognaise
+11300 | 20 | | sauce au chocolat,sauce chocolat,chocolate sauce,chocolate syrup
+11168 | 15 | | aioli | Aioli / Aïoli
+11163 | 30 | | sauce aigre douce,sweet and sour sauce
+11013 | 8 | | moutarde,mustard
+20260 | 80 | | coulis de tomate,passata | Tomato coulis (passata) / Coulis de tomate
+# --- fats
+16601 | 10 | | margarine,vegetable spread,st hubert,fruit d or,planta fin,ghee | Margarine / Margarine
+17130 | 10 | | huile de colza,canola oil,rapeseed oil
+24224 | - | |
+# --- more
+6907 | 125 | | steak de cheval,cheval,viande de cheval,horse steak,horse meat
+8110 | 150 | | confit de canard,cuisse de canard,duck confit,duck leg | Duck confit / Confit de canard
+26090 | 120 | | | Smoked haddock / Haddock
+25997 | 130 | | cod,cabillaud | Cod / Cabillaud
+26014 | 120 | | hareng,herring | Herring / Hareng
+13041 | 110 | 55 | reine claude
+25632 | - | |
+25633 | - | |
+25634 | - | |
+25638 | - | |
+25639 | - | |
+25640 | - | |
+25663 | - | |
+25485 | - | |
+25490 | - | |
+8305 | 45 | | pâté de foie,pate de foie,liver pate | Pork liver pâté / Pâté de foie
+8332 | - | |
+25417 | 150 | | quiche aux legumes,quiche legumes,vegetable quiche,quiche epinard,spinach quiche | Vegetable quiche or tart / Quiche ou tarte aux légumes
+25555 | 150 | | quiche saumon,quiche au saumon,quiche saumon epinard,salmon quiche,tarte saumon | Salmon quiche or tart / Quiche ou tarte au saumon
+23531 | 95 | | charlotte,charlotte aux fraises,charlotte aux framboises | Fruit charlotte / Charlotte aux fruits
+7007 | 50 | | baguette tradition,baguette de tradition,baguette traditionnelle,tradition | Traditional baguette / Baguette de tradition
+20534 | 25 | | lupin,lupins | Lupin seeds, dry / Lupins, secs
+13016 | 40 | 20 | fruit de la passion,maracuja,maracudja,passion fruit | Passion fruit / Fruit de la passion
+38404 | 25 | | fr:curly,curlys,souffle cacahuete,biscuit apero cacahuete | Peanut puffs (Curly type) / Soufflés à la cacahuète (type Curly)
+38406 | 30 | | cacahuete enrobee,coated peanuts | Coated peanuts / Cacahuètes enrobées
+20296 | - | |
+20339 | 100 | | bok choy,pak choi,pak choy,pak choi saute,bok choi | Pak choi (bok choy), cooked / Chou pak choï, cuit
+20221 | 100 | | chou chinois,chinese cabbage,napa cabbage | Chinese cabbage, pan-fried / Chou chinois poêlé
+20124 | 100 | |
+20093 | 120 | | petits pois carottes,petit pois carotte,peas and carrots | Peas and carrots / Petits pois-carottes
+20318 | 100 | | haricot beurre,haricots beurre,wax beans | Yellow wax beans / Haricots beurre
+20269 | 100 | | haricot plat,haricots plats,runner beans | Flat beans / Haricots plats
+10027 | 80 | | palourde,palourdes,clam,clams,praire,vongole | Clams / Palourdes
+10034 | 80 | | coque,coques,cockles | Cockles / Coques
+28505 | 60 | | corned beef | Corned beef / Corned-beef
+23082 | - | |
+12816 | - | |
+39236 | - | |
+18025 | - | |
+25413 | - | |
+23001 | - | |
+39517 | - | |
+11223 | - | |
+7257 | - | |
+20166 | - | |
+11084 | 5 | | agar,agar agar | Agar (seaweed), raw / Agar (algue), frais
+16413 | 10 | | beurre demi sel,salted butter,beurre sale | Salted butter / Beurre demi-sel
+20529 | 40 | | | Lima beans, dry / Haricots de Lima, secs
+36022 | 100 | |
+7098 | - | |
+25620 | - | |
+31054 | - | |
+31121 | - | |
+23080 | - | |
+23493 | - | |
+13055 | 20 | |
+23081 | 80 | | quatre quarts,pound cake | Butter pound cake (quatre-quarts) / Quatre-quarts
+13067 | 20 | | citron vert,lime | Lime / Citron vert
+13549 | 60 | 20 | | Kumquats / Kumquats
+9322 | 150 | | orge perle,orge,pearl barley,barley | Pearl barley, cooked / Orge perlé, cuit
+25173 | 150 | | milanaise,escalope milanaise,escalope viennoise,wiener schnitzel,schnitzel,veal schnitzel,escalope panee | Breaded veal cutlet (schnitzel) / Escalope panée de veau (milanaise)
+36036 | 150 | | escalope de poulet panee,poulet pane,chicken schnitzel,breaded chicken,milanaise de poulet | Breaded chicken cutlet / Escalope panée de poulet
+36318 | 150 | | escalope de dinde panee,dinde panee | Breaded turkey cutlet / Escalope panée de dinde
+36700 | 120 | | pintade,guinea fowl | Guinea fowl, meat (raw) / Pintade, viande (crue)
+7814 | 100 | | cake sale,cake aux olives,cake jambon olives,cake jambon,savory cake | Savory loaf cake / Cake salé
+9380 | 60 | | sarrasin,buckwheat,kasha | Buckwheat, dry / Sarrasin, sec
+11043 | 20 | | tapenade | Tapenade / Tapenade
+8601 | 200 | | tripes,tripe,tripes a la mode de caen | Tripe, Caen-style / Tripes à la mode de Caen
+25159 | 300 | | tajine d agneau,tajine agneau,tajine de mouton,lamb tagine | Lamb or mutton tagine / Tajine de mouton ou d’agneau
+23301 | 40 | 20 | corne de gazelle,cornes de gazelle | Gazelle horn (almond pastry) / Corne de gazelle
+20267 | 120 | | jardiniere,jardiniere de legumes,printaniere,printaniere de legumes | Spring vegetable mix / Jardinière de légumes
+13730 | 125 | | peche au sirop,peches au sirop,peach in syrup,canned peach,canned peaches | Canned peaches in light syrup / Pêches au sirop léger
+13734 | 125 | | poire au sirop,poires au sirop,canned pear,canned pears | Canned pears in light syrup / Poires au sirop léger
+13718 | 125 | | ananas au sirop,canned pineapple,pineapple in syrup | Canned pineapple in light syrup / Ananas au sirop léger
+13705 | 125 | | cocktail de fruits,fruit cocktail,fruits au sirop | Fruit cocktail in syrup / Cocktail de fruits au sirop

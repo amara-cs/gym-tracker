@@ -7,7 +7,7 @@ A gym tracker web app (installable on iPhone from Safari) with a muscle gorilla 
 - React + TypeScript + Vite, installable PWA (works offline)
 - Firebase Auth (email and password) and Firestore with an offline cache, so every set is saved on the phone first and synced when there is a connection
 - Exercise data from [free-exercise-db](https://github.com/yuhonas/free-exercise-db) (Unlicense), mapped to 28 individual muscles; starter-program and machine exercises are hand-checked in `src/data/curated.ts`
-- "My meals" reads what she types with a built-in food list (`src/lib/meals.ts`), without an AI service. Food values: [Ciqual 2025](https://ciqual.anses.fr) (Anses, open license Etalab 2.0)
+- "My meals" reads what she types with a built-in list of about 3,800 foods (`src/lib/foods.ts`, `src/lib/meals.ts`), without an AI service. Food values: [Ciqual 2025](https://ciqual.anses.fr) (Anses, open license Etalab 2.0) and [USDA FNDDS 2019-2020](https://fdc.nal.usda.gov) (public domain) for foods Ciqual doesn't have
 
 ## Development
 
@@ -27,7 +27,10 @@ Tests: `npx vitest run`
 
 Rebuild the exercise library from the dataset: `node scripts/build-library.mjs`
 
-Rebuild the food table after editing `scripts/foods-source.txt`: `node scripts/build-foods.mjs path/to/ciqual.json`
+Food data comes in two files:
+
+- `src/data/foods.json`: 264 hand-picked everyday foods that decide what a plain word like "chicken" means and are the only ones suggested as something to add. Edit `scripts/foods-source.txt`, then run `node scripts/build-foods.mjs path/to/ciqual.json`
+- `src/data/food-library.json`: the rest of Ciqual plus USDA foods, loaded in the background. Everyday words, portions and short names are in `scripts/foods-ciqual.txt`, the USDA foods in `scripts/foods-usda.txt`; run `node scripts/build-food-library.mjs` with the data files listed at the top of that script. Values Ciqual leaves blank are filled with the median of similar foods
 
 Redraw the app icon: `NODE_PATH=$(npm root -g) node scripts/build-icons.mjs` (needs Playwright)
 

@@ -1,0 +1,524 @@
+# Foods the French table (Ciqual) does not have, from USDA FNDDS 2019-2020 (public domain).
+# USDA name | English | French | group | other names, comma-separated | portion g:grams per piece (blank = USDA's "quantity not specified" weight)
+# Portions set here are for a normal plate; USDA's default for a main dish is often a small side serving.
+# --- protein and bars
+Nutritional powder mix, protein, soy based, NFS|Soy protein powder|Protéine de soja en poudre|protein|soy protein,vegan protein powder,proteine vegetale,proteine soja,plant protein,vegan protein,proteine vegan|30:30
+Nutrition bar or meal replacement bar, NFS|Protein bar|Barre protéinée|protein|protein bar,barre proteinee,barre proteine,energy bar,barre energetique,barre de proteine|50:50
+Nutrition bar (Clif Bar)|Clif bar|Barre Clif|snack|clif bar,clif
+Nutritional drink or shake, high protein, ready-to-drink, NFS|Ready-to-drink protein shake|Boisson protéinée|protein|boisson proteinee,protein drink,ready to drink protein,lait proteine,protein milk
+Nutritional powder mix (Muscle Milk)|Mass gainer powder|Gainer en poudre|protein|mass gainer,gainer|70
+Cereal or granola bar, fruit and nut|Fruit and nut bar|Barre aux fruits et noix|snack|fruit and nut bar,kind bar,barre aux noix,barre noix
+Cereal or granola bar (General Mills Nature Valley Crunchy Granola Bar)|Crunchy granola bar|Barre granola croustillante|snack|granola bar,nature valley,barre granola,barre avoine
+Snack bar, oatmeal|Oat bar|Barre à l’avoine|snack|oat bar,flapjack,oatmeal bar
+# --- smoothies and drinks
+Fruit smoothie, with whole fruit and dairy|Fruit smoothie with milk or yogurt|Smoothie aux fruits et lait|drink|smoothie lait,milk smoothie,yogurt smoothie,smoothie yaourt|300
+Fruit smoothie, with whole fruit and dairy, added protein|Protein smoothie|Smoothie protéiné|drink|protein smoothie,smoothie proteine|300
+Fruit and vegetable smoothie, non-dairy|Green smoothie|Smoothie vert|drink|green smoothie,smoothie vert,smoothie legumes|300
+Milk shake, home recipe, chocolate|Chocolate milkshake|Milkshake au chocolat|drink|milkshake chocolat,chocolate milk shake|300
+Horchata beverage, made with milk|Horchata|Horchata|drink|horchata|250
+Licuado or Batido|Fruit and milk shake (licuado)|Licuado|drink|batido|300
+Tea, bubble|Bubble tea|Bubble tea|drink|boba,boba tea,the aux perles,bubbletea|400
+Tea, kombucha|Kombucha|Kombucha|drink|kombucha|330
+Tea, hot, with milk|Tea with milk|Thé au lait|drink|milk tea,the lait,chai latte,chai|250
+Coffee, Latte|Caffè latte|Café latte|drink|latte,cafe latte,flat white|250
+Coffee, Latte, with non-dairy milk|Oat or plant milk latte|Latte au lait végétal|drink|oat latte,oat milk latte,latte avoine,almond latte,soy latte,latte lait avoine|250
+Coffee, Latte, flavored|Flavored latte|Latte aromatisé|drink|pumpkin spice latte,caramel latte,vanilla latte,latte caramel,latte vanille,caramel macchiato|300
+Coffee, Cappuccino|Cappuccino|Cappuccino|drink|cappuccino,cappucino|180
+Coffee, macchiato|Macchiato|Café noisette|drink|macchiato,cafe noisette,cortado
+Coffee, Iced Latte|Iced latte|Latte glacé|drink|iced latte,ice latte,latte glace|300
+Coffee, Cafe Mocha|Mocha|Moka|drink|mocha,moka,cafe mocha|300
+Frozen coffee drink, with whipped cream|Frappuccino|Frappuccino|drink|frappuccino,frappe,frapuccino|350
+Iced Coffee, brewed|Iced coffee|Café glacé|drink|iced coffee,cafe glace,cold brew|300
+Energy drink (Red Bull)|Energy drink (Red Bull)|Boisson énergisante (Red Bull)|drink|red bull,redbull,energy drink,boisson energisante|250
+Energy drink (Monster)|Energy drink (Monster)|Boisson énergisante (Monster)|drink|monster,monster energy|500
+Sports drink (Gatorade G)|Sports drink|Boisson de l’effort|drink|gatorade,powerade,isostar,sports drink,boisson effort,boisson isotonique|500
+Mojito|Mojito|Mojito|drink|mojito
+Margarita|Margarita cocktail|Margarita (cocktail)|drink|margarita cocktail
+Pina Colada|Piña colada|Piña colada|drink|pina colada
+Gin and Tonic|Gin and tonic|Gin tonic|drink|gin tonic,gin and tonic,gin to
+Rum and cola|Rum and cola|Rhum-coca|drink|rhum coca,cuba libre,whisky coca,rum coke,vodka coca
+Vodka and lemonade|Vodka lemonade|Vodka limonade|drink|vodka limonade,vodka lemonade
+Bloody Mary|Bloody Mary|Bloody Mary|drink|bloody mary
+Irish Coffee|Irish coffee|Irish coffee|drink|irish coffee
+Eggnog|Eggnog|Lait de poule|drink|eggnog,lait poule|200
+# --- Mexican and Latin American
+Taco, corn tortilla, beef, cheese|Mexican taco with beef|Taco mexicain au bœuf|dish|mexican taco,taco mexicain,taco boeuf,beef taco,tacos mexicains,tacos al pastor,taco|105:105
+Taco, corn tortilla, chicken, cheese|Mexican taco with chicken|Taco mexicain au poulet|dish|chicken taco,taco poulet|105:105
+Taco, fish|Fish taco|Taco au poisson|dish|fish taco,taco poisson|100:100
+Taco or tostada salad with meat|Taco salad|Salade mexicaine (taco salad)|dish|taco salad,salade mexicaine|300
+Burrito, chicken, with beans and rice, cheese|Chicken burrito with rice and beans|Burrito poulet, riz et haricots|dish|chicken burrito,burrito poulet|300:300
+Burrito, with beans and rice, cheese|Bean and rice burrito|Burrito végétarien|dish|veggie burrito,burrito vegetarien,bean burrito,burrito haricots,vegetarian burrito|300:300
+Burrito bowl, chicken, with beans and rice|Chicken burrito bowl|Burrito bowl au poulet|dish|burrito bowl,chicken burrito bowl,chipotle bowl,bowl mexicain|400:400
+Burrito bowl, beef or pork, with beans and rice|Beef burrito bowl|Burrito bowl au bœuf|dish|beef burrito bowl,burrito bowl boeuf|400:400
+Enchilada, chicken|Chicken enchiladas|Enchiladas au poulet|dish|enchilada,enchilada poulet,chicken enchilada
+Enchilada, beef|Beef enchiladas|Enchiladas au bœuf|dish|beef enchilada,enchilada boeuf
+Quesadilla, cheese only|Cheese quesadilla|Quesadilla au fromage|dish|quesadilla,quesadilla fromage,cheese quesadilla|120:120
+Quesadilla, chicken|Chicken quesadilla|Quesadilla au poulet|dish|chicken quesadilla,quesadilla poulet|140:140
+Tamale, chicken|Tamales|Tamales|dish|tamale,tamales
+Chilaquiles|Chilaquiles|Chilaquiles|dish|chilaquiles|250
+Nachos, cheese only|Nachos with cheese|Nachos au fromage|dish|nachos,nachos fromage,cheese nachos|150
+Nachos, beef or pork|Nachos with beef|Nachos au bœuf|dish|nachos boeuf,beef nachos,loaded nachos|200
+Empanada, beef|Beef empanada|Empanada au bœuf|dish|empanada,empanadas,empanada boeuf|105:105
+Empanada, chicken|Chicken empanada|Empanada au poulet|dish|empanada poulet,chicken empanada|105:105
+Pupusa, with beans|Pupusa|Pupusa|dish|pupusa
+Fajita, beef or pork|Beef fajitas|Fajitas au bœuf|dish|beef fajita,fajita boeuf|190:95
+Fajita, shrimp|Shrimp fajitas|Fajitas aux crevettes|dish|shrimp fajita,fajita crevette|190:95
+Ceviche|Ceviche|Ceviche|fish|ceviche
+Refried beans|Refried beans|Haricots frits à la mexicaine|legume|refried beans,frijoles|130
+Black beans and white rice|Rice and black beans|Riz aux haricots noirs|dish|rice and beans,riz haricots noirs,beans rice,riz aux haricots|250
+Black beans, NFS|Black beans|Haricots noirs|legume|black bean,haricot noir,feijoada|150
+Pinto beans, NFS|Pinto beans|Haricots pinto|legume|pinto bean,haricot pinto,borlotti|150
+# --- Asian
+Pad Thai with chicken|Pad thai with chicken|Pad thaï au poulet|dish|pad thai,padthai,pad thai poulet,chicken pad thai,phad thai|300
+Pad Thai with seafood|Pad thai with shrimp|Pad thaï aux crevettes|dish|pad thai crevette,shrimp pad thai|300
+Pad Thai, meatless|Vegetable pad thai|Pad thaï végétarien|dish|pad thai vegetarien,vegetarian pad thai,pad thai tofu,tofu pad thai|300
+Lo mein, with chicken|Stir-fried noodles with chicken|Nouilles sautées au poulet|dish|nouilles sautees poulet,lo mein,nouilles poulet,nouilles sautees,chicken noodles,yakisoba,mie goreng,nouille chinoise|300
+Lo mein, with beef|Stir-fried noodles with beef|Nouilles sautées au bœuf|dish|nouilles sautees boeuf,nouilles boeuf,beef noodles|300
+Lo mein, with shrimp|Stir-fried noodles with shrimp|Nouilles sautées aux crevettes|dish|nouilles sautees crevette,nouilles crevette,shrimp noodles|300
+Lo mein, meatless|Stir-fried noodles with vegetables|Nouilles sautées aux légumes|dish|nouilles sautees legumes,nouilles legumes,vegetable noodles|300
+Pho|Pho|Phở (soupe vietnamienne)|dish|pho,soupe pho,pho bo,soupe vietnamienne|450
+Rice, fried, with chicken|Chicken fried rice|Riz sauté au poulet|dish|chicken fried rice,riz saute poulet,nasi goreng|250
+Rice, fried, with shrimp|Shrimp fried rice|Riz sauté aux crevettes|dish|shrimp fried rice,riz saute crevette|250
+Rice, fried, meatless|Vegetable fried rice|Riz sauté aux légumes|dish|riz saute,riz saute legumes,egg fried rice,vegetable fried rice|250
+Bibimbap, Korean|Bibimbap|Bibimbap|dish|bibimbap,bibimbab,bi bim bap|350
+Dukboki or Tteokbokki, Korean|Tteokbokki|Tteokbokki|dish|tteokbokki,tteokboki,topokki|250
+Kimchi soup|Kimchi stew|Soupe au kimchi|dish|kimchi jjigae,soupe kimchi,kimchi soup|300
+Chicken curry with rice|Chicken curry with rice|Curry de poulet et riz|dish|chicken curry and rice,curry poulet riz|350
+Beef curry|Beef curry|Curry de bœuf|dish|beef curry,curry boeuf,rendang,boeuf curry|300
+Fish curry|Fish curry|Curry de poisson|dish|fish curry,curry poisson,curry crevette,shrimp curry|300
+Vegetable curry|Vegetable curry|Curry de légumes|dish|curry legumes,vegetable curry,curry vegetarien,vegan curry,curry vert,curry rouge,korma legumes|300
+Lentil curry|Lentil curry|Curry de lentilles|dish|curry lentilles,lentil curry|300
+Dal|Dal|Dahl de lentilles|legume|dahl,dal,dhal,dhal lentille,dahl lentille corail|250
+Palak Paneer|Palak paneer|Palak paneer|dish|palak paneer,saag paneer,paneer epinard,paneer|250
+Channa Saag|Chana masala|Chana masala (curry de pois chiches)|dish|chana masala,chickpea curry,curry pois chiches,channa masala,chana,curry de pois chiche|250
+Biryani with chicken|Chicken biryani|Biryani au poulet|dish|biryani,briyani,biriani,biryani poulet|300
+Biryani with vegetables|Vegetable biryani|Biryani aux légumes|dish|biryani legumes,vegetable biryani|300
+Bread, naan|Naan|Naan|starch|naan,nan,cheese naan,naan fromage,pain indien,naan bread,cheese naan,naan fromage|90:90
+Bread, chappatti or roti|Chapati|Chapati|starch|chapati,chappati,pain roti
+Bread, paratha|Paratha|Paratha|starch|paratha
+Dosa, with filling|Dosa|Dosa|dish|dosa,masala dosa|200:200
+Idli|Idli|Idli|starch|idli
+Vada|Vada|Vada|dish|vada,pakora,bhaji,oignon bhaji|60:30
+Bao bun|Bao bun|Bao|dish|bao,bao bun,baozi,brioche vapeur|100:100
+Wonton, dumpling or pot sticker, fried|Pan-fried dumplings|Gyozas grillés|dish|gyoza,gyozas,potsticker,pot sticker,raviolis grilles,fried dumpling|125:25
+Wonton, dumpling or pot sticker, steamed|Steamed dumplings|Dim sum (raviolis vapeur)|dish|dim sum,steamed dumpling,raviolis vapeur,ha kao,siu mai,wonton,xiao long bao,bouchee vapeur|125:25
+Wonton soup|Wonton soup|Soupe wonton|dish|wonton soup,soupe wonton,soupe raviolis chinoise
+Hot and sour soup|Hot and sour soup|Soupe pékinoise|dish|soupe pekinoise,soupe piquante,hot and sour soup,soupe chinoise
+Seaweed soup|Seaweed soup|Soupe d’algues|dish|seaweed soup,soupe algues
+Kung pao chicken|Kung pao chicken|Poulet kung pao|dish|kung pao,poulet kung pao,poulet noix de cajou,cashew chicken,poulet cajou|250
+Sweet and sour chicken or turkey|Sweet and sour chicken|Poulet aigre-doux|dish|poulet aigre doux,sweet and sour chicken,sweet sour chicken|250
+Sweet and sour pork|Sweet and sour pork|Porc aigre-doux|dish|porc aigre doux,sweet sour pork,sweet and sour pork,porc au caramel|250
+General Tso chicken|General Tso chicken|Poulet général Tao|dish|general tao,general tso,poulet general tao,korean fried chicken,poulet coreen|250
+Orange chicken|Orange chicken|Poulet à l’orange|dish|orange chicken,poulet orange|250
+Sesame chicken|Sesame chicken|Poulet au sésame|dish|sesame chicken,poulet sesame|250
+Chicken or turkey with teriyaki|Chicken teriyaki|Poulet teriyaki|dish|poulet teriyaki,teriyaki chicken,chicken teriyaki,teriyaki,yakitori|200
+Steak teriyaki|Beef teriyaki|Bœuf teriyaki|dish|boeuf teriyaki,beef teriyaki,bulgogi,boeuf coreen,korean beef|200
+Beef and broccoli|Beef and broccoli|Bœuf aux brocolis|dish|boeuf brocoli,beef broccoli,beef and broccoli|250
+Stir fried beef and vegetables in soy sauce|Beef and vegetable stir-fry|Bœuf sauté aux légumes|dish|boeuf aux oignons,boeuf oignon,wok boeuf,beef stir fry,boeuf saute,boeuf loc lac|250
+Shrimp teriyaki|Shrimp teriyaki|Crevettes teriyaki|dish|crevette teriyaki,shrimp teriyaki|200
+Fish, tofu, and vegetables, tempura|Tempura|Tempura|dish|tempura,crevette tempura,shrimp tempura|150
+Sushi roll, California|California roll|California roll|dish|california roll,california,california rolls
+Sushi roll, avocado|Avocado maki|Maki avocat|dish|maki avocat,avocado maki,avocado roll
+Sushi roll, salmon|Salmon maki|Maki saumon|dish|maki saumon,salmon maki,salmon roll,maki
+Sushi roll tuna|Tuna maki|Maki thon|dish|maki thon,tuna maki,tuna roll
+Sushi roll, vegetable|Vegetable maki|Maki aux légumes|dish|maki concombre,maki legumes,cucumber maki|180:30
+Edamame, cooked|Edamame|Edamame|legume|edamame,feves soja,fève de soja|100
+Natto|Natto|Nattō|legume|natto|45
+Miso|Miso paste|Pâte de miso|sauce|miso paste,pate miso
+Oyster sauce|Oyster sauce|Sauce huître|sauce|oyster sauce,sauce huitre
+Fish sauce|Fish sauce|Nuoc-mâm|sauce|fish sauce,nuoc mam,sauce poisson
+Hoisin sauce|Hoisin sauce|Sauce hoisin|sauce|hoisin
+Peanut sauce|Peanut sauce|Sauce cacahuète|sauce|peanut sauce,sauce cacahuete,sauce satay,satay
+Hot pepper sauce|Hot sauce|Sauce piquante|sauce|hot sauce,sauce piquante,tabasco,sriracha,sauce pimentee,harissa
+Wasabi paste|Wasabi|Wasabi|sauce|wasabi
+Shrimp chips|Prawn crackers|Chips de crevettes|snack|prawn cracker,chips crevette,beignet crevette
+Wasabi peas|Wasabi peas|Pois au wasabi|snack|wasabi peas,pois wasabi
+Cake made with glutinous rice|Mochi|Mochi|sweet|mochi,mochis,daifuku|35:35
+Congee, with vegetables|Congee|Congee (porridge de riz)|dish|congee|300
+Rice, cooked with coconut milk|Coconut rice|Riz au lait de coco|starch|coconut rice,riz coco,riz lait coco
+Egg roll, with chicken or turkey|Chicken spring roll (fried)|Nem au poulet|dish|nem poulet,nems poulet,egg roll,chicken egg roll|130:65
+Egg roll, meatless|Vegetable spring roll (fried)|Nem aux légumes|dish|nem legumes,nems legumes,vegetable egg roll,rouleau croustillant|130:65
+# --- Middle East, Africa, Mediterranean
+Gyro sandwich|Gyros|Gyros|dish|gyro,gyros,sandwich grec,pita grecque
+Falafel sandwich|Falafel sandwich|Sandwich falafel|dish|sandwich falafel,falafel sandwich,pita falafel,falafel wrap
+Greek Salad, no dressing|Greek salad|Salade grecque|dish|greek salad,salade grecque|250
+Spanakopita|Spanakopita|Spanakopita (feuilleté épinards-feta)|dish|spanakopita,feuillete epinard feta,borek,burek,feuillete epinard|120:120
+Grape leaves stuffed with rice|Stuffed grape leaves|Feuilles de vigne farcies|dish|dolma,dolmas,feuille vigne,stuffed grape leaves,warak enab|100:20
+Eggplant dip|Baba ganoush|Baba ganoush|sauce|baba ganoush,baba ghanouj,caviar aubergine,baba ganouche
+Tahini|Tahini|Tahini (purée de sésame)|fat|tahini,tahin,puree sesame,tahina|15
+Lamb shish kabob with vegetables, excluding potatoes|Lamb kebab skewers|Brochettes d’agneau et légumes|dish|lamb kebab,lamb skewer,brochette agneau,shish kebab,chiche kebab,kefta,kofta|200:200
+Chicken or turkey shish kabob with vegetables, excluding potatoes|Chicken skewers with vegetables|Brochettes de poulet et légumes|dish|chicken skewer,brochette poulet,chicken kebab,shish taouk,chich taouk|200:200
+Beef shish kabob with vegetables, excluding potatoes|Beef skewers with vegetables|Brochettes de bœuf et légumes|dish|beef skewer,brochette boeuf,beef kebab|200:200
+Injera, Ethiopian bread|Injera|Injera|starch|injera|130:130
+Fufu|Fufu|Foufou|starch|fufu,foufou,foutou
+Cassava, cooked|Cassava|Manioc|starch|cassava,manioc,yuca,attieke|150
+Baklava|Baklava|Baklava|sweet|baklava,baklawa|40:40
+Basbousa|Basbousa|Basboussa|sweet|basbousa,basboussa,kalb el louz,gateau semoule|80
+# --- European and home cooking
+Beef stroganoff|Beef stroganoff|Bœuf stroganoff|dish|stroganoff,boeuf stroganoff,beef stroganoff|250
+Beef goulash|Goulash|Goulasch|dish|goulash,goulasch,goulache|250
+Swedish meatballs with cream or white sauce|Swedish meatballs|Boulettes suédoises|dish|swedish meatballs,boulettes suedoises,boulettes ikea|200
+Beef wellington|Beef Wellington|Bœuf en croûte|dish|beef wellington,boeuf en croute,boeuf wellington|200
+Meat loaf made with beef|Meatloaf|Pain de viande|dish|meatloaf,pain viande|130
+Veal Marsala|Veal marsala|Veau au marsala|dish|veau marsala,scallopini|200
+Chicken or turkey parmigiana|Chicken parmesan|Escalope de poulet à la parmigiana|dish|chicken parmesan,chicken parmigiana,poulet parmigiana|200
+Eggplant parmesan casserole, regular|Eggplant parmigiana|Aubergines à la parmigiana|dish|parmigiana,aubergine parmesane,eggplant parmesan,aubergine parmigiana,gratin aubergine|250
+Chicken or turkey with cream sauce|Chicken in cream sauce|Poulet à la crème|dish|poulet creme,creamy chicken,chicken in cream sauce,blanquette poulet,poulet sauce creme|250
+Chicken or turkey with mushroom sauce|Chicken with mushroom sauce|Poulet aux champignons|dish|poulet champignon,chicken mushroom,escalope normande,poulet a la normande,poulet sauce champignon|250
+Chicken or turkey cacciatore|Chicken cacciatore|Poulet chasseur|dish|poulet chasseur,chicken cacciatore,poulet basquaise,poulet tomate|250
+Barbecue chicken|Barbecue chicken|Poulet barbecue|dish|bbq chicken,poulet barbecue,barbecue chicken,poulet bbq|180
+Pot pie, chicken|Chicken pot pie|Tourte au poulet|dish|chicken pie,chicken pot pie,tourte poulet|250
+Italian Wedding Soup|Italian meatball soup|Soupe italienne aux boulettes|dish|italian wedding soup
+Bouillabaisse|Bouillabaisse|Bouillabaisse|dish|bouillabaisse,soupe poisson rouille|350
+Clam chowder, New England, prepared with milk|Clam chowder|Clam chowder|dish|clam chowder,chowder
+Lobster bisque|Lobster bisque|Bisque de homard|dish|bisque,bisque homard,lobster bisque
+Borscht|Borscht|Bortsch|dish|borscht,bortsch
+Minestrone soup, home recipe|Minestrone|Minestrone|dish|minestrone,soupe minestrone
+Split pea and ham soup|Split pea soup with ham|Soupe de pois cassés au jambon|dish|pea soup,soupe pois casses
+Pierogi|Pierogi|Pierogi|dish|pierogi,pirojki,pierogis|160:40
+Stuffed pepper, with rice and meat|Stuffed peppers|Poivrons farcis|dish|poivron farci,stuffed pepper,courgette farcie,legumes farcis,stuffed zucchini|200
+Paella with seafood|Seafood paella|Paella aux fruits de mer|dish|paella,paella fruits mer,seafood paella
+Paella with meat, Valenciana style|Chicken paella|Paella au poulet|dish|paella poulet,chicken paella,paella valenciana|300
+Jambalaya with meat and rice|Jambalaya|Jambalaya|dish|jambalaya
+Gumbo with rice|Gumbo|Gumbo|dish|gumbo|350
+Rice pilaf|Rice pilaf|Riz pilaf|starch|riz pilaf,pilaf
+Shepherd's pie|Shepherd’s pie|Shepherd’s pie|dish|shepherd pie,shepherds pie,cottage pie
+Macaroni or noodles with cheese|Mac and cheese|Mac and cheese|dish|mac cheese,mac and cheese,macaroni cheese,macaroni fromage,gratin macaroni,coquillettes fromage,pates fromage|250
+Tuna noodle casserole with cream or white sauce|Tuna pasta bake|Gratin de pâtes au thon|dish|tuna pasta bake,tuna casserole,gratin pates thon,pates thon creme
+Alfredo sauce|Alfredo sauce|Sauce crème parmesan (Alfredo)|sauce|alfredo sauce,sauce alfredo,sauce creme parmesan
+Cheese fondue|Cheese fondue|Fondue savoyarde|dish|fondue,fondue savoyarde,cheese fondue|200
+Welsh rarebit|Welsh rarebit|Welsh|dish|welsh,welsh rarebit|250
+Spinach souffle|Spinach soufflé|Soufflé aux épinards|dish|souffle,souffle epinard,souffle fromage,cheese souffle|150
+Tuna salad, made with mayonnaise|Tuna salad with mayonnaise|Salade de thon mayonnaise|dish|tuna mayo,thon mayo,thon mayonnaise,tuna mayonnaise,tuna salad|120
+Chicken or turkey salad, made with mayonnaise|Chicken salad with mayonnaise|Salade de poulet mayonnaise|dish|chicken mayo,poulet mayo,poulet mayonnaise|120
+Cobb salad, no dressing|Cobb salad|Salade Cobb|dish|cobb salad,salade cobb|300
+Coleslaw|Coleslaw|Coleslaw|veg|coleslaw,slaw,salade chou
+Crab, cake|Crab cake|Galette de crabe|fish|crab cake,crab cakes
+Fish, cake or patty|Fish cake|Croquette de poisson|fish|fish cake,fishcake,croquette poisson,accra,accras de morue,acras
+Shrimp cocktail|Shrimp cocktail|Cocktail de crevettes|fish|shrimp cocktail,cocktail crevette,crevette cocktail
+Shrimp scampi|Garlic butter shrimp|Crevettes à l’ail et au beurre|fish|shrimp scampi,garlic shrimp,crevette ail,gambas
+Shrimp, fried|Fried shrimp|Crevettes panées|fish|fried shrimp,crevette panee
+Calamari, fried|Fried calamari|Calamars à la romaine|fish|fried calamari,calamar frit,calamar romaine,beignet calamar
+Bruschetta|Bruschetta|Bruschetta|dish|bruschetta|80:40
+Garlic bread, NFS|Garlic bread|Pain à l’ail|starch|garlic bread,pain ail|60
+Focaccia, Italian, plain|Focaccia|Focaccia|starch|focaccia,foccacia,fougasse|80
+French toast, plain|French toast|Pain perdu|sweet|french toast,pain perdu,brioche perdue|130:65
+Pancakes, plain|Pancakes|Pancakes|sweet|pancake,pancakes,hotcakes|120:40
+Pancakes, fruit|Fruit pancakes|Pancakes aux fruits|sweet|fruit pancake,blueberry pancake,pancake myrtille,banana pancake,pancake banane|120:40
+Waffle, plain|Waffle|Gaufre|sweet|waffle,waffles|100:100
+# --- sandwiches, burgers, fast food
+Bagel|Bagel|Bagel|starch|bagel|90:90
+Muffin, English|English muffin|Muffin anglais|starch|english muffin,muffin anglais
+Scone|Scone|Scone|sweet|scone
+Cornbread, prepared from mix|Cornbread|Pain de maïs|starch|cornbread,corn bread,pain mais|60:60
+Bread, egg, Challah|Challah|Hallah|starch|challah,hallah|60:30
+Club sandwich or sub, restaurant|Club sandwich|Club sandwich|dish|club sandwich|250:250
+Grilled cheese sandwich, NFS|Grilled cheese sandwich|Grilled cheese|dish|grilled cheese,croque fromage
+Egg sandwich on English muffin, with bacon|Egg and bacon muffin|Muffin œuf bacon|dish|egg mcmuffin,mcmuffin,egg muffin,egg and bacon muffin
+Egg sandwich on bagel|Egg bagel|Bagel à l’œuf|dish|egg bagel,bagel oeuf|185:185
+Egg burrito|Breakfast burrito|Burrito aux œufs|dish|breakfast burrito,egg burrito,burrito oeuf
+Chicken fillet sandwich, NFS|Crispy chicken burger|Burger au poulet pané|dish|chicken burger,burger poulet,mcchicken,chicken sandwich kfc,zinger,burger de poulet
+Big Mac (McDonalds)|Big Mac|Big Mac|dish|big mac,bigmac|215:215
+Quarter Pounder with cheese (McDonalds)|Quarter Pounder with cheese|Royal Cheese|dish|royal cheese,quarter pounder
+Whopper with cheese (Burger King)|Whopper with cheese|Whopper Cheese|dish|whopper,whopper cheese|290:290
+Hamburger, NFS|Hamburger|Hamburger|dish|plain hamburger|145:145
+Veggie burger, on bun|Veggie burger|Burger végétarien|dish|veggie burger,burger vegetarien,burger vegan,vegan burger,vegetarian burger
+Corn dog|Corn dog|Corn dog|dish|corn dog
+Meatball sandwich or sub|Meatball sandwich|Sandwich aux boulettes|dish|meatball sandwich,meatball sub
+Cuban sandwich|Cuban sandwich|Sandwich cubain|dish|cuban sandwich
+Peanut butter and jelly sandwich, NFS|Peanut butter and jelly sandwich|Sandwich beurre de cacahuète et confiture|dish|pb&j,peanut butter and jelly,peanut butter jelly sandwich
+Egg white sandwich|Egg white sandwich|Sandwich aux blancs d’œufs|dish|egg white sandwich|175:175
+Vegetable sandwich wrap|Vegetable wrap|Wrap aux légumes|dish|veggie wrap,wrap legumes,wrap vegetarien,vegetable wrap|200:200
+Turkey sandwich wrap|Turkey wrap|Wrap à la dinde|dish|turkey wrap,wrap dinde|200:200
+Fish wrap sandwich|Fish wrap|Wrap au poisson|dish|fish wrap,wrap poisson,wrap saumon,salmon wrap|200:200
+Tuna salad sandwich wrap|Tuna wrap|Wrap au thon|dish|tuna wrap,wrap thon
+Turnover or hot pocket, ham|Ham and cheese turnover|Chausson jambon-fromage|dish|hot pocket,chausson jambon,calzone|130:130
+Dessert pizza|Dessert pizza|Pizza sucrée|sweet|dessert pizza
+# --- vegetables, fruit, seeds
+Lotus root, cooked|Lotus root|Racine de lotus|veg|lotus root,racine lotus
+Daikon radish, cooked|Daikon|Radis daikon|veg|daikon,radis blanc
+Bitter melon, cooked|Bitter melon|Margose|veg|bitter melon,margose
+Alfalfa sprouts, raw|Alfalfa sprouts|Graines germées|veg|alfalfa,graines germees,sprouts,luzerne
+Seaweed, raw|Seaweed salad|Salade d’algues|veg|en:seaweed,algue,seaweed salad,salade algues,wakame,algues|80
+Dragon fruit|Dragon fruit|Fruit du dragon|fruit|dragon fruit,fruit dragon,pitaya|150:300
+Starfruit, raw|Star fruit|Carambole|fruit|star fruit,starfruit,carambole|90:90
+Trail mix with nuts and fruit|Nut and dried fruit mix|Mélange noix et fruits secs|fat|trail mix,melange noix,fruits secs,melange fruits secs,melange etudiant,student mix|30
+Mixed nuts, NFS|Mixed nuts|Mélange de noix|fat|mixed nuts,nuts,melange de noix|30
+Almond butter|Almond butter|Purée d’amande|fat|almond butter,puree amande,beurre amande|20
+Cashew butter|Cashew butter|Purée de noix de cajou|fat|cashew butter,puree cajou,puree noix cajou|20
+Peanut butter and chocolate spread|Peanut chocolate spread|Pâte à tartiner cacahuète-chocolat|sweet|peanut butter chocolate spread|20
+Pecans, NFS|Pecans|Noix de pécan|fat|pecan,noix pecan|30
+Macadamia nuts|Macadamia nuts|Noix de macadamia|fat|macadamia|30
+Mixed seeds|Mixed seeds|Mélange de graines|fat|mixed seeds,melange graines,graines,seeds|20
+Soy nuts|Roasted soybeans|Graines de soja grillées|legume|soy nuts,soja grille
+Cream of wheat, NFS|Cooked semolina porridge|Semoule au lait salée (porridge)|starch|cream of wheat,semolina porridge
+Oatmeal, regular or quick, made with milk, no added fat|Porridge with milk|Porridge au lait|starch|porridge,oatmeal with milk,porridge lait,porridge avoine,bouillie avoine,porridge flocons avoine
+Oatmeal, regular or quick, made with non-dairy milk, no added fat|Porridge with plant milk|Porridge au lait végétal|starch|porridge lait vegetal,porridge plant milk,porridge vegan,oat milk porridge
+# --- snacks and sweets
+Tortilla chips, nacho cheese flavor (Doritos)|Doritos|Doritos|snack|doritos
+Tortilla chips, plain|Tortilla chips|Tortilla chips|snack|tortilla chips,chips tortilla,chips mais
+Cheese flavored corn snacks (Cheetos)|Cheese puffs (Cheetos)|Soufflés au fromage (Cheetos)|snack|cheetos,cheese puffs
+Vegetable chips|Vegetable chips|Chips de légumes|snack|vegetable chips,chips legumes,veggie chips
+Sweet potato chips|Sweet potato chips|Chips de patate douce|snack|sweet potato chips,chips patate douce
+Plantain chips|Plantain chips|Chips de banane plantain|snack|plantain chips,chips banane,chips plantain
+Pretzels, NFS|Pretzels|Bretzels|snack|pretzel,bretzel|30
+Pretzels, soft, NFS|Soft pretzel|Bretzel moelleux|starch|soft pretzel,bretzel moelleux|115:115
+Popcorn, movie theater, no butter added|Movie theater popcorn|Pop-corn de cinéma|snack|movie popcorn,popcorn cinema,salted popcorn,popcorn sale|60
+Popcorn, caramel coated|Caramel popcorn|Pop-corn au caramel|sweet|caramel popcorn,popcorn caramel,popcorn sucre,sweet popcorn|60
+Cookie, brownie, without icing|Brownie|Brownie|sweet|brownie,brownies
+Cookie, oatmeal, with raisins|Oatmeal raisin cookie|Cookie avoine-raisins|sweet|oatmeal cookie,cookie avoine
+Cookie, chocolate sandwich|Oreo|Oreo|sweet|oreo,oreos|44:11
+Cheesecake, plain|Cheesecake|Cheesecake|sweet|cheesecake,cheese cake|120
+Cake or cupcake, carrot|Carrot cake|Carrot cake|sweet|carrot cake,gateau carotte|110
+Cake or cupcake, banana|Banana bread|Banana bread|sweet|banana bread,banana cake,gateau banane|80
+Cake or cupcake, red velvet|Red velvet cake|Red velvet|sweet|red velvet|110
+Cake or cupcake, chocolate with chocolate icing, bakery|Cupcake|Cupcake|sweet|cupcake,cupcakes|70:70
+Cake, strawberry shortcake|Strawberry shortcake|Fraisier|sweet|strawberry shortcake,fraisier|120
+Pie, pumpkin|Pumpkin pie|Tarte à la citrouille|sweet|pumpkin pie,tarte citrouille|120
+Pie, pecan|Pecan pie|Tarte aux noix de pécan|sweet|pecan pie,tarte pecan|120
+Pie, key lime|Key lime pie|Tarte au citron vert|sweet|key lime pie,tarte citron vert|120
+Crisp, berry|Berry crumble|Crumble aux fruits rouges|sweet|berry crumble,crumble fruits rouges|150
+Strudel, apple|Apple strudel|Strudel aux pommes|sweet|strudel,apple strudel,strudel pomme|125
+Doughnut, yeast type|Glazed donut|Donut glacé|sweet|donut,doughnut,donuts
+Doughnut, jelly|Jelly donut|Beignet à la confiture|sweet|jelly donut,beignet confiture,berliner
+Churros|Churros|Churros|sweet|churro,churros|90:45
+Roll, sweet, cinnamon bun, frosted|Cinnamon roll|Roulé à la cannelle|sweet|cinnamon roll,cinnamon bun,roule cannelle,kanelbulle,cinnabon
+Pannetone|Panettone|Panettone|sweet|panettone,panetone|70
+Banana split|Banana split|Banana split|sweet|banana split|300:300
+Frozen yogurt, vanilla|Frozen yogurt|Yaourt glacé|sweet|frozen yogurt,froyo,yaourt glace|150
+Candy, marshmallow|Marshmallows|Guimauve|sweet|marshmallow,guimauve,chamallow
+Candy, licorice|Licorice|Réglisse|sweet|licorice,reglisse|20
+Yogurt, soy|Soy yogurt|Yaourt au soja|dairy|yaourt soja,soy yogurt,yaourt vegetal,plant yogurt|125:125
+Rice milk|Rice drink|Boisson au riz|drink|rice milk,lait riz|200
+Coconut milk|Coconut drink|Boisson à la coco|drink|coconut drink,lait coco a boire,coconut milk drink|200
+Hot dog, vegetarian|Vegetarian sausage|Saucisse végétarienne|protein|vegetarian sausage,vegan sausage,saucisse vegetale,saucisse vegetarienne,saucisse vegan|70:70
+Chicken, meatless, breaded, fried|Vegetarian nuggets|Nuggets végétariens|protein|vegan nuggets,nuggets vegetariens,nuggets vegan,veggie nuggets|100:20
+Meatball, meatless|Vegetarian meatballs|Boulettes végétales|protein|vegan meatballs,boulettes vegetales,boulettes vegetariennes|100:18
+# --- meat, fish and eggs
+Beef jerky|Beef jerky|Bœuf séché (jerky)|protein|jerky|30
+Turkey bacon, cooked|Turkey bacon|Bacon de dinde|protein||33:11
+Bratwurst|Bratwurst|Bratwurst|protein||75:75
+Pepperoni, NFS|Pepperoni|Pepperoni|protein||20:2
+Pastrami, NFS|Pastrami|Pastrami|protein||56:28
+Beef, brisket|Beef brisket|Poitrine de bœuf (brisket)|protein|brisket,smoked brisket|120
+Barbecue pork, with sauce|Pulled pork|Porc effiloché (pulled pork)|protein|pulled pork,effiloche de porc,porc effiloche,bbq pork|130
+Barbecue beef, with sauce|Barbecue beef|Bœuf barbecue|protein|bbq beef,effiloche de boeuf|130
+Pork, carnitas|Carnitas|Carnitas|protein||120
+Chicken "wings" with hot sauce, from fast food / restaurant|Buffalo wings|Ailes de poulet épicées|protein|hot wings,buffalo wings,spicy wings|140:35
+Chicken drumstick, fried, coated, skin / coating eaten, from fast food / restaurant|Fried chicken drumsticks|Pilons de poulet frits|protein|fried drumsticks,tenders kfc,kfc,fried chicken,poulet frit,poulet kfc|160:80
+Chicken kiev|Chicken Kiev|Poulet Kiev|protein||160
+Chicken, meatless, NFS|Vegan chicken pieces|Émincé végétal (façon poulet)|protein|vegan chicken,heura,poulet vegetal,plant based chicken|100
+Bacon strip, meatless|Vegan bacon|Lardons végétaux|protein|vegan bacon,lardon vegetal,bacon vegetal|30
+Veggie burger patty, no bun|Plant-based burger patty|Steak végétal (type Beyond)|protein|beyond burger,beyond meat,beyond steak,impossible burger,vegan patty|113:113
+Bison|Bison|Bison|protein|bison steak|120
+Steak tartare|Steak tartare|Tartare de bœuf|protein|tartare,beef tartare|170
+Fish, salmon, raw|Raw salmon (tartare, sashimi)|Saumon cru (tartare, sashimi)|fish|tartare de saumon,salmon tartare,sashimi,sashimi saumon,salmon sashimi,gravlax,saumon gravlax,carpaccio de saumon|120
+Fish, tuna, raw|Raw tuna (tartare, tataki)|Thon cru (tartare, tataki)|fish|tartare de thon,tuna tartare,tuna tataki,tataki,tataki de thon,ahi tuna,tuna steak,steak de thon,thon rouge,thon mi cuit,tuna sashimi|120
+Fish, catfish, baked or broiled|Catfish|Poisson-chat|fish||130
+Crab salad|Crab salad|Salade de crabe|fish||120
+Lobster salad|Lobster salad|Salade de homard|fish|lobster roll|150
+Clams, fried|Fried clams|Palourdes frites|fish||100
+Egg, Benedict|Eggs Benedict|Œufs Bénédicte|dish|egg benedict,oeuf benedicte|310:155
+Egg, deviled|Deviled eggs|Œufs mimosa|protein|deviled egg,oeuf mimosa,oeuf mayonnaise,oeufs mayo,oeuf mayo|60:30
+Egg salad, made with mayonnaise|Egg salad|Salade d'œufs mayonnaise|protein||110
+Huevos rancheros|Huevos rancheros|Huevos rancheros|dish||236
+Egg omelet or scrambled egg, with cheese and vegetables other than dark green and/or tomatoes, fat added|Omelette with cheese and vegetables|Omelette aux légumes et fromage|protein|frittata,omelette aux legumes,vegetable omelette,veggie omelette,egg muffins|160
+Egg omelet or scrambled egg, with cheese and meat, made with butter|Ham and cheese omelette|Omelette jambon-fromage|protein|omelette jambon,omelette au jambon,ham omelette|160
+# --- dairy
+Cheese, cottage, NFS|Cottage cheese|Cottage cheese|dairy|cottage|150
+Cheese, paneer|Paneer|Paneer|dairy||60
+Cream cheese, regular, flavored|Flavored cream cheese|Fromage à tartiner aromatisé|dairy||30
+# --- salads
+Asian chicken or turkey garden salad, chicken and/or turkey, lettuce, fruit, nuts, no dressing|Asian chicken salad|Salade asiatique au poulet|dish||250
+Spinach salad, no dressing|Spinach salad|Salade d'épinards garnie|dish||150
+Black bean salad|Black bean salad|Salade de haricots noirs|dish||180
+Macaroni or pasta salad, made with mayonnaise|Macaroni salad|Salade de macaronis mayonnaise|dish||180
+Macaroni or pasta salad with tuna|Tuna pasta salad|Salade de pâtes au thon|dish|salade de pates thon|250
+Macaroni or pasta salad with chicken|Chicken pasta salad|Salade de pâtes poulet mayonnaise|dish||250
+Apple salad with dressing|Waldorf salad|Salade Waldorf|dish||150
+Seaweed, dried|Nori|Nori (algue séchée)|veg|nori sheets,algue nori,algues nori,feuille de nori|3
+# --- potatoes, rice, grains, bread
+Sweet potato fries, NFS|Sweet potato fries|Frites de patate douce|starch|frites patate douce,frites de patates douces|120
+Potato skins, with cheese|Potato skins with cheese|Pommes de terre farcies au fromage|dish||113
+Potato pancake|Potato pancakes|Galettes de pommes de terre (latkes)|starch|latkes,latke|100
+Yuca fries|Cassava fries|Frites de manioc|starch|yuca fries|120
+Grits, NFS|Grits|Grits (bouillie de maïs)|starch||240
+Oatmeal, regular or quick, made with water, no added fat|Porridge with water|Porridge à l'eau|starch|oatmeal with water|240
+Oatmeal, regular or quick, made with milk, fat added|Rich oatmeal with milk and butter|Porridge au lait et beurre|starch||240
+Dirty rice|Dirty rice|Riz cajun (dirty rice)|dish||250
+Rice with raisins|Rice with raisins|Riz aux raisins secs|starch||150
+Kidney beans and white rice|Rice and beans|Riz aux haricots rouges|dish|beans and rice|250
+Bread, pumpernickel|Pumpernickel|Pumpernickel (pain noir)|starch|pain noir,black bread,rugbrod,pain noir allemand|50:25
+Bread, raisin|Raisin bread|Pain aux raisins secs|starch||60:30
+Bread, high protein|Protein bread|Pain protéiné|starch|high protein bread,pain proteine|60:30
+Biscuit, NFS|American biscuit|Petit pain américain (biscuit)|starch|buttermilk biscuit|45:45
+Cereal, shredded wheat, plain|Shredded wheat (Weetabix type)|Blé complet en galettes (type Weetabix)|starch|weetabix,weetabix protein|40:20
+Cereal, bran flakes, plain|Bran flakes|Pétales de son|starch|all bran|40
+Cereal, granola|Granola|Granola|starch|granola maison,homemade granola|50
+Cereal, cinnamon toast|Cinnamon cereal|Céréales à la cannelle|starch|cinnamon toast crunch,curiously cinnamon|40
+Cereal, fruit rings|Froot Loops|Céréales aux fruits (Froot Loops)|starch|froot loops,fruit loops|40
+Cereal, O's, plain|Cheerios|Cheerios|starch|cheerios nature|40
+# --- pasta
+Pasta with tomato-based sauce, home recipe|Pasta with tomato sauce|Pâtes à la sauce tomate|dish|pates sauce tomate,pates a la tomate,tomato pasta,pasta pomodoro,spaghetti pomodoro,pates napolitaine,pates arrabiata,penne arrabbiata|300
+Pasta with tomato-based sauce and cheese|Pasta with tomato sauce and cheese|Pâtes sauce tomate et fromage|dish|pates tomate mozzarella|300
+Pasta with tomato-based sauce, and added vegetables, home recipe|Pasta with vegetables and tomato sauce|Pâtes aux légumes sauce tomate|dish|pates aux legumes,veggie pasta,pasta primavera|300
+Pasta with tomato-based sauce and poultry, home recipe|Chicken pasta with tomato sauce|Pâtes au poulet sauce tomate|dish||300
+Pasta with tomato-based sauce and seafood, home recipe|Seafood pasta|Pâtes aux fruits de mer|dish|pates fruits de mer,spaghetti frutti di mare|300
+Pasta with cream sauce, home recipe|Pasta with cream sauce|Pâtes à la crème|dish|pates a la creme,fettuccine alfredo,creamy pasta|300
+Pasta with cream sauce and poultry, home recipe|Creamy chicken pasta|Pâtes au poulet et à la crème|dish|pates poulet creme,chicken alfredo,creamy chicken pasta|300
+Pasta with cream sauce and seafood, home recipe|Creamy salmon or shrimp pasta|Pâtes au saumon ou crevettes à la crème|dish|pates au saumon,pates saumon,pates crevettes,salmon pasta,shrimp pasta,pates aux crevettes,tagliatelles au saumon,tagliatelle saumon|300
+Pasta with cream sauce and added vegetables, from home recipe|Creamy vegetable pasta|Pâtes à la crème et légumes|dish|pates champignons creme,mushroom pasta,pates aux champignons|300
+Cannelloni, cheese- and spinach-filled, no sauce|Cannelloni with ricotta and spinach|Cannellonis ricotta-épinards|dish|cannelloni,ricotta spinach pasta|250
+Manicotti, cheese-filled, with meat sauce|Cannelloni with meat sauce|Cannellonis à la viande|dish||300
+Gnocchi, cheese|Cheese gnocchi|Gnocchis au fromage|dish||250
+# --- main dishes
+Beef stew with potatoes and vegetables including carrots, broccoli, and/or dark-green leafy; gravy|Beef stew with potatoes and carrots|Ragoût de bœuf aux légumes|dish|ragout de boeuf,ragout,irish stew,beef stew|350
+Chicken or turkey stew with potatoes and vegetables including carrots, broccoli, and/or dark-green leafy; gravy|Chicken stew with vegetables|Ragoût de poulet aux légumes|dish|chicken casserole,cocotte de poulet|350
+Lamb or mutton stew with potatoes and vegetables including carrots, broccoli, and/or dark-green leafy; tomato-based sauce|Lamb stew with vegetables|Ragoût d'agneau aux légumes|dish|ragout agneau,lamb casserole|350
+Chicken with mole sauce|Chicken mole|Poulet au mole|dish||200
+Chimichanga, chicken|Chicken chimichanga|Chimichanga au poulet|dish||200
+Taquito, chicken|Chicken taquitos|Taquitos au poulet|dish|flautas|120:30
+Adobo, with rice|Adobo with rice|Adobo et riz|dish|chicken adobo,adobo|300
+Sopa de tortilla, Mexican style tortilla soup, home recipe|Tortilla soup|Soupe tortilla mexicaine|dish||300
+Taco or tostada salad with chicken|Chicken taco salad|Salade taco au poulet|dish||300
+Chili with beans, without meat|Vegetarian chili|Chili sin carne|dish|chili sin carne,veggie chili,chili vegetarien,vegan chili|300
+Barbecue pork sandwich, on white bun|Pulled pork burger|Burger au porc effiloché|dish|pulled pork sandwich,burger pulled pork|200
+Sloppy joe sandwich, on white bun|Sloppy joe|Sloppy joe|dish||200
+Chicken fillet sandwich, grilled, on white bun|Grilled chicken burger|Burger au poulet grillé|dish|grilled chicken sandwich|180
+Bacon, lettuce, tomato sandwich on white|BLT sandwich|Sandwich bacon-salade-tomate (BLT)|dish|blt,bacon sandwich,sandwich bacon|165
+Steak sandwich or sub on white|Steak sandwich|Sandwich au steak|dish|sandwich steak,sandwich americain|220
+Cheese steak sandwich or sub on white|Philly cheesesteak|Sandwich steak-fromage (cheesesteak)|dish|cheesesteak,cheese steak,philly cheese steak,philly|230
+Reuben sandwich|Pastrami sandwich|Sandwich au pastrami|dish|reuben,reuben sandwich|215
+Cheese sandwich, NFS|Cheese sandwich|Sandwich au fromage (pain de mie)|dish||110
+Chicken fillet wrap sandwich, grilled, from fast food|Grilled chicken wrap|Wrap au poulet grillé|dish||180
+Calzone, with meat and cheese|Calzone|Calzone|dish|pizza calzone|300
+Pizza with pepperoni, from restaurant or fast food, thin crust|Pepperoni pizza|Pizza pepperoni|dish|pizza au pepperoni|300
+Pizza with meat and fruit, thin crust|Hawaiian pizza|Pizza hawaïenne|dish|pizza hawai,pizza ananas,pineapple pizza,pizza hawaiienne|300
+Pizza rolls|Pizza rolls|Bouchées à la pizza|snack||80
+Eggplant and meat casserole|Eggplant and meat bake|Gratin d'aubergines à la viande|dish||300
+Broccoli casserole with rice|Broccoli and rice bake|Gratin de riz aux brocolis|dish||250
+Green bean casserole|Green bean casserole|Gratin de haricots verts|dish||200
+Spinach, creamed|Creamed spinach|Épinards à la crème|veg|epinards creme|150
+Corn, creamed|Creamed corn|Maïs à la crème|veg||120
+Mushrooms, stuffed|Stuffed mushrooms|Champignons farcis|dish||120
+Fried onion rings|Onion rings|Oignons frits (onion rings)|snack|onion ring,rondelles d oignon|80
+Puffs, fried, crab meat and cream cheese filled|Crab rangoon|Beignets de crabe au fromage frais|snack||80
+Mozzarella sticks, breaded, baked, or fried|Mozzarella sticks|Bâtonnets de mozzarella panés|snack|mozza sticks,mozzarella stick,sticks mozzarella|100
+Collards, NS as to form, cooked|Collard greens|Chou cavalier (collard greens)|veg|collards|130
+Radicchio, raw|Radicchio|Trévise (radicchio)|veg|trevise|40
+Kimchi|Kimchi|Kimchi|veg||50
+Kale, fresh, cooked, fat added|Sautéed kale|Kale sauté|veg|kale saute,kale poele|130
+Moo Goo Gai Pan|Chicken with mushrooms, Chinese style|Poulet aux champignons noirs|dish||250
+Chicken or turkey chow mein or chop suey with noodles|Chicken chow mein|Chow mein au poulet|dish|chow mein|300
+Beef chow mein or chop suey with noodles|Beef chow mein|Chow mein au bœuf|dish||300
+Chicken egg foo yung|Egg foo yung|Omelette chinoise (egg foo yung)|dish|egg foo young|180
+Tofu and vegetables including carrots, broccoli, and/or dark-green leafy; no potatoes, with soy-based sauce|Tofu and vegetable stir-fry|Tofu sauté aux légumes|dish|tofu saute,tofu stir fry,wok de tofu,tofu scramble,brouillade de tofu|250
+Chicken or turkey and rice with soy-based sauce|Chicken and rice in soy sauce|Riz au poulet sauce soja|dish|donburi,oyakodon,chicken teriyaki rice,riz poulet teriyaki|300
+Fish with tomato-based sauce|Fish in tomato sauce|Poisson à la tomate|fish||180
+Rice with squid, Puerto Rican style|Rice with squid|Riz aux calamars|dish||250
+Sambar, vegetable stew|Sambar|Sambar|dish||250
+# --- soups
+Egg drop soup|Egg drop soup|Soupe chinoise aux œufs|dish||300
+Matzo ball soup|Matzo ball soup|Soupe aux boulettes de matza|dish||300
+Potato chowder|Potato chowder|Soupe crémeuse de pommes de terre|dish||300
+Broccoli soup, prepared with milk, home recipe, canned or ready-to-serve|Cream of broccoli soup|Velouté de brocoli|dish|broccoli soup,soupe de brocoli,soupe brocoli|300
+Bean soup, NFS|Bean soup|Soupe de haricots|dish||300
+# --- sauces, dips
+Salsa, NFS|Salsa|Salsa mexicaine|sauce|salsa dip,pico de gallo,sauce salsa|32
+Gravy, NFS|Gravy|Gravy (sauce au jus)|sauce|jus de viande,sauce brune|60
+Ranch dressing|Ranch dressing|Sauce ranch|sauce|ranch,ranch sauce|30
+Honey mustard dressing|Honey mustard|Sauce miel-moutarde|sauce|sauce moutarde miel,moutarde au miel|30
+Thousand Island dressing|Thousand Island dressing|Sauce Mille-Îles|sauce||30
+Buffalo sauce|Buffalo sauce|Sauce buffalo|sauce||30
+Hot Thai sauce|Sriracha|Sriracha|sauce|sauce sriracha,sweet chili,sweet chili sauce,sauce chili|15
+Chutney|Chutney|Chutney|sauce|mango chutney,chutney mangue|20
+Mole sauce|Mole sauce|Sauce mole|sauce||60
+Spinach and artichoke dip|Spinach and artichoke dip|Dip épinards-artichauts|sauce|spinach artichoke dip,spinach dip|60
+Coffee creamer, liquid|Coffee creamer|Crème à café végétale|sauce|creamer|15
+# --- snacks
+Popcorn, movie theater, with added butter|Buttered popcorn|Pop-corn au beurre|snack|pop corn beurre|40
+Popcorn, microwave, NFS|Microwave popcorn|Pop-corn micro-ondes|snack||40
+Pita chips|Pita chips|Chips de pita|snack||30
+Pretzels, hard, chocolate coated|Chocolate pretzels|Bretzels au chocolat|sweet||30
+Snack mix|Snack mix|Mélange apéritif salé|snack|chex mix|30
+Almonds, honey roasted|Honey roasted almonds|Amandes grillées au miel|fat||30
+Sesame seeds|Sesame seeds|Graines de sésame|fat|sesame,sesame seed,graine de sesame|10
+# --- cakes, pies, cookies
+Cake or cupcake, lemon|Lemon cake|Cake au citron|sweet|cake citron,lemon drizzle cake,gateau au citron|80
+Cake or cupcake, coconut|Coconut cake|Gâteau à la noix de coco|sweet|gateau coco|80
+Cake or cupcake, apple|Apple cake|Gâteau aux pommes|sweet|gateau pomme|80
+Cake or cupcake, zucchini|Zucchini bread|Cake sucré à la courgette|sweet||80
+Cake or cupcake, German chocolate|German chocolate cake|Gâteau chocolat-coco|sweet||80
+Cake, angel food|Angel food cake|Angel cake|sweet||50
+Cake, sponge|Sponge cake|Génoise|sweet||50
+Cake, pound|Pound cake|Pound cake|sweet||80
+Cake, chocolate, flourless|Flourless chocolate cake|Gâteau au chocolat sans farine|sweet|nemesis|80
+Cake, pineapple, upside down|Pineapple upside-down cake|Gâteau renversé à l'ananas|sweet|gateau ananas|110
+Cake, tres leche|Tres leches cake|Gâteau aux trois laits|sweet|tres leches|110
+Cake, jelly roll|Swiss roll|Gâteau roulé|sweet|jelly roll|60
+Ice cream cake|Ice cream cake|Gâteau glacé|sweet||110
+Coffee cake, crumb or quick-bread type|Coffee cake|Gâteau streusel|sweet||70
+Cobbler, peach|Peach cobbler|Cobbler aux pêches|sweet||150
+Pie, cherry|Cherry pie|Tourte aux cerises|sweet|tarte aux cerises|130
+Pie, blueberry|Blueberry pie|Tourte aux myrtilles|sweet|tarte aux myrtilles,tarte myrtille|130
+Pie, lemon meringue|Lemon meringue pie|Tarte au citron meringuée|sweet|tarte citron meringuee|130
+Pie, chocolate cream|Chocolate cream pie|Tarte crème chocolat|sweet||130
+Pie, coconut cream|Coconut cream pie|Tarte crème coco|sweet|tarte coco|130
+Pie, banana cream|Banana cream pie|Banoffee (tarte à la banane)|sweet|banoffee,banoffee pie|130
+Banana pudding|Banana pudding|Pudding à la banane|sweet||150
+Pudding, bread|Bread pudding|Pudding au pain|sweet|pudding|120
+Pudding, tapioca, ready-to-eat|Tapioca pudding|Perles de tapioca au lait|sweet|tapioca|120
+Gelatin dessert|Jello|Gelée aux fruits (Jell-O)|sweet|jello,jell o|120
+Cookie, brownie, with icing or filling|Frosted brownie|Brownie glacé|sweet||60
+Cookie, peanut butter|Peanut butter cookies|Cookies au beurre de cacahuète|sweet|peanut butter cookie,cookie beurre de cacahuete|30:15
+Cookie, oatmeal, with chocolate chips|Oatmeal chocolate chip cookies|Cookies avoine-chocolat|sweet|cookie avoine|40:20
+Cookie, gingersnaps|Ginger cookies|Biscuits au gingembre|sweet|gingersnap,ginger nut|24:8
+Cookie, shortbread|Shortbread|Shortbread|sweet|shortbread cookie|24:8
+Cookie, biscotti|Biscotti|Biscotti|sweet|cantuccini,croquants aux amandes|30:15
+Cookie, fortune|Fortune cookie|Fortune cookie|sweet||8:8
+Cookie, coconut|Coconut cookies|Biscuits à la noix de coco|sweet||24:12
+Cookie, lemon bar|Lemon bar|Carré au citron|sweet||45
+Cookie, marshmallow, with rice cereal, no bake|Rice Krispies treat|Barre riz soufflé-guimauve|sweet|rice krispie treat,rice crispy treat|30
+Cookie, rugelach|Rugelach|Rugelach|sweet||30
+Cookie, batter or dough, raw|Cookie dough|Pâte à cookie crue|sweet||30
+Doughnut, chocolate, with chocolate icing|Chocolate glazed donut|Donut tout chocolat|sweet||70:70
+Doughnut, custard-filled|Custard donut|Beignet à la crème|sweet|boston cream,beignet creme|80:80
+Cream puff, no filling or icing|Plain cream puff shell|Chou vide|sweet||30
+Muffin, bran with fruit, lowfat|Bran muffin|Muffin au son|sweet||80:80
+Muffin, pumpkin|Pumpkin muffin|Muffin au potiron|sweet||80:80
+Pastry, puff, custard or cream filled, iced or not iced|Cream-filled puff pastry|Feuilleté à la crème|sweet||90
+Danish pastry, with fruit|Fruit Danish|Feuilleté aux fruits (Danish)|sweet|danish,danish pastry|70
+Croissant, cheese|Cheese croissant|Croissant au fromage|starch||60
+Croissant, chocolate|Chocolate-filled croissant|Croissant fourré au chocolat|sweet|croissant nutella,croissant au chocolat|70
+# --- ice cream, candy
+Ice cream sandwich, vanilla|Ice cream sandwich|Biscuit glacé à la vanille|sweet|sandwich glace|70
+Ice cream, soft serve, vanilla|Soft-serve ice cream|Glace à l'italienne|sweet|glace italienne,soft serve|100
+Ice cream sundae, hot fudge topping|Hot fudge sundae|Sundae au chocolat|sweet||170
+Ice cream, chocolate, with additional ingredients|Chocolate ice cream with pieces|Glace au chocolat avec morceaux|sweet||100
+Ice cream, vanilla, with additional ingredients|Cookie dough ice cream|Glace vanille avec morceaux|sweet|cookie dough ice cream,glace cookie dough,ben jerry,ben jerrys,cookies cream|100
+Chocolate candy, fudge|Chocolate fudge|Fudge au chocolat|sweet|fudge|30
+Candy, cotton|Cotton candy|Barbe à papa|sweet|candy floss|30
+Muffin, chocolate chip|Chocolate chip muffin|Muffin aux pépites de chocolat|sweet|muffin pepites|80:80
+Peanuts, chocolate covered candy|Chocolate-covered peanuts|Cacahuètes au chocolat|sweet|chocolate peanuts|30
+Candy, peanut brittle|Peanut brittle|Nougatine aux cacahuètes|sweet|nougatine|30
+Almonds, chocolate covered candy|Chocolate-covered almonds|Amandes au chocolat|sweet|chocolate almonds|30
+Barfi or Burfi, Indian dessert|Barfi|Barfi|sweet|burfi|40
+# --- drinks
+Coffee, cafe con leche|Café con leche|Café con leche|drink||200
+Coffee, Iced Cafe Mocha|Iced mocha|Moka glacé|drink||300
+Lemonade, fruit juice drink|Homemade lemonade|Citronnade|drink|fresh lemonade|250
+Soft drink, ginger ale|Ginger ale|Ginger ale|drink|canada dry|330
+Soft drink, root beer|Root beer|Root beer|drink||330
+Cranberry juice drink, with high vitamin C|Cranberry juice drink|Jus de cranberry|drink|cranberry juice,jus de canneberge,jus cranberry|200
+Daiquiri|Daiquiri|Daiquiri|drink||120
+Martini|Martini cocktail|Martini (cocktail)|drink|dry martini|100
+Mimosa|Mimosa|Mimosa (cocktail)|drink|bellini|150
+White Russian|White Russian|White Russian|drink||120
+Long Island iced tea|Long Island iced tea|Long Island iced tea|drink|long island|250
+Tequila Sunrise|Tequila sunrise|Tequila sunrise|drink||200
+Whiskey sour|Whiskey sour|Whisky sour|drink||120
+Old fashioned|Old fashioned|Old fashioned|drink||100
+Tequila|Tequila|Tequila|drink|tequila shot|40:40
+Nutritional drink or shake, ready-to-drink, NFS|Meal replacement shake|Substitut de repas à boire|drink|huel,feed,yfood,soylent,meal replacement|400
+Guacamole, NFS|Guacamole|Guacamole|veg|guac,guacamole maison|50
+Crisp, apple|Apple crumble|Crumble aux pommes|sweet|apple crumble,apple crisp,crumble,crumble pomme,crumble aux pommes|150

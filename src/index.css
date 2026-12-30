@@ -98,6 +98,8 @@ h1, h2, h3, p { margin: 0; }
 .list > li:first-child { border-top: 0; }
 .list-item { width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 0; background: none; border: 0; text-align: left; color: inherit; text-decoration: none; min-height: 56px; }
 
+/* Always in reach, however long the page is */
+.start-btn { position: sticky; bottom: calc(84px + var(--safe-bottom)); z-index: 5; margin-top: auto; flex-shrink: 0; box-shadow: 0 0 0 8px var(--bg), 0 -20px 24px 4px var(--bg); }
 .tabbar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
   display: flex; justify-content: space-around; padding: 8px 8px calc(12px + var(--safe-bottom));
@@ -110,6 +112,9 @@ h1, h2, h3, p { margin: 0; }
 /* Children keep their height; the sheet scrolls instead of squeezing them */
 .sheet > * { flex-shrink: 0; }
 .sheet-sticky { position: sticky; top: -16px; z-index: 2; background: var(--bg); margin: -4px -20px 0; padding: 4px 20px 8px; display: flex; flex-direction: column; gap: 10px; border-bottom: 1px solid var(--line); }
+.sheet-foot { position: sticky; bottom: calc(-20px - var(--safe-bottom)); z-index: 2; background: var(--bg); margin: 0 -20px calc(-20px - var(--safe-bottom)); padding: 10px 20px calc(20px + var(--safe-bottom)); display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); }
+.tick { width: 28px; height: 28px; border-radius: 14px; border: 2px solid var(--line-strong); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 700; font-size: 14px; }
+.tick[data-on] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .sheet { width: 100%; max-width: 520px; max-height: 88vh; overflow: auto; background: var(--bg); border-radius: 24px 24px 0 0; border-top: 1px solid var(--line); padding: 16px 20px calc(20px + var(--safe-bottom)); display: flex; flex-direction: column; gap: 12px; }
 
 .stepper { display: flex; flex-direction: column; align-items: center; gap: 8px; }

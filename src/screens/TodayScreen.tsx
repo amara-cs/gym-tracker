@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { useApp } from '../AppContext'
 import { useT } from '../i18n'
@@ -11,6 +12,7 @@ import { levelFor, startOfWeek } from '../lib/progression'
 import { startWorkout, useActiveWorkout, useFinishedWorkouts } from '../store'
 import WaterCard from '../components/WaterCard'
 import MealCard from '../components/MealCard'
+import StartSheet from '../components/StartSheet'
 
 const ACCENT = '#C6F24E'
 
@@ -20,6 +22,7 @@ export default function TodayScreen() {
   const navigate = useNavigate()
   const active = useActiveWorkout(uid)
   const finished = useFinishedWorkouts(uid, 500)
+  const [choosing, setChoosing] = useState(false)
 
   const ordered = profile.rotation.map((id) => routines.find((r) => r.id === id)).filter((r) => r !== undefined)
   const next = ordered.length ? ordered[profile.nextIndex % ordered.length] : undefined
@@ -36,12 +39,6 @@ export default function TodayScreen() {
 
   const dateStr = new Date().toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-US', { weekday: 'long', month: 'short', day: 'numeric' })
 
-  const start = () => {
-    if (active) { navigate('/workout'); return }
-    if (!next) return
-    startWorkout(uid, next)
-    navigate('/workout')
-  }
 
   return (
     <>
@@ -90,9 +87,9 @@ export default function TodayScreen() {
             <WaterCard />
             <MealCard />
 
-            <button type="button" className="btn primary" style={{ marginTop: 'auto' }} onClick={start}>
+            <button type="button" className="btn primary start-btn" onClick={() => (active ? navigate('/workout') : setChoosing(true))}>
               <IconPlay size={20} />
-              {active ? t('resumeWorkout') : t('startRoutine', { name: next.name })}
+              {active ? t('resumeWorkout') : t('start')}
             </button>
           </>
         ) : (
@@ -104,6 +101,9 @@ export default function TodayScreen() {
           </div>
         )}
       </main>
+      {choosing && (
+        <StartSheet routines={ordered} nextId={next?.id} onClose={() => setChoosing(false)} onStart={(blocks) => { startWorkout(uid, blocks); navigate('/workout') }} />
+      )}
       <TabBar />
     </>
   )

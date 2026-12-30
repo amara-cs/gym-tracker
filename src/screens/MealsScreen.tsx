@@ -2,20 +2,24 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useApp } from '../AppContext'
 import { useBodyEntries } from '../bodyStore'
+import FoodPicker from '../components/FoodPicker'
 import MealEditor from '../components/MealEditor'
 import MealInput from '../components/MealInput'
 import MonthCalendar from '../components/MonthCalendar'
-import { Bar, Loading } from '../components/ui'
+import { Bar, Loading, Sheet } from '../components/ui'
 import { IconCheck, IconChevronLeft, IconChevronRight, IconX } from '../components/Icons'
 import { useT, type Lang } from '../i18n'
-import { average, DEFAULT_WEIGHT_KG, formatAmount, gapsFor, getFood, NUTRIENTS, swapsFor, targetsFor, totals, type Food, type Gap } from '../lib/meals'
+import { allFoods, getFood, useFoodLibrary, type Food } from '../lib/foods'
+import { average, DEFAULT_WEIGHT_KG, formatAmount, gapsFor, NUTRIENTS, swapsFor, targetsFor, totals, type Gap } from '../lib/meals'
 import { capitalize } from '../lib/muscles'
 import { dayKey, lastDays } from '../lib/water'
-import { removeMeal, updateMeal, useMealDays } from '../mealStore'
+import { addFood, removeMeal, updateMeal, useMealDays } from '../mealStore'
 import { updateProfile } from '../store'
 
 const S = {
   title: { en: 'My meals', fr: 'Mes repas' },
+  browse: { en: 'Or pick from {n} foods', fr: 'Ou choisis parmi {n} aliments' },
+  pick: { en: 'All foods', fr: 'Tous les aliments' },
   calendar: { en: 'Calendar', fr: 'Calendrier' },
   add: { en: 'What to add', fr: 'À ajouter' },
   cheap: { en: 'Cheaper', fr: 'Moins cher' },
@@ -41,8 +45,8 @@ const S = {
   cheapFor: { en: 'Low-cost foods for what’s missing (last 7 days)', fr: 'Aliments peu chers pour ce qui manque (7 derniers jours)' },
   notes: { en: 'How this works and sources', fr: 'Comment ça marche et sources' },
   how: {
-    en: 'The app looks up your words in a built-in food list and counts a typical portion unless you write an amount ("200 g rice", "2 eggs"). Pasta, rice and legumes are counted cooked. Tap a meal in the calendar to correct it. The totals are estimates.',
-    fr: 'L’app cherche tes mots dans une liste d’aliments intégrée et compte une portion courante, sauf si tu écris une quantité (« 200 g de riz », « 2 œufs »). Pâtes, riz et légumes secs sont comptés cuits. Touche un repas dans le calendrier pour le corriger. Les totaux sont des estimations.',
+    en: 'The app looks up your words in a built-in list of about 3,800 foods and counts a typical portion unless you write an amount ("200 g rice", "2 eggs"). Pasta, rice and legumes are counted cooked. Tap a meal in the calendar to correct it. The totals are estimates: brand products are counted as the generic food of the same type, and a value missing in the Ciqual table is filled with the median of similar foods.',
+    fr: 'L’app cherche tes mots dans une liste intégrée d’environ 3 800 aliments et compte une portion courante, sauf si tu écris une quantité (« 200 g de riz », « 2 œufs »). Pâtes, riz et légumes secs sont comptés cuits. Touche un repas dans le calendrier pour le corriger. Les totaux sont des estimations : un produit de marque est compté comme l’aliment générique du même type, et une valeur absente de la table Ciqual est remplacée par la médiane d’aliments proches.',
   },
   refs: {
     en: 'Daily amounts are EFSA references for adult women: fiber 25 g, iron 16 mg, calcium 950 mg, magnesium 300 mg, vitamin C 95 mg, omega-3 (EPA + DHA) 250 mg. Carbs (225 g) and fats (44 g) are the low end of EFSA’s ranges for 2,000 kcal. Protein is 1.4 g per kg of body weight, the low end for people who train. Omega-3 only shows over 7 days because oily fish once or twice a week covers it. For a medical question such as low iron, ask a doctor or dietitian.',
@@ -56,6 +60,7 @@ const S = {
 
 const SOURCES = [
   { label: 'Ciqual 2025 (Anses)', url: 'https://ciqual.anses.fr' },
+  { label: 'USDA FoodData Central', url: 'https://fdc.nal.usda.gov' },
   { label: 'EFSA: carbs, fiber', url: 'https://www.efsa.europa.eu/en/press/news/nda100326' },
   { label: 'EFSA: fats', url: 'https://www.efsa.europa.eu/en/press/news/nda090805' },
   { label: 'EFSA: iron', url: 'https://www.efsa.europa.eu/en/efsajournal/pub/4254' },
@@ -91,6 +96,8 @@ export default function MealsScreen() {
   const [editing, setEditing] = useState<string | null>(null)
   const days = useMealDays(uid, month < weekKeys[0] ? month : weekKeys[0])
   const body = useBodyEntries(uid)
+  const [browsing, setBrowsing] = useState(false)
+  useFoodLibrary()
 
   if (!days) return <Loading />
 
@@ -99,6 +106,7 @@ export default function MealsScreen() {
   const itemsOn = (d: string) => (days.get(d)?.meals ?? []).flatMap((m) => m.items)
   const dayName = (d: string) => (d === today ? tr('today') : capitalize(new Date(`${d}T12:00:00`).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-US', { weekday: 'long', day: 'numeric', month: 'long' })))
 
+  const count = allFoods().length.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-US')
   const weight = body?.find((b) => b.weight)?.weight
   const targets = targetsFor(weight)
   const hidden = profile.hiddenFoods ?? []
@@ -131,6 +139,7 @@ export default function MealsScreen() {
       <div className="col" style={{ gap: 6 }}>
         <p className="label">{dayName(inputDay)}</p>
         <MealInput key={inputDay} day={inputDay} />
+        <button type="button" className="link-btn small" style={{ alignSelf: 'flex-start', color: 'var(--accent)' }} onClick={() => setBrowsing(true)}>{tr('browse', { n: count })}</button>
       </div>
 
       <div className="seg" role="group" aria-label={tr('title')}>
@@ -248,6 +257,12 @@ export default function MealsScreen() {
           </p>
         </div>
       </details>
+
+      {browsing && (
+        <Sheet title={tr('pick')} onClose={() => setBrowsing(false)}>
+          <FoodPicker onPick={(f) => { addFood(uid, inputDay, f[lang], { food: f.k, g: f.p }); setBrowsing(false) }} />
+        </Sheet>
+      )}
 
       {open && (
         <MealEditor
