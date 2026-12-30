@@ -7,6 +7,7 @@ A gym tracker web app (installable on iPhone from Safari) with a muscle gorilla 
 - React + TypeScript + Vite, installable PWA (works offline)
 - Firebase Auth (email and password) and Firestore with an offline cache, so every set is saved on the phone first and synced when there is a connection
 - Exercise data from [free-exercise-db](https://github.com/yuhonas/free-exercise-db) (Unlicense), mapped to 28 individual muscles; starter-program and machine exercises are hand-checked in `src/data/curated.ts`
+- "My meals" reads what she types with a built-in food list (`src/lib/meals.ts`), without an AI service. Food values: [Ciqual 2025](https://ciqual.anses.fr) (Anses, open license Etalab 2.0)
 
 ## Development
 
@@ -25,6 +26,10 @@ VITE_EMULATORS=1 npm run dev
 Tests: `npx vitest run`
 
 Rebuild the exercise library from the dataset: `node scripts/build-library.mjs`
+
+Rebuild the food table after editing `scripts/foods-source.txt`: `node scripts/build-foods.mjs path/to/ciqual.json`
+
+Redraw the app icon: `NODE_PATH=$(npm root -g) node scripts/build-icons.mjs` (needs Playwright)
 
 ## Deploy
 
